@@ -2714,7 +2714,7 @@ const JK_F4=new Set(["hm","h09","hn"]);// หวยที่เก็บเล�
 (function(){if(!/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))return;const btn=document.createElement('button');btn.type='button';btn.id='jkRefresh';btn.textContent='🔄 ดึงผลวันนี้';const anchor=document.getElementById('dbClosed');if(anchor)anchor.after(btn);
 const P=document.getElementById('jkPanel'),B=document.getElementById('jkBody'),nm=k=>{const o=[...document.getElementById('lot').options].find(o=>o.value===k);return o?o.text:k},esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 document.getElementById('jkClose').onclick=()=>P.style.display='none';
-const api=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json','x-jk':'1'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j});
+const api=(u,b)=>jkApi(u,b);
 btn.onclick=async()=>{const date=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}),known={},last={};
 for(const [s,k] of Object.entries(JK_SLUG)){if(!LOT[k])continue;const R=rowsOf(k),y=R[R.length-1];known[s]=y?y.t+'-'+y.l:'';last[k]=y}
 P.style.display='flex';B.innerHTML='กำลังเปิดหน้าเว็บแบบซ่อนและอ่านผล… (ประมาณ 10–40 วินาที)';btn.disabled=true;
@@ -2748,6 +2748,12 @@ function jkDone(el,label,j){const n=(j.saved||[]).length;
  el.innerHTML=label+n+' หวย ✅ บันทึกออนไลน์แล้ว · รอหน้าเว็บอัปเดต (ประมาณ 1–2 นาที) <span id="jkWait">…</span>';
  const t0=Date.now(),url=location.pathname+'?jk='+t0,tag=r=>r.headers.get('etag')||r.headers.get('last-modified')||'';
  fetch(url,{method:'HEAD',cache:'no-store'}).then(r=>{const old=tag(r);const tick=()=>{const s=Math.round((Date.now()-t0)/1000),w=document.getElementById('jkWait');if(w)w.textContent=s+' วินาที';if(s>240){if(w)w.innerHTML='ยังไม่อัปเดต ลองกด F5 อีกครั้งในอีกสักครู่';return}fetch(location.pathname+'?jk='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r2=>{const t=tag(r2);if(old&&t&&t!==old)location.reload();else setTimeout(tick,10000)}).catch(()=>setTimeout(tick,10000))};setTimeout(tick,10000)}).catch(()=>{})}
+// ส่งข้อมูลไปบันทึก · บนเว็บต้องใส่รหัสบันทึก (PIN) ครั้งแรกครั้งเดียว แล้วเครื่องจะจำไว้
+async function jkApi(u,b,retry){const h={'content-type':'application/json','x-jk':'1'},pin=localStorage.getItem('jkPin');if(pin)h['x-jk-pin']=pin;
+ const r=await fetch(u,{method:'POST',headers:h,body:JSON.stringify(b)}),j=await r.json().catch(()=>({}));
+ if(r.status===401&&j.needPin&&!retry){const p=prompt(pin?'รหัสบันทึกไม่ถูกต้อง ใส่ใหม่อีกครั้ง':'ใส่รหัสบันทึก (PIN) — ใส่ครั้งเดียว เครื่องนี้จะจำไว้');if(!p)throw new Error('ยกเลิก: ยังไม่ได้ใส่รหัสบันทึก');localStorage.setItem('jkPin',p.trim());return jkApi(u,b,true)}
+ if(r.status===401&&j.needPin){localStorage.removeItem('jkPin')}
+ if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
 function jkParse(text){text=String(text).normalize("NFKC");const L=text.split(/\r?\n/),res=[],cl=[],unk=[];let date=null;const CLW=/^(.*?[\u0E00-\u0E7Fa-zA-Z])\s+((?:(?:บน|ล่าง)\s*)?\d{2}(?:[\s,]+(?:(?:บน|ล่าง)\s*)?\d{2})*)\s*$/;const closed=/::/.test(text)||(!/\d{3}\s*-\s*\d{2}\s*(=|\s+\S)/.test(text)&&L.some(x=>/(บน|ล่าง)\s*\d{2}/.test(x)&&CLW.test(x.trim())));
 for(const raw of L){const line=raw.trim();if(!line)continue;const d=jkDate(line);if(d&&!/::|=/.test(line)){date=d;continue}
 if(closed){let m=line.match(/^(.*?)::\s*([\dบล\s]+)$/);if(!m){m=line.match(CLW);if(m)m[2]=m[2].replace(/บน/g,"บ ").replace(/ล่าง/g,"ล ").replace(/[,\s]+/g," ")}if(!m)continue;const name=m[1].replace(/^[^฀-๿a-zA-Z0-9]+/,'').replace(/^[A-Za-z]{2}\s+(?=[฀-๿])/,'').trim(),k=JK_ALIAS[JK_NORM(name)];const v=m[2].trim().replace(/\s+/g,' ');if(!k||!LOT[k]){unk.push(name);continue}cl.push({k,name,v,date})}
@@ -2755,7 +2761,7 @@ else{const m=line.match(/(\d{3})\s*-\s*(\d{2})\s*=\s*(.+)$/)||(()=>{const z=line
 return{closed,res,cl,unk,date}}
 (function(){const btn=document.createElement('button');btn.type='button';btn.id='jkPaste';btn.textContent='📋 วางผล/เลขปิด';const a=document.getElementById('jkRefresh')||document.getElementById('dbClosed');if(a)a.after(btn);
 const P=document.getElementById('jkPanel'),B=document.getElementById('jkBody'),H=P.querySelector('h2'),esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
-const api=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json','x-jk':'1'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j});
+const api=(u,b)=>jkApi(u,b);
 btn.onclick=()=>{H.textContent='📋 วางสรุปผลรายวัน หรือ แจ้งเลขปิดรับ';P.style.display='flex';
 B.innerHTML='<textarea id="jkText" rows="10" style="width:100%;font:inherit" placeholder="วางข้อความทั้งก้อนที่นี่ (สรุปผลรายวัน หรือ แจ้งเลขปิดรับ)"></textarea><div class="row" style="margin-top:8px"><button type="button" id="jkRead">🔍 อ่านข้อความ</button></div><div id="jkOut" style="margin-top:10px"></div>';
 document.getElementById('jkRead').onclick=()=>{const p=jkParse(document.getElementById('jkText').value),O=document.getElementById('jkOut');window._jkP=p;

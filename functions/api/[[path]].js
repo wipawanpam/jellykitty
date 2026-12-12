@@ -3,7 +3,7 @@
 //   GITHUB_TOKEN  = fine-grained token ที่ให้สิทธิ์ Contents: Read and write เฉพาะ repo นี้ (ตั้งเป็น Secret)
 //   GITHUB_REPO   = ชื่อบัญชี/ชื่อ repo เช่น yourname/jellykitty
 //   GITHUB_BRANCH = main (ไม่ใส่ก็ได้)
-// ทั้งเว็บต้องล็อกด้วย Cloudflare Access — ถ้าไม่มีหัวข้อมูลผู้ใช้จาก Access จะไม่ยอมให้บันทึก
+//   SAVE_PIN      = รหัสบันทึก (ตั้งเป็น Secret) — คนที่มีลิงก์ดูได้ แต่บันทึกได้เฉพาะคนที่รู้รหัสนี้
 import { applyRows, applyClosed } from '../../lib/store.mjs';
 
 const json = (o, c = 200) => new Response(JSON.stringify(o), { status: c, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -13,8 +13,11 @@ const b64e = s => { const b = new TextEncoder().encode(s); let r = ''; for (let 
 export async function onRequest({ request, env, params }) {
   const p = '/' + [].concat(params.path || []).join('/');
   if (request.method !== 'POST' || request.headers.get('x-jk') !== '1') return json({ error: 'forbidden' }, 403);
+  // ผ่านได้ 2 ทาง: ล็อกอินผ่าน Cloudflare Access หรือใส่รหัสบันทึก (SAVE_PIN ตั้งเป็น Secret ใน Cloudflare)
   const who = request.headers.get('cf-access-authenticated-user-email');
-  if (!who) return json({ error: 'ต้องเข้าเว็บผ่าน Cloudflare Access ก่อนจึงจะบันทึกได้' }, 403);
+  const pin = request.headers.get('x-jk-pin') || '';
+  const pinOk = !!env.SAVE_PIN && pin.length === env.SAVE_PIN.length && pin === env.SAVE_PIN;
+  if (!who && !pinOk) return json({ error: env.SAVE_PIN ? 'รหัสบันทึกไม่ถูกต้อง' : 'ยังไม่ได้ตั้งรหัสบันทึก (SAVE_PIN) ใน Cloudflare', needPin: !!env.SAVE_PIN }, env.SAVE_PIN ? 401 : 403);
   if (p === '/fetch') return json({ error: 'ปุ่มดึงผลอัตโนมัติใช้ได้เฉพาะในคอม · บนเว็บ/มือถือให้ใช้ 📋 วางผล' }, 501);
   if (p !== '/save' && p !== '/saveClosed') return json({ error: 'not found' }, 404);
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return json({ error: 'ยังไม่ได้ตั้งค่า GITHUB_TOKEN / GITHUB_REPO ใน Cloudflare' }, 500);

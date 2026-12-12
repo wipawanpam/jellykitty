@@ -3,7 +3,7 @@
 JellyKitty is a private lottery-statistics web app. It is one page, `site/index.html`, and all of its data lives inside that page.
 
 - **On the computer:** `node serve.js` runs it at http://127.0.0.1:5330.
-- **Online:** Cloudflare Pages serves it, locked with Cloudflare Access.
+- **Online:** a Cloudflare Worker (`wrangler.jsonc`, `src/worker.js`) serves only `site/` at https://jellykitty29.wipawan-wpb.workers.dev. Anyone with the link can view it; saving needs the save PIN (`SAVE_PIN` secret) or Cloudflare Access.
 - **Saving online:** `functions/api/[[path]].js` commits `site/index.html` to the private GitHub repo.
 
 Background notes from earlier sessions are in `docs/claude-memory/`. Read `MEMORY.md` there first.
@@ -15,7 +15,7 @@ Background notes from earlier sessions are in `docs/claude-memory/`. Read `MEMOR
   - Closed numbers are in `const CLOSED={…}` (one line of JSON).
 - `lib/store.mjs` has the save logic (`applyRows`, `applyClosed`). The local server and the online function both use it.
 - `serve.js` is the local server. It also has the ExpHuay fetch button, which uses hidden Edge and only works on the computer. If a git remote is set, it runs `git pull` before saving and `git push` after.
-- `functions/api/[[path]].js` is the Cloudflare Pages Function for `/api/save` and `/api/saveClosed`. It refuses to save without a Cloudflare Access user.
+- `functions/api/[[path]].js` is the Cloudflare Pages Function for `/api/save` and `/api/saveClosed`. It refuses to save without the save PIN or a Cloudflare Access user.
 
 ## Rules the user set
 - Reply in Thai and refer to the user neutrally. End result reports with: "ทั้งหมดนี้เป็นสถิติย้อนหลัง ไม่ใช่การทำนายค่ะ".
