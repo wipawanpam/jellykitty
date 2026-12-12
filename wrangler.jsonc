@@ -9,5 +9,8 @@
     "run_worker_first": ["/api/*"]
   },
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  // ชื่อ repo ที่จะบันทึกผลกลับไป (ไม่ใช่ความลับ) · GITHUB_TOKEN ต้องตั้งเป็น Secret ใน Cloudflare เท่านั้น
+  "vars": { "GITHUB_REPO": "wipawanpam/jellykitty", "GITHUB_BRANCH": "main" },
+  "keep_vars": true
 }
