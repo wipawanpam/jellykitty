@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>JellyKitty</title>
+<meta name="claude:search" content="แดชบอร์ดวิเคราะห์สถิติผลหวยหุ้นนิเคอิเช้า คำนวณเลขรูด 2 ตัว 6 ชุด เลขวิน 6 ตัว เลข 3 ตัว 3 ชุด พร้อม backtesting แบบ walk-forward ธีม Aqua Splash (Pantone 2027)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101C35">
+<style>
+@font-face{font-family:"Anuphan";src:url("fonts/Anuphan-wght.ttf") format("truetype");font-weight:100 700;font-style:normal;font-display:swap}
+/* ===== CI: Midnight Wealth – Imperial Gold (แก้สีทั้งเว็บได้จากตรงนี้จุดเดียว) ===== */
+:root{
+--navy:#101C35;--gold:#D4AF57;--teal:#176B70;--burg:#8E3445;--ivory:#F2E9D8;
+--navy-2:#17264A;--navy-3:#1E3160;--line:#2C3D66;--gold-hi:#E3C47A;--teal-tx:#4FB8B3;--burg-tx:#E08A99;--ivory-mu:#ADB3C2;
+--bg:var(--navy);--card:var(--navy-2);--tx:var(--ivory);--mu:var(--ivory-mu);--bd:var(--line);
+--ac:var(--gold);--ok:var(--teal-tx);--sw:var(--gold);--rv:var(--ivory);--bad:var(--burg-tx);
+--aq:var(--teal);--aqd:var(--gold);--oak:var(--gold);--es:var(--gold);--num:var(--gold);--hibg:color-mix(in srgb,var(--gold) 16%,transparent);
+--sh:0 1px 2px rgba(0,0,0,.3),0 14px 30px -16px rgba(0,0,0,.65);
+--fs:"Sitka Display","Sitka Heading","Georgia","Anuphan",serif;
+--fn:"Segoe UI Variable Display","Segoe UI","Anuphan",system-ui,sans-serif;
+--fb:"Anuphan","Leelawadee UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:var(--fb);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,color-mix(in srgb,var(--navy-3) 55%,var(--bg)) 0,var(--bg) 420px) fixed,var(--bg)}
+main{max-width:1000px;margin:auto;padding:36px 18px 56px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}
+h1{font-family:var(--fs);font-size:46px;font-weight:400;letter-spacing:-.6px;line-height:1.05;margin:0 0 10px;color:var(--ivory)}
+h1 em{font-style:italic;color:var(--gold)}
+#src{font-size:12.5px;max-width:760px}
+a{color:var(--gold-hi)}a:hover{color:var(--gold)}
+h2{font-family:var(--fb);font-size:15px;font-weight:650;letter-spacing:.1px;margin:0 0 10px;display:flex;align-items:center;gap:9px}
+.card h2::before{content:"";flex:none;width:6px;height:18px;border-radius:3px;background:var(--gold)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:var(--sh)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mu{color:var(--mu);font-size:12.5px}
+select,button,textarea,input{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--navy);color:var(--tx);transition:border-color .15s,background .15s,box-shadow .15s,color .15s}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mu) 75%,transparent)}
+select:focus,input:focus,textarea:focus,button:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+button{cursor:pointer;font-weight:600;background:var(--navy-2)}
+button:hover{background:var(--navy-3);border-color:color-mix(in srgb,var(--gold) 70%,var(--bd));color:var(--gold-hi)}
+button:active{transform:translateY(1px)}
+button.p{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+button.p:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--navy)}
+button:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.45;cursor:not-allowed;transform:none}
+details>summary{cursor:pointer}details>summary:hover{color:var(--gold-hi)}
+textarea{width:100%;height:96px;font-family:"Cascadia Mono",Consolas,monospace;font-size:13px}
+code{color:var(--gold-hi)}
+.num{font-family:var(--fn);font-size:30px;font-weight:700;color:var(--num);letter-spacing:1.5px;font-variant-numeric:tabular-nums;line-height:1.3}
+.chip{display:inline-block;background:color-mix(in srgb,var(--teal) 55%,var(--card));color:var(--ivory);border-radius:999px;padding:3px 10px;margin:2px;font-weight:600;font-variant-numeric:tabular-nums}
+.warn{border-left:3px solid var(--burg);padding:4px 0 4px 12px;background:color-mix(in srgb,var(--burg) 16%,transparent);border-radius:0 8px 8px 0}
+.card.warn{border-left:4px solid var(--burg);border-radius:14px;padding:18px 20px}
+.ok{color:var(--ok)}
+.hi{color:var(--num);font-weight:700;background:var(--hibg);border-radius:4px;padding:0 3px}
+.bad{color:var(--bad);font-weight:600}
+ul.ck{margin:6px 0;padding-left:20px}ul.ck li{margin:3px 0}
+pre{font-family:var(--fb)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th{font-weight:600;font-size:11.5px;letter-spacing:.4px;color:var(--gold);background:var(--navy-3)}
+th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}
+tr:hover td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
+::selection{background:color-mix(in srgb,var(--gold) 40%,transparent);color:var(--ivory)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--gold) 50%,var(--line))}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Lucky Days, Rich Ways.</div>
+<h1>Jelly<em>Kitty</em></h1>
+<div class="card" id="dash"><div class="row" style="gap:8px;flex-wrap:wrap"><b>หมวด:</b><button class="p" id="dbDay" type="button">📊 สรุปผลประจำวัน</button><button id="dbAna" type="button">🧮 การคำนวณ</button><button id="dbCalc" type="button">🎯 ทำนายเลขปิด</button><button id="dbClosed" type="button">🚫 เลขปิด</button><button id="dbDbl" type="button">👯 เบิ้ล</button><button id="dbPw" type="button">📅 กำลังวัน</button><button id="dbGo" type="button">🧭 วันนี้ไปไหนดี ?</button><span class="mu">วันที่</span><select id="dbDate"></select><select id="dbPer" title="ช่วงเวลาของสรุปเลขปิด"><option value="d">รายวัน</option><option value="w">รายสัปดาห์</option><option value="m">รายเดือน</option></select><button id="dbHide" type="button" title="ซ่อน/แสดง">▾</button></div><div id="dbOut" style="margin-top:10px"></div></div>
+<div id="anaWrap" hidden><div class="card"><div class="row">
+<b>หวย:</b><input id="lotq" type="search" size="12" placeholder="🔍 ค้นหาหวย…" autocomplete="off" aria-label="ค้นหาชื่อหวย"> <select id="lot"><option value="nk">หุ้นนิเคอิเช้า</option><option value="cn">หวยจีน VIP เช้า</option><option value="cs">หุ้นจีนเช้า</option><option value="hs">หุ้นฮั่งเส็งเช้า</option><option value="ls">ลาวทีวี</option><option value="hv">ฮั่งเส็ง VIP เช้า</option><option value="tw">หุ้นไต้หวัน</option><option value="kr">หุ้นเกาหลี</option><option value="np">หุ้นนิเคอิบ่าย</option><option value="cp">หุ้นจีนบ่าย</option><option value="hp">หุ้นฮั่งเส็งบ่าย</option><option value="cv">หวยจีน VIP บ่าย</option><option value="sg">หุ้นสิงคโปร์</option><option value="hw">ฮั่งเส็ง VIP บ่าย</option><option value="hn">ฮานอย VIP</option><option value="hd">ฮานอยพัฒนา</option><option value="hm">ฮานอยปกติ</option><option value="lp">ลาวพัฒนา</option><option value="lk">ลาวสามัคคี</option><option value="te">หุ้นไทยเย็น</option><option value="ind">หุ้นอินเดีย</option><option value="eg">หุ้นอียิปต์</option><option value="uk">หุ้นอังกฤษ</option><option value="de">หุ้นเยอรมัน</option><option value="ru">หุ้นรัสเซีย</option><option value="dj">หุ้นดาวโจนส์</option><option value="nv">นิเคอิ VIP เช้า</option><option value="tv">ไต้หวัน VIP</option><option value="kv">เกาหลี VIP</option><option value="nw">นิเคอิ VIP บ่าย</option><option value="sv">สิงคโปร์ VIP</option><option value="uv">อังกฤษ VIP</option><option value="dv">เยอรมัน VIP</option><option value="rv">รัสเซีย VIP</option><option value="jv">ดาวโจนส์ VIP</option><option value="l01">ลาวประตูชัย</option><option value="l02">ลาวสันติภาพ</option><option value="l03">ประชาชนลาว</option><option value="l04">ลาว Extra</option><option value="l05">ลาวเช้า</option><option value="l06">ลาวพัฒนาเช้า</option><option value="l07">ลาวพิเศษ</option><option value="l08">ลาว HD</option><option value="l09">ลาวสตาร์</option><option value="l11">ลาวอาเซียน</option><option value="l12">ลาวสามัคคี VIP</option><option value="l13">ลาว VIP</option><option value="l14">ลาวสตาร์ VIP</option><option value="l15">ลาวกาชาด</option><option value="h01">ฮานอยเช้า</option><option value="h02">ฮานอยอาเซียน</option><option value="h03">ฮานอย HD</option><option value="h04">ฮานอยสตาร์</option><option value="h05">ฮานอยทีวี</option><option value="h06">ฮานอยกาชาด</option><option value="h07">ฮานอยเฉพาะกิจ</option><option value="h08">ฮานอยสามัคคี</option><option value="h09">ฮานอยพิเศษ</option><option value="h10">เวียดนามปกติ ออนไลน์</option><option value="h11">เวียดนาม VIP ออนไลน์</option><option value="h12">ฮานอย 4D</option><option value="h13">ฮานอย Extra</option><option value="h14">ฮานอยดึก</option><option value="my">มาเลเซีย</option><option value="eu">ยูโร</option><option value="bk">ธ.ก.ส.</option><option value="gsb">ออมสิน</option><option value="gov">รัฐบาลไทย</option></select>
+<b>ย้อนหลัง:</b><select id="per"><option>30</option><option>60</option><option>90</option><option>120</option><option value="9999">ทั้งหมดที่มี</option></select>
+<input id="pre" type="hidden" value="ค่าเริ่มต้น 30/25/20/15/10">
+<b>เลขเปิด:</b><input id="o3" value="619" size="3" maxlength="3"> - <input id="o2" value="14" size="2" maxlength="2"> <b>หรือ Open:</b><input id="op" size="12" placeholder="59722.32 +367.33 / 619-14" title="ใส่ค่าดัชนี Open (มีทศนิยม) หรือเลขเปิด 3 ตัว-2 ตัว อย่างใดอย่างหนึ่ง"> <span class="mu">K (เว้นว่าง = คำนวณเอง)</span><span class="mu">Prev.Close</span><input id="pc" size="9" placeholder="10768.18"> <input id="kk" size="2" maxlength="2"> <select id="dir"><option value="dn">Change ลง</option><option value="up">Change ขึ้น</option></select> <button class="p" id="go">วิเคราะห์</button></div><div class="mu" id="opinfo" style="margin-top:6px"></div>
+<details style="margin-top:8px"><summary>นำเข้าผลจริงเพิ่ม (รูปแบบ: <code>2026-12-08 721 15</code> · หวยที่มีเลข 4 ตัว ใส่ต่อท้ายได้ เช่น <code>2026-12-09 223 92 9223</code> บรรทัดละงวด)</summary>
+<textarea id="imp" placeholder="2026-12-09 123 45"></textarea><button id="add">เพิ่มข้อมูล</button></details></div>
+<div id="out"></div></div>
+<footer class="mu" id="src" style="margin-top:28px;padding-top:14px;border-top:1px solid var(--bd)"></footer>
+<script>
+const LOT_GROUPS={"หุ้นปกติ": ["dj","nk","cs","hs","tw","np","kr","cp","hp","sg","te","ind","my","eg","uk","de","ru","gsb","gov","bk"], "หุ้น VIP": ["jv","nv","cn","hv","tv","kv","nw","cv","hw","sv","uv","dv","rv"], "ลาว-ฮานอย": ["l01","l02","l03","l05","l04","h01","l06","h02","ls","h03","l07","h04","l08","h05","l09","h07","h06","h09","h08","hm","h10","hn","hd","h11","lp","lk","l11","h12","l12","l13","l14","h13","h14","l15","eu"]};
+// ผลจริงที่ถอดจากภาพหน้า ExpHuay ที่ผู้ใช้ส่งมา (ไม่รวมวัน งดออกผล: 2026-11-23, 2026-11-03)
+const RAW=`2026-12-11 812 92
+2026-12-10 677 78
+2026-12-08 721 15
+2026-12-07 848 25
+2026-12-04 745 45
+2026-12-03 849 76
+2026-12-02 752 67
+2026-12-01 441 66
+2026-11-30 529 18
+2026-11-27 204 88
+2026-11-26 695 33
+2026-11-25 043 20
+2026-11-24 579 14
+2026-11-20 504 17
+2026-11-19 087 59
+2026-11-18 654 89
+2026-11-17 667 35
+2026-11-16 250 85
+2026-11-13 672 36
+2026-11-12 416 57
+2026-11-11 248 90
+2026-11-10 578 28
+2026-11-09 134 57
+2026-11-06 861 29
+2026-11-05 351 12
+2026-11-04 536 50
+2026-11-02 511 00
+2026-10-30 978 69
+2026-10-29 128 09
+2026-10-28 710 73
+2026-10-27 129 64
+2026-12-09 866 67`;
+const RAW2=`2026-12-12 057 86
+2026-12-11 546 06
+2026-12-10 966 25
+2026-12-08 021 52
+2026-12-07 638 92
+2026-12-06 149 39
+2026-12-05 937 99
+2026-12-04 581 80
+2026-12-03 351 18
+2026-12-02 366 81
+2026-12-01 514 24
+2026-11-30 486 55
+2026-11-29 463 70
+2026-11-28 976 56
+2026-11-27 258 70
+2026-11-26 513 10
+2026-11-25 332 63
+2026-11-24 077 43
+2026-11-23 483 78
+2026-11-22 700 75
+2026-11-21 334 91
+2026-11-20 733 70
+2026-11-19 090 45
+2026-11-18 281 15
+2026-11-17 268 09
+2026-11-16 270 83
+2026-11-15 902 07
+2026-11-14 806 33
+2026-11-13 673 27
+2026-11-12 956 25
+2026-11-11 186 20
+2026-11-10 453 26
+2026-11-09 817 49
+2026-11-08 556 60
+2026-12-09 160 17`;
+const RAW3=`2026-12-11 914 96
+2026-12-10 748 03
+2026-12-08 341 17
+2026-12-07 495 11
+2026-12-04 508 12
+2026-12-03 634 91
+2026-12-02 694 48
+2026-12-01 122 52
+2026-11-30 700 98
+2026-11-27 140 36
+2026-11-26 172 36
+2026-11-25 000 60
+2026-11-24 087 50
+2026-11-23 058 19
+2026-11-20 576 44
+2026-11-19 452 89
+2026-11-18 859 93
+2026-11-17 488 10
+2026-11-16 537 42
+2026-11-13 540 58
+2026-11-12 686 12
+2026-11-11 367 13
+2026-11-10 966 17
+2026-11-09 624 46
+2026-11-06 695 14
+2026-11-05 877 08
+2026-11-04 191 92
+2026-11-03 307 61
+2026-11-02 239 61
+2026-10-30 308 12
+2026-10-29 089 29
+2026-10-28 003 30
+2026-12-09 893 25`;
+const RAW4=`2026-12-11 036 07
+2026-12-10 960 69
+2026-12-08 445 59
+2026-12-07 678 74
+2026-12-04 008 54
+2026-12-03 238 97
+2026-12-02 064 25
+2026-12-01 583 60
+2026-11-30 074 97
+2026-11-27 644 56
+2026-11-26 381 80
+2026-11-25 568 03
+2026-11-24 594 80
+2026-11-23 710 70
+2026-11-20 191 71
+2026-11-19 546 29
+2026-11-18 148 69
+2026-11-17 161 23
+2026-11-16 544 84
+2026-11-13 648 07
+2026-11-12 289 03
+2026-11-11 269 35
+2026-11-10 887 92
+2026-11-09 115 29
+2026-11-06 333 65
+2026-11-05 903 53
+2026-11-04 966 69
+2026-11-03 529 97
+2026-11-02 741 99
+2026-10-30 566 01
+2026-10-29 671 88
+2026-10-28 064 32
+2026-12-09 493 85`;
+const RAW5=`2026-12-12 572 11
+2026-12-11 315 39
+2026-12-10 534 89
+2026-12-08 930 97
+2026-12-07 837 05
+2026-12-06 458 89
+2026-12-05 049 33
+2026-12-04 290 22
+2026-12-03 108 17
+2026-12-02 701 41
+2026-12-01 232 03
+2026-11-30 152 13
+2026-11-29 263 93
+2026-11-28 702 74
+2026-11-27 521 91
+2026-11-26 303 52
+2026-11-25 713 39
+2026-11-24 748 43
+2026-11-23 204 73
+2026-11-22 945 22
+2026-11-21 108 90
+2026-11-20 262 42
+2026-11-19 191 82
+2026-11-18 113 30
+2026-11-17 679 05
+2026-11-16 687 44
+2026-11-15 958 95
+2026-11-14 053 80
+2026-11-13 894 84
+2026-11-12 231 67
+2026-11-11 604 73
+2026-11-10 653 74
+2026-11-09 975 01
+2026-12-09 207 22`;
+const RAW6=`2026-12-12 171 73
+2026-12-11 852 70
+2026-12-10 204 18
+2026-12-08 588 84
+2026-12-07 619 58
+2026-12-06 923 33
+2026-12-05 784 26
+2026-12-04 630 47
+2026-12-03 026 23
+2026-12-02 134 23
+2026-12-01 254 03
+2026-11-30 757 25
+2026-11-29 509 03
+2026-11-28 515 71
+2026-11-27 638 04
+2026-11-26 954 78
+2026-11-25 357 37
+2026-11-24 168 65
+2026-11-23 956 62
+2026-11-22 990 43
+2026-11-21 108 70
+2026-11-20 665 09
+2026-11-19 119 23
+2026-11-18 067 94
+2026-11-17 794 68
+2026-11-16 594 63
+2026-11-15 465 44
+2026-11-14 601 70
+2026-11-13 845 49
+2026-11-12 780 59
+2026-11-11 625 50
+2026-11-10 763 34
+2026-11-09 087 80
+2026-12-09 803 17`;
+const RAW7=`2026-12-11 439 73
+2026-12-10 012 83
+2026-12-08 681 53
+2026-12-07 628 18
+2026-12-04 346 63
+2026-12-03 309 08
+2026-12-02 201 03
+2026-12-01 004 49
+2026-11-30 955 47
+2026-11-27 808 27
+2026-11-26 181 38
+2026-11-25 543 92
+2026-11-24 235 46
+2026-11-23 189 60
+2026-11-20 329 60
+2026-11-19 689 02
+2026-11-18 491 80
+2026-11-17 211 97
+2026-11-16 008 04
+2026-11-13 512 25
+2026-11-12 187 28
+2026-11-11 715 23
+2026-11-10 192 22
+2026-11-09 164 08
+2026-11-06 074 98
+2026-11-05 472 19
+2026-11-04 891 63
+2026-11-03 754 60
+2026-11-02 014 69
+2026-10-30 183 50
+2026-10-29 833 25
+2026-10-28 558 35
+2026-12-09 329 52`;
+const RAW8=`2026-12-11 612 84
+2026-12-10 496 64
+2026-12-08 236 74
+2026-12-07 862 72
+2026-12-04 834 70
+2026-12-03 804 24
+2026-12-02 480 89
+2026-12-01 291 56
+2026-11-30 435 73
+2026-11-27 462 60
+2026-11-26 402 15
+2026-11-25 687 31
+2026-11-24 118 05
+2026-11-23 013 24
+2026-11-20 637 91
+2026-11-19 228 67
+2026-11-18 361 99
+2026-11-17 262 91
+2026-11-16 453 69
+2026-11-13 222 83
+2026-11-12 205 01
+2026-11-11 106 88
+2026-11-10 618 26
+2026-11-09 592 98
+2026-11-06 990 11
+2026-11-05 101 42
+2026-11-04 943 17
+2026-11-03 726 42
+2026-11-02 168 02
+2026-10-30 066 98
+2026-10-29 664 25
+2026-10-28 689 64
+2026-12-09 232 04`;
+const RAW9=`2026-12-11 461 43
+2026-12-10 404 05
+2026-12-08 233 97
+2026-12-07 336 37
+2026-12-04 473 17
+2026-12-03 990 17
+2026-12-02 273 88
+2026-12-01 585 10
+2026-11-30 075 64
+2026-11-27 111 95
+2026-11-26 916 54
+2026-11-25 162 01
+2026-11-24 463 98
+2026-11-20 665 56
+2026-11-19 421 93
+2026-11-18 428 85
+2026-11-17 043 59
+2026-11-16 202 33
+2026-11-13 235 99
+2026-11-12 936 23
+2026-11-11 859 01
+2026-11-10 958 08
+2026-11-09 550 73
+2026-11-06 477 13
+2026-11-05 790 73
+2026-11-04 863 23
+2026-11-02 186 25
+2026-10-30 011 36
+2026-10-29 947 28
+2026-10-28 419 82
+2026-12-09 499 34`;
+const RAW10=`2026-12-11 436 74
+2026-12-08 818 94
+2026-12-07 924 82
+2026-12-04 106 14
+2026-12-03 520 23
+2026-12-02 243 97
+2026-12-01 146 28
+2026-11-30 374 72
+2026-11-27 402 98
+2026-11-26 404 32
+2026-11-25 636 24
+2026-11-24 360 77
+2026-11-23 437 98
+2026-11-20 639 81
+2026-11-19 320 21
+2026-11-18 941 89
+2026-11-17 852 26
+2026-11-16 078 01
+2026-11-13 879 19
+2026-11-12 798 76
+2026-11-11 974 20
+2026-11-10 154 05
+2026-11-09 549 29
+2026-11-06 578 31
+2026-11-05 109 40
+2026-11-04 569 70
+2026-11-03 699 69
+2026-11-02 068 90
+2026-10-30 378 42
+2026-10-29 820 98
+2026-10-28 318 45
+2026-12-09 745 73
+2026-12-10 510 65`;
+const RAW11=`2026-12-11 741 02
+2026-12-08 278 92
+2026-12-07 186 34
+2026-12-04 252 10
+2026-12-03 662 73
+2026-12-02 335 54
+2026-12-01 089 54
+2026-11-30 243 66
+2026-11-27 477 89
+2026-11-26 688 87
+2026-11-25 601 64
+2026-11-24 965 09
+2026-11-23 374 06
+2026-11-20 080 82
+2026-11-19 162 13
+2026-11-18 475 42
+2026-11-17 817 67
+2026-11-16 384 24
+2026-11-13 760 95
+2026-11-12 855 37
+2026-11-11 592 12
+2026-11-10 704 09
+2026-11-09 895 91
+2026-11-06 186 12
+2026-11-05 698 48
+2026-11-04 950 53
+2026-11-03 597 65
+2026-11-02 332 90
+2026-10-30 442 77
+2026-10-29 865 18
+2026-10-28 483 51
+2026-12-09 329 49
+2026-12-10 443 86`;
+const RAW13=`2026-12-11 729 85
+2026-12-08 043 86
+2026-12-07 229 12
+2026-12-04 841 43
+2026-12-03 484 09
+2026-12-02 275 94
+2026-12-01 869 13
+2026-11-30 856 67
+2026-11-27 523 59
+2026-11-26 264 81
+2026-11-25 083 04
+2026-11-24 887 06
+2026-11-23 381 36
+2026-11-20 517 32
+2026-11-19 949 60
+2026-11-18 489 24
+2026-11-17 913 05
+2026-11-16 318 66
+2026-11-13 184 86
+2026-11-12 270 96
+2026-11-11 966 07
+2026-11-10 859 42
+2026-11-06 917 08
+2026-11-05 625 62
+2026-11-04 863 66
+2026-11-03 929 54
+2026-11-02 383 91
+2026-10-30 674 29
+2026-10-29 603 88
+2026-10-28 791 88
+2026-12-09 618 25
+2026-12-10 914 96`;
+const RAW14=`2026-12-12 521 45
+2026-12-11 552 61
+2026-12-07 548 86
+2026-12-08 145 56
+2026-12-06 627 41
+2026-12-05 974 76
+2026-12-04 811 06
+2026-12-03 404 47
+2026-12-02 092 62
+2026-12-01 917 31
+2026-11-30 716 49
+2026-11-29 816 48
+2026-11-28 563 33
+2026-11-27 427 99
+2026-11-26 042 15
+2026-11-25 247 75
+2026-11-24 702 39
+2026-11-23 266 52
+2026-11-22 103 83
+2026-11-21 616 71
+2026-11-20 205 49
+2026-11-19 596 60
+2026-11-18 062 23
+2026-11-17 422 04
+2026-11-16 140 54
+2026-11-15 668 20
+2026-11-14 131 23
+2026-11-13 436 03
+2026-11-12 031 32
+2026-11-11 197 37
+2026-11-10 247 58
+2026-11-09 604 48
+2026-11-08 030 38
+2026-12-09 692 68
+2026-12-10 229 83`;
+const RAW15=`2026-12-11 997 68 5997
+2026-12-10 004 31 7004
+2026-12-08 237 10 3237
+2026-12-07 817 65 3817
+2026-12-06 796 44 5796
+2026-12-05 939 17 0939
+2026-12-04 591 42 6591
+2026-12-03 977 68 4977
+2026-12-02 845 42 8845
+2026-12-01 959 69 8959
+2026-11-30 551 02 3551
+2026-11-29 723 37 0723
+2026-11-28 720 27 3720
+2026-11-27 905 49 9905
+2026-11-26 375 48 6375
+2026-11-25 882 35 8882
+2026-11-24 095 66 3095
+2026-11-23 271 61 8271
+2026-11-22 335 01 0335
+2026-11-21 660 15 5660
+2026-11-20 875 33 4875
+2026-11-19 664 13 2664
+2026-11-18 263 14 9263
+2026-11-17 641 37 8641
+2026-11-16 948 23 5948
+2026-11-15 580 45 0580
+2026-11-14 215 17 4215
+2026-11-13 997 60 9997
+2026-11-12 257 71 0257
+2026-11-11 373 32 5373
+2026-11-10 746 34 6746
+2026-11-09 261 56
+2026-11-08 349 97
+2026-12-09 051 66 5051`;
+const RAW16=`2026-12-11 671 21
+2026-12-10 036 42
+2026-12-08 419 04
+2026-12-07 099 79
+2026-12-06 979 54
+2026-12-05 258 48
+2026-12-04 844 29
+2026-12-03 685 62
+2026-12-02 879 48
+2026-12-01 691 39
+2026-11-30 477 76
+2026-11-29 723 27
+2026-11-28 370 80
+2026-11-27 453 27
+2026-11-26 878 48
+2026-11-25 960 42
+2026-11-24 198 56
+2026-11-23 183 86
+2026-11-22 085 35
+2026-11-21 188 52
+2026-11-20 763 95
+2026-11-19 356 44
+2026-11-18 572 31
+2026-11-17 354 41
+2026-11-16 078 67
+2026-11-15 637 36
+2026-11-14 391 71
+2026-11-13 668 40
+2026-11-12 787 32
+2026-11-11 473 90
+2026-11-10 811 71
+2026-11-09 304 86
+2026-11-08 402 22
+2026-12-09 204 45`;
+const RAW17=`2026-12-11 871 68 5871
+2026-12-08 985 08 2985
+2026-12-07 923 31 3923
+2026-12-06 649 53 8649
+2026-12-05 016 98 0016
+2026-12-04 320 88 3320
+2026-12-03 768 07 0768
+2026-12-02 304 29 7304
+2026-12-01 839 61 5839
+2026-11-30 369 01 1369
+2026-11-29 612 49 2612
+2026-11-28 191 33 4191
+2026-11-27 334 92 5334
+2026-11-26 621 11 9621
+2026-11-25 302 91 5302
+2026-11-24 489 30 7489
+2026-11-23 495 45 4495
+2026-11-22 286 21 2286
+2026-11-21 804 86 6804
+2026-11-20 760 87 0760
+2026-11-19 178 62 5178
+2026-11-18 915 95 1915
+2026-11-17 865 20 9865
+2026-11-16 403 14 7403
+2026-11-15 225 38 1225
+2026-11-14 893 91 0893
+2026-11-13 451 01 5451
+2026-11-12 454 76 3454
+2026-11-11 129 79 4129
+2026-11-10 683 92 3683
+2026-11-09 372 96
+2026-12-09 177 76 2177
+2026-12-10 951 05`;
+const RAW18=`2026-12-10 838 38
+2026-12-09 223 92
+2026-12-08 215 32
+2026-12-07 683 56
+2026-12-04 354 03
+2026-12-03 972 29
+2026-12-01 737 17
+2026-11-30 705 07
+2026-11-27 103 41
+2026-11-26 823 78
+2026-11-25 801 18
+2026-11-24 179 01
+2026-11-23 791 57
+2026-11-20 947 39
+2026-11-19 727 87
+2026-11-18 341 53
+2026-11-17 441 94
+2026-11-16 071 00
+2026-11-13 900 09
+2026-11-12 836 98
+2026-11-11 193 21
+2026-11-10 546 35
+2026-11-09 038 70
+2026-11-06 098 80
+2026-11-05 079 40
+2026-11-04 808 88
+2026-11-03 713 57
+2026-11-02 155 81
+2026-10-30 206 32
+2026-10-29 294 32
+2026-10-28 618 06`;
+const RAW19=`2026-12-11 862 58
+2026-12-10 147 91
+2026-12-08 712 67
+2026-12-07 125 91
+2026-12-06 281 52
+2026-12-05 221 82
+2026-12-04 085 90
+2026-12-03 037 40
+2026-12-02 154 31
+2026-12-01 801 28
+2026-11-30 537 15
+2026-11-29 920 79
+2026-11-28 904 39
+2026-11-27 312 53
+2026-11-26 446 94
+2026-11-25 193 01
+2026-11-24 352 83
+2026-11-23 926 79
+2026-11-22 091 60
+2026-11-21 862 38
+2026-11-20 685 56
+2026-11-19 749 37
+2026-11-18 680 96
+2026-11-17 875 98
+2026-11-16 532 85
+2026-11-15 845 18
+2026-11-14 384 23
+2026-11-13 014 90
+2026-11-12 143 01
+2026-11-11 048 50
+2026-11-10 233 42
+2026-11-09 802 08
+2026-12-09 613 86`;
+const RAW12=`2026-12-12 887 90
+2026-12-11 472 51
+2026-12-08 510 07
+2026-12-07 691 90
+2026-12-06 044 74
+2026-12-05 576 89
+2026-12-04 968 35
+2026-12-03 356 78
+2026-12-02 230 26
+2026-12-01 958 39
+2026-11-30 240 30
+2026-11-29 396 17
+2026-11-28 136 25
+2026-11-27 247 51
+2026-11-26 892 99
+2026-11-25 518 03
+2026-11-24 282 02
+2026-11-23 279 49
+2026-11-22 967 34
+2026-11-21 280 35
+2026-11-20 887 08
+2026-11-19 368 54
+2026-11-18 049 19
+2026-11-17 873 58
+2026-11-16 425 51
+2026-11-15 173 11
+2026-11-14 885 59
+2026-11-13 917 81
+2026-11-12 202 50
+2026-11-11 905 18
+2026-11-10 622 85
+2026-11-09 988 07
+2026-12-09 702 35
+2026-12-10 279 08`;
+const PRE={"ค่าเริ่มต้น 30/25/20/15/10":{h:.30,r:.25,p:.20,q:.15,g:.10},"สะสมเป็นหลัก":{h:.6,r:.1,p:.2,q:.1,g:0},"ระยะสั้นเป็นหลัก":{h:.1,r:.6,p:.1,q:.1,g:.1},"เลขห่างหาย (Overdue)":{h:.1,r:.1,p:.1,q:.1,g:.6}};
+let D=[];const $=id=>document.getElementById(id);
+function parse(t){const m=new Map(D.map(d=>[d.d,d]));t.split("\n").forEach(l=>{const x=l.trim().split(/\s+/);if((x.length===3||(x.length===4&&/^\d{4}$/.test(x[3])))&&/^\d{4}-\d\d-\d\d$/.test(x[0])&&/^\d{3}$/.test(x[1])&&/^\d{2}$/.test(x[2])){const o={d:x[0],t:x[1],l:x[2]},p=m.get(x[0]);if(x[3])o.f=x[3];else if(p&&p.f&&p.t===o.t&&p.l===o.l)o.f=p.f;m.set(x[0],o)}});D=[...m.values()].sort((a,b)=>a.d<b.d?-1:1)}
+const norm=a=>{const m=Math.max(...a)||1;return a.map(x=>x/m)};
+function feat(L){const n=L[0].length,R=Math.min(10,n),pool=Array(10).fill(0),pr=Array(10).fill(0);
+L.forEach(a=>a.forEach((d,i)=>{pool[d]++;if(i>=n-R)pr[d]++}));
+const pos=L.map(a=>{const c=Array(10).fill(0);a.forEach(d=>c[d]++);return c}),gap=L.map(a=>{const g=Array(10).fill(n);a.forEach((d,i)=>g[d]=n-1-i);return g});
+return{n,hist:norm(pool),rec:norm(pr),cnt:pool,pos:pos.map(norm),rawpos:pos,gap:gap.map(norm)}}
+const ds=(f,p,d,w)=>w.h*f.hist[d]+w.r*f.rec[d]+w.p*f.pos[p][d]+w.g*f.gap[p][d];
+const mean=(f,d,w)=>f.pos.reduce((s,_,p)=>s+ds(f,p,d,w),0)/f.pos.length;
+const topK=(a,k)=>a.map((s,d)=>({d,s})).sort((x,y)=>y.s-x.s||x.d-y.d).slice(0,k);
+function cnt(keys){const c={};keys.forEach(k=>c[k]=(c[k]||0)+1);const m=Math.max(1,...Object.values(c));return k=>(c[k]||0)/m}
+// ===== 11 ธ.ค. 69 เปลี่ยนวินเป็น "เลขเย็น" (6 ตัวคะแนนต่ำสุด) สำหรับหวย VIP/ลาว/ฮานอย: backtest 13 เดือน 46 หวย เลขเย็น 54.5% vs ค่าสุ่ม 52.4% (z 4.78) · สูตรเดิม 50.6% (z −4.2) · รูดเย็น 61.6% vs เดิม 58.3% · หุ้นจริง/หวยทางการคงสูตรเดิม (สุ่มจริง ใช้แบบไหนก็เท่ากัน)
+const WIN_STOCK=new Set(["nk","np","cs","cp","hs","hp","tw","kr","sg","te","ind","eg","uk","ru","de","dj","gov","gsb","bk","my"]),WIN_COLD_START="2026-12-11";
+function coldTrack(d,st=WIN_COLD_START){window._ctC=window._ctC||{};const ck=d+st;if(window._ctC[ck])return window._ctC[ck];const W=PRE[$("pre").value],pr=(w,p)=>p[0]!==p[1]&&w.includes(p[0])&&w.includes(p[1]);let n=0,hn=0,ho=0;for(const o of $("lot").options){if(WIN_STOCK.has(o.value))continue;const all=rowsOf(o.value);all.forEach((y,i)=>{if(y.d<st||y.d>d||i<10)return;const p=predict(all.slice(Math.max(0,i-30),i),W),wn=p.win.map(x=>""+x.d).join(""),wo=p.winHot.map(x=>""+x.d).join(""),t2=y.t.slice(1);n++;hn+=(pr(wn,t2)||pr(wn,y.l))?1:0;ho+=(pr(wo,t2)||pr(wo,y.l))?1:0})}return window._ctC[ck]={n,hn,ho}}
+// 11 ธ.ค. 69 ปิด 🔥/🧊: backtest 13 เดือน หวยที่วินเข้าดี 7 วันไม่ได้เข้าดีต่อ (ร้อน 53.5% · กลาง 54.6% · เย็น 52.5%)
+const WF_OFF=true;
+function predict(tr,w){const n=tr.length,LO=[0,1].map(i=>tr.map(x=>+x.l[i])),TO=[0,1,2].map(i=>tr.map(x=>+x.t[i]));
+const fl=feat(LO),ft=feat(TO),out={};
+const sc=Array.from({length:10},(_,d)=>mean(fl,d,w));
+out.winHot=topK(sc,6);out.rutHot=topK(sc,2);{const kk=(tr.length&&tr[tr.length-1].k)||($("lot")&&$("lot").value);out.cold=!WIN_STOCK.has(kk);if(out.cold){const asc=sc.map((s,d)=>({d,s})).sort((x,y)=>x.s-y.s||y.d-x.d);out.win=asc.slice(0,6);out.rut=asc.slice(0,2)}else{out.win=out.winHot;out.rut=out.rutHot}}
+const pc=cnt(tr.map(x=>x.l)),pairs=[];
+for(let a=0;a<10;a++)for(let b=0;b<10;b++)pairs.push({n:""+a+b,s:(ds(fl,0,a,w)+ds(fl,1,b,w))/2+w.q*pc(""+a+b),a,b});
+pairs.sort((x,y)=>y.s-x.s||(x.n<y.n?-1:1));{const dc=n=>tr.filter(x=>x.l===n).length,lastL=tr.length?tr[tr.length-1].l:"",lastT=tr.length?tr[tr.length-1].t.slice(1):"",weak=p=>(p.a===p.b&&dc(p.n)<2)||p.n===lastL||p.n===lastT,ok=pairs.filter(p=>!weak(p)),wk=pairs.filter(weak);const wd=out.win.map(x=>""+x.d),inW=p=>wd.includes(p.n[0])&&wd.includes(p.n[1]);pairs.length=0;pairs.push(...ok.filter(inW),...ok.filter(p=>!inW(p)),...wk);if(pairs.length>1&&pairs[0].n===lastL)pairs.splice(1,0,pairs.shift())}out.pairs=[];out.all=pairs.slice();
+for(const p of pairs){if(out.pairs.length>=6)break;if(out.pairs.some(q=>q.n===p.n||q.n===p.n[1]+p.n[0]))continue;out.pairs.push(p)}
+const fc=cnt(tr.map(x=>x.t.slice(0,2))),bc=cnt(tr.map(x=>x.t.slice(1))),tri=[];
+for(let a=0;a<10;a++)for(let b=0;b<10;b++)for(let c=0;c<10;c++){const k=""+a+b+c;tri.push({n:k,s:(ds(ft,0,a,w)+ds(ft,1,b,w)+ds(ft,2,c,w))/3+w.q*(fc(k.slice(0,2))+bc(k.slice(1)))/2})}
+tri.sort((x,y)=>(out.cold?x.s-y.s:y.s-x.s)||(x.n<y.n?-1:1));{const lt=tr.length?tr[tr.length-1].t:"",i=tri.findIndex(x=>x.n===lt);if(i>=0&&tr.filter(x=>x.t===lt).length<2)tri.push(...tri.splice(i,1))}out.tri=[];for(const x of tri){if(out.tri.length>=3)break;if(out.tri.every(y=>[0,1,2].every(i=>x.n[i]!==y.n[i])&&(()=>{const m=[...y.n];let c=0;for(const d of x.n){const j=m.indexOf(d);if(j>=0){c++;m.splice(j,1)}}return c<=1})()))out.tri.push(x)}out.allTri=tri;const f3=feat([1,2].map(i=>tr.map(x=>+x.t[i]))),pc3=cnt(tr.map(x=>x.t.slice(1))),S3={};for(let a=0;a<10;a++)for(let b=0;b<10;b++)S3[''+a+b]=(ds(f3,0,a,w)+ds(f3,1,b,w))/2+w.q*pc3(''+a+b);out.s3=S3;out.fl=fl;return out}
+function bt(data,w,minT=10){const r=[];for(let i=minT;i<data.length;i++){const o=predict(data.slice(0,i),w),y=data[i];
+const rs=o.rut.map(x=>x.d),wn=o.win.map(x=>x.d),yd=[+y.l[0],+y.l[1]],tn=o.tri.map(x=>x.n);
+r.push({rut:yd.some(d=>rs.includes(d))?1:0,pair:o.pairs.some(p=>p.n===y.l)?1:0,wany:yd.some(d=>wn.includes(d))?1:0,wcov:new Set(yd.filter(d=>wn.includes(d))).size,
+t3:tn.includes(y.t)?1:0,tp:[0,1,2].map(p=>tn.some(k=>k[p]===y.t[p])?1:0)})}return r}
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),pc=(a,b)=>a?(100*b/a).toFixed(1)+"%":"–";
+function agg(r){const n=r.length;return{n,rut:sum(r,x=>x.rut),pair:sum(r,x=>x.pair),wany:sum(r,x=>x.wany),wcov:sum(r,x=>x.wcov),t3:sum(r,x=>x.t3),tp:[0,1,2].map(p=>sum(r,x=>x.tp[p]))}}
+const cp=(id,t)=>`<button onclick="navigator.clipboard&&navigator.clipboard.writeText('${t}').catch(()=>{})">คัดลอก</button>`;
+function tableCard(o){const a3=$('o3').value.trim(),a2=$('o2').value.trim();const hv=/^[0-9]{3}$/.test(a3)&&/^[0-9]{2}$/.test(a2),kv0=$('kk').value.trim(),pd0=($('pc').value.replace(/,/g,'').split('.')[1]||'').slice(0,2);if(!hv&&!/^[0-9]{1,2}$/.test(kv0)&&!/^[0-9]{2}$/.test(pd0))return `<div class='card warn'><h2>5. จับคู่เลขเด่นเข้าตาราง</h2>กรอกเลขเปิด 3 ตัวและ 2 ตัว หรือกรอก Prev.Close / K อย่างใดอย่างหนึ่ง</div>`;
+const kv=$('kk').value.trim(),pd=pd0,ok=/^[0-9]{2}$/.test(pd),X0=+a3.slice(1),Y0=+a2,K=/^[0-9]{1,2}$/.test(kv)?+kv:ok?+pd:($('dir').value==='up'?(X0-Y0+100)%100:(X0+Y0)%100),ks=/^[0-9]{1,2}$/.test(kv)?'กรอกเอง':ok?'ทศนิยมของ Prev.Close':'จากเลขเปิด '+a3+'-'+a2,oc=!hv?'':(X0+Y0)%100===K?'แดง':(Y0===(X0-K+100)%100?'เขียว':''),S={};o.all.forEach(p=>S[p.n]=p.s);
+const t6=o.pairs.map(p=>p.n),seen=new Set(),L=[];for(let x=0;x<100;x++){const X=String(x).padStart(2,'0');[['แดง',(K-x+100)%100],['เขียว',(x-K+100)%100]].forEach(([t,y])=>{if(oc&&t!==oc)return;const Y=String(y).padStart(2,'0'),k=t+[X,Y].sort().join('-');if(seen.has(k))return;seen.add(k);L.push({X,Y,t,s:S[X]+S[Y]})})}
+L.sort((p,q)=>q.s-p.s||(p.X+p.Y<q.X+q.Y?-1:1));const pk=[],used=new Set();if(hv)used.add([String(X0).padStart(2,"0"),String(Y0).padStart(2,"0")].sort().join("-"));for(const e of L){if(pk.length>=5)break;const k=[e.X,e.Y].sort().join('-');if(used.has(k))continue;used.add(k);pk.push(e)}
+const M=new Set(pk.flatMap(e=>[e.X,e.Y])),t3=pk.map(e=>o.allTri.find(t=>t.n.slice(1)===e.X)||{n:"?"+e.X,s:0}),txt=pk.map(e=>e.X+'-'+e.Y).join(' '),txt3=t3.map(t=>t.n).join(' ');window._tbl={p:pk.map(e=>e.X+'-'+e.Y),t:t3.map(t=>t.n)};
+const lk0=$('lot').value,cds=typeof CLOSED==='object'?Object.keys(CLOSED).filter(d=>CLOSED[d][lk0]).sort():[],cd=cds[cds.length-1],P2=n=>String((n%100+100)%100).padStart(2,'0'),opp=hv?[a3.slice(1),a2].sort().join('-'):'',SP=[];if(cd)cParse(CLOSED[cd][lk0]).forEach(c=>{const v=+c.n;[['แดง',1],['เขียว',-1]].forEach(([t,g])=>{if(oc&&t!==oc)return;if(c.s!=='l')SP.push({X:c.n,Y:P2(g>0?K-v:v-K),t,w:'ปิด'+(c.s==='t'?'บน':'')+' '+c.n+' เป็นบน'});if(c.s!=='t')SP.push({X:P2(g>0?K-v:v+K),Y:c.n,t,w:'ปิด'+(c.s==='l'?'ล่าง':'')+' '+c.n+' เป็นล่าง'})})});
+const spH=!SP.length?'':`<div style='margin-top:12px;padding:10px 12px;border:2px solid var(--sw);border-radius:10px;background:color-mix(in srgb,var(--gold) 10%,transparent)'><div class='row' style='justify-content:space-between'><b>⭐ คู่พิเศษจากเลขปิด (${cd.slice(8)}/${cd.slice(5,7)})</b>${cp(0,SP.map(e=>e.X+'-'+e.Y).join(' '))}</div><div class='num' style='font-size:30px'>${SP.map(e=>e.X+' - '+e.Y).join(' | ')}</div>${SP.map(e=>`<div class='mu'>${e.X}-${e.Y} · ${e.w} · ตาราง${e.t}${[e.X,e.Y].sort().join('-')===opp?' · <b>ตรงกับคู่เลขเปิด</b>':''}${t6.includes(e.X)||t6.includes(e.Y)?' · มีเลขอยู่ใน 6 ชุด':''}${M.has(e.X)||M.has(e.Y)?' · ซ้ำกับคู่ด้านบน':''}</div>`).join('')}<div class='mu warn'>เลขปิดจับคู่ด้วย K เดียวกับตารางด้านบน ยังไม่มี backtest ว่าคู่จากเลขปิดเข้าบ่อยกว่าคู่อื่นในตาราง</div></div>`;
+return `<div class='card'><div class='row' style='justify-content:space-between'><h2>5. จับคู่เลขเด่นเข้าตาราง (เน้น 1 คู่ + อีก 4 คู่)</h2>${cp(0,txt)}</div><div class='num' style='font-size:42px'>⭐ ${pk[0].X} - ${pk[0].Y}</div><div style='font-size:17px;font-weight:600;margin:6px 0'>คู่อื่น: ${pk.slice(1).map(e=>e.X+' - '+e.Y).join(' | ')}</div><div class='mu'>K = ${K} (${ks}) · เลขเปิดตกตาราง${oc||'ไม่ตรงสีใด (ใช้ทั้งสองสี)'}${oc?' → เลือกคู่จากตารางสีนี้เท่านั้น':''}</div>${pk.map(e=>`<div class='mu'>${e.X}-${e.Y} · ตาราง${e.t} · คะแนนรวม ${e.s.toFixed(3)}${t6.includes(e.X)||t6.includes(e.Y)?' · มีเลขอยู่ใน 6 ชุด':''}</div>`).join('')}${(()=>{const P2=n=>String((n%100+100)%100).padStart(2,'0'),L=o.pairs.flatMap(p=>[['แดง',P2(K-+p.n)],['เขียว',P2(+p.n+K)]].filter(([t])=>!oc||t===oc).map(([t,x])=>({x,y:p.n,t}))),txt=L.map(e=>e.x+'-'+e.y).join(' ');return `<div class='row' style='justify-content:space-between;margin-top:10px'><b>คู่จาก 6 ชุด (ชุดเป็นล่าง → หาบนจากตาราง)</b>${cp(0,txt)}</div><div class='num' style='font-size:22px'>${L.map(e=>e.x+' - '+e.y).join(' | ')}</div><div class='mu'>${oc?'ตาราง'+oc+' · ':'ทั้งสองสี · '}ช่วยให้เห็นคู่ของเลขที่เจาะล่าง ไม่ได้เพิ่มโอกาสเข้า</div>`})()}<div class='row' style='justify-content:space-between;margin-top:10px'><b>เลข 3 ตัวที่ลงท้ายด้วยเลขในตาราง</b>${cp(0,txt3)}</div><div class='num'>${t3.map(t=>t.n).join(' | ')}</div><div class='mu'>${t3.map(t=>t.n+' (ลงท้าย '+t.n.slice(1)+' · คะแนน '+t.s.toFixed(3)+')').join(' · ')}</div><div class='mu warn'>ผลจริงเป็นหนึ่งในคู่ของตารางเสมอ (หวยตามดัชนี ตรวจแล้ว 9 จาก 9 ตลาดของวันที่ 9 ธ.ค.) แต่ตารางไม่ได้บอกว่าคู่ไหนจะออก การจัดอันดับยังมาจากสถิติย้อนหลังเท่านั้น และยังไม่มี backtest ของส่วนนี้</div>${spH}</div>`}
+function fourCard(tr,w){const real=tr.filter(x=>x.f),rel=tr.filter(x=>x.l[1]===x.t[0]).length,derive=tr.length>=12&&rel/tr.length>=0.95;
+if(real.length<12&&!derive)return `<div class='card warn'><h2>6. เลขเด่น 4 ตัว 2 ชุด</h2>ต้องใช้ผลเลข 4 ตัวจริงอย่างน้อย 12 งวด (ตอนนี้มี ${real.length} งวด) · หวยนี้คำนวณเลข 4 ตัวจาก 3 ตัวบน + 2 ตัวล่างไม่ได้ (ความสัมพันธ์ตรงแค่ ${rel}/${tr.length} งวด) · นำเข้าโดยใส่เลข 4 ตัวต่อท้าย เช่น <code>2026-12-09 223 92 9223</code></div>`;
+if(real.length>=12)tr=real;const src=real.length>=12?'real':'derive';const s4=x=>x.f||x.l[0]+x.t,poolOf=(T,d)=>{const wn=new Set(predict(T,w).win.map(x=>String(x.d))),dy=new Set(CR.d[wdOf(d)]),I=new Set([...wn].filter(x=>dy.has(x)));return I.size>=4?I:wn},okK=(k,pl)=>{const m={};for(const ch of k){if(!pl.has(ch))return false;if(m[ch])return false;m[ch]=1}return true},top2=(T,pl)=>{const f0=feat([T.map(x=>+s4(x)[0])]),t3=predict(T,w).tri.slice(0,2);return t3.map(t=>{const D=[...Array(10).keys()].map(String).sort((a,b)=>ds(f0,0,+b,w)-ds(f0,0,+a,w)),c=D.find(d=>pl&&pl.has(d)&&!t.n.includes(d))||D.find(d=>!t.n.includes(d))||D[0];return{n:c+t.n,s:ds(f0,0,+c,w)}})};
+if(tr.length<12)return `<div class='card warn'><h2>6. เลข 4 ตัว</h2>ข้อมูลไม่เพียงพอ (ต้องมีอย่างน้อย 12 งวด)</div>`;
+const td=nextDraw(tr),pl0=poolOf(tr,td),pk=top2(tr,pl0);window._four=pk.map(p=>p.n);let n=0,ex=0,ps=[0,0,0,0];for(let i=10;i<tr.length;i++){const p=top2(tr.slice(0,i),poolOf(tr.slice(0,i),tr[i].d)),y=s4(tr[i]);n++;if(p.some(q=>q.n===y))ex++;for(let k=0;k<4;k++)if(p.some(q=>q.n[k]===y[k]))ps[k]++}
+const txt=pk.map(p=>p.n).join(' ');
+return `<div class='card'><div class='row' style='justify-content:space-between'><h2>6. เลขเด่น 4 ตัว 2 ชุด</h2>${cp(0,txt)}</div><div class='num'>${pk.map(p=>p.n).join(' | ')}</div><div class='mu'><b>3 ตัวท้าย = เลข 3 ตัวชุดที่ 1–2</b> · หลักแรกเลือกจาก <b>${[...pl0].sort().join(' ')}</b> (วินที่อยู่ในเลขประจำวัน${WD[wdOf(td)]}${[...pl0].every(x=>new Set(CR.d[wdOf(td)]).has(x))?'':' · ซ้ำกันไม่ถึง 4 ตัวจึงใช้วินทั้งหมด'}) และไม่ซ้ำกับ 3 ตัวท้าย</div><div class='mu'>คะแนนหลักแรก: ${pk.map(p=>p.n[0]+'='+p.s.toFixed(3)).join(', ')}</div><div class='mu'>${src==='real'?`คิดจากผลเลข 4 ตัวจริง ${tr.length} งวด`:`เลข 4 ตัว = หลักสิบของ 2 ตัวล่าง + 3 ตัวบน (หลักหน่วยของ 2 ตัวล่าง = หลักร้อยของ 3 ตัวบน ${rel}/${tr.length} งวด)`}</div><div class='mu'>Backtesting ${n} งวด: ตรงทั้ง 4 หลัก ${ex} ครั้ง (ค่าสุ่ม ≈ 0.02%) · ตรงรายตำแหน่ง (อย่างน้อย 1 ใน 2 ชุด) หลักที่ 1–4: ${ps.join(' / ')} (ค่าสุ่ม ≤ 20%)</div><div class='mu warn'>คะแนนเป็นการจัดอันดับจากสถิติ ไม่ใช่ความน่าจะเป็นที่จะถูกรางวัล</div></div>`}
+const CR={d:['83526','2946570','3057481','41598125','5270931','8641370','8752416'],u:['1874520','29526518','59347260','45548701','59280574','69250637','70837614'],r:['1835269','2946570','5057481','4169325','527015','8641347','8734416']},WD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์'];
+const wdOf=d=>new Date(d+'T12:00:00Z').getUTCDay(),waxOf=d=>{const t=(new Date(d+'T00:00:00+07:00')-Date.UTC(2000,0,6,18,14))/864e5,p=((t%29.530588)+29.530588)%29.530588;return p<14.765};
+// ===== การ์ด 5 สำรอง: เลขเด่น 2 ตัวล่างตรง (ใช้เมื่อไม่มีตารางเปิด/เลขเปิด) =====
+// อีโมจิหน้าชื่อหวยในสรุปพร้อมส่ง: ธงประเทศ + อีโมจิประจำหวย (ไม่ซ้ำกัน)
+const FOUR=["lp","hm","h09","hn","my"];
+const EMO={nk:"🇯🇵🌸",np:"🇯🇵🍡",nv:"🇯🇵🐱",nw:"🇯🇵🎏",cn:"🇨🇳🐼",cs:"🇨🇳🏮",cp:"🇨🇳🥟",cv:"🇨🇳🐉",hs:"🇭🇰🌃",hp:"🇭🇰🍵",hv:"🇭🇰🐲",hw:"🇭🇰🥮",tw:"🇹🇼🧋",tv:"🇹🇼🍍",kr:"🇰🇷🫰",kv:"🇰🇷🐯",sg:"🇸🇬🦁",sv:"🇸🇬🌺",te:"🇹🇭🐘",ind:"🇮🇳🪷",eg:"🇪🇬🐫",uk:"🇬🇧💂",uv:"🇬🇧☕",de:"🇩🇪🥨",ru:"🇷🇺🐻",dv:"🇩🇪🧸",dj:"🇺🇸🗽",jv:"🇺🇸🦅",rv:"🇷🇺🪆",
+ls:"🇱🇦📺",lp:"🇱🇦🌼",lk:"🇱🇦🤝",l01:"🇱🇦🏛️",l02:"🇱🇦🕊️",l03:"🇱🇦🫶",l04:"🇱🇦✨",l05:"🇱🇦🌅",l06:"🇱🇦🌻",l07:"🇱🇦🎀",l08:"🇱🇦💫",l09:"🇱🇦⭐",l11:"🇱🇦🌏",l12:"🇱🇦💖",l13:"🇱🇦👑",l14:"🇱🇦🌟",l15:"🇱🇦🩷",
+hn:"🇻🇳💎",hd:"🇻🇳🌱",hm:"🇻🇳🍜",h01:"🇻🇳🌄",h02:"🇻🇳🐢",h03:"🇻🇳🎬",h04:"🇻🇳🌠",h05:"🇻🇳📡",h06:"🇻🇳🧡",h07:"🇻🇳🎯",h08:"🇻🇳🤗",h09:"🇻🇳🎁",h10:"🇻🇳🛵",h11:"🇻🇳🦋",h12:"🇻🇳🍀",h13:"🇻🇳🐣",h14:"🇻🇳🌙",my:"🇲🇾🐯",eu:"🇪🇺💶",bk:"🇹🇭🌾",gsb:"🇹🇭🐷",gov:"🇹🇭👑"};
+// ช่อง Open: รับได้ทั้งค่าดัชนี (34224.66) และเลขเปิด (619-14 / 619 14 / 61914)
+function applyOpen(){const v=$("op").value.trim().replace(/,/g,""),info=$("opinfo");if(!v){info.textContent="";return}
+let m=v.match(/^(\d{3})\D*(\d{2})$/);if(m&&!/\./.test(v)){$("o3").value=m[1];$("o2").value=m[2];if(/\+/.test(v))$("dir").value="up";info.textContent=`Open = เลขเปิด ${m[1]}-${m[2]}${/\+/.test(v)?" · Change ขึ้น":""}`;return}
+m=v.match(/^(\d+\.\d{1,2})\s*([+\-−▲▼])\s*(\d+(?:\.\d{1,2})?)$/);if(m){const sg=/[\-−▼]/.test(m[2])?-1:1,pcv=(Math.round(parseFloat(m[1])*100)-sg*Math.round(parseFloat(m[3])*100))/100;$("pc").value=pcv.toFixed(2);$("op").value=m[1];applyOpen();$("op").value=v;return}
+m=v.match(/^(\d+)\.(\d{1,2})$/);if(!m){info.innerHTML=`<span class="bad">อ่านค่า Open "${v.replace(/[<>&]/g,"")}" ไม่ได้</span> · ใส่ได้ 3 แบบ: ค่าดัชนี เช่น 34224.66 · ค่าดัชนี + Change เช่น 59722.32 +367.33 · หรือเลขเปิด เช่น 619-14`;return}
+const oc=Math.round(parseFloat(v)*100),d3=(m[1].slice(-1)+m[2].padEnd(2,"0"));$("o3").value=d3;
+const p=$("pc").value.trim().replace(/,/g,"");if(!/^\d+(\.\d{1,2})?$/.test(p)){$("o2").value="";info.innerHTML=`Open ${v} → เลขเปิด 3 ตัว = <b>${d3}</b> · <span class="bad">ต้องใส่ Prev.Close ด้วย</span> จึงจะคำนวณเลขเปิด 2 ตัวได้`;return}
+const ch=oc-Math.round(parseFloat(p)*100),d2=String(Math.abs(ch)%100).padStart(2,"0");$("o2").value=d2;$("dir").value=ch<0?"dn":"up";
+info.innerHTML=`Open ${v} − Prev.Close ${p} = Change ${ch<0?"−":"+"}${(Math.abs(ch)/100).toFixed(2)} → เลขเปิด <b>${d3}-${d2}</b> · Change ${ch<0?"ลง":"ขึ้น"} (3 ตัว = หลักหน่วย+ทศนิยม 2 ตำแหน่งของ Open · 2 ตัว = ทศนิยม 2 ตำแหน่งของ Change)`}
+function hasOpen(){const a3=$('o3').value.trim(),a2=$('o2').value.trim(),kv=$('kk').value.trim(),pd=($('pc').value.replace(/,/g,'').split('.')[1]||'').slice(0,2);return (/^[0-9]{3}$/.test(a3)&&/^[0-9]{2}$/.test(a2))||/^[0-9]{1,2}$/.test(kv)||/^[0-9]{2}$/.test(pd)}
+function starCard(data,o,w){
+const pk=o.all.slice(0,5),L=data.map(x=>x.l),N=L.length;
+const seen=k=>L.filter(x=>x===k).length,gap=k=>{const i=L.lastIndexOf(k);return i<0?null:N-1-i};
+const info=p=>`${p.n} · คะแนน ${p.s.toFixed(3)} · หลักสิบ ${p.n[0]} ออก ${o.fl.rawpos[0][+p.n[0]]} ครั้ง · หลักหน่วย ${p.n[1]} ออก ${o.fl.rawpos[1][+p.n[1]]} ครั้ง · ${seen(p.n)?`เลขนี้เคยออก ${seen(p.n)} ครั้ง (ล่าสุด ${gap(p.n)===0?'งวดล่าสุด':gap(p.n)+' งวดก่อน'})`:'เลขนี้ยังไม่เคยออก'}`;
+let n=0,h1=0,h5=0;for(let i=10;i<N;i++){const p=predict(data.slice(0,i),w),y=data[i].l;n++;if(p.all[0].n===y)h1++;if(p.all.slice(0,5).some(q=>q.n===y))h5++}
+let last='';if(N>10){const p=predict(data.slice(0,-1),w),y=data.at(-1).l,t5=p.all.slice(0,5).map(q=>q.n);last=`<div class="mu">งวดล่าสุด ${data.at(-1).d} ออก <b>${y}</b> · ก่อนงวดนี้ระบบให้ ⭐ ${t5[0]} + ${t5.slice(1).join(' ')} → ${t5[0]===y?'<b class="ok">ตรงตัวเด่น</b>':t5.includes(y)?'<b class="ok">ตรง 1 ใน 5</b>':'ไม่ตรง'}</div>`}
+const txt=pk.map(p=>p.n).join(' ');
+return `<div class="card"><div class="row" style="justify-content:space-between"><h2>5. เลขเด่น 2 ตัวล่างตรง (ไม่ต้องกลับ · เน้น 1 ตัว + อีก 4 ตัว)</h2>${cp(0,txt)}</div>
+<div class="num" style="font-size:42px">⭐ ${pk[0].n}</div>
+<div style="font-size:17px;font-weight:600;margin:6px 0">ตัวรอง: ${pk.slice(1).map(p=>p.n).join(' | ')}</div>
+${pk.map(p=>`<div class="mu">${info(p)}</div>`).join('')}
+<div class="mu">หวยนี้ไม่มีตารางเปิด/เลขเปิด จึงจัดอันดับจากสถิติ 2 ตัวล่างย้อนหลังอย่างเดียว (หลักสิบและหลักหน่วยคิดแยกตามตำแหน่ง)</div>
+${last}
+<div class="mu">Backtesting ${n} งวด: ⭐ ตัวเด่นถูกเป๊ะ ${h1} ครั้ง (${pc(n,h1)} · ค่าสุ่ม 1.0%) · 5 ตัวรวมกันถูก ${h5} ครั้ง (${pc(n,h5)} · ค่าสุ่ม 5.0%)</div>
+<div class="mu warn">"เด่นสุด" หมายถึงคะแนนสถิติสูงสุด ไม่ได้แปลว่ามีโอกาสออกมากกว่าเลขอื่น ถ้าผลออกแบบสุ่ม เลข 2 ตัวตรงแต่ละตัวมีโอกาส 1 ใน 100 เท่ากัน</div></div>`}
+function nextDraw(data){const td=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}),ld=data.length?data[data.length-1].d:'';if(!ld||ld<td)return td;const d=new Date(ld+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1);if(/หุ้น/.test(lotGrp($('lot').value)||''))while([0,6].includes(d.getUTCDay()))d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)}
+// ===== เลขเปิดฮานอย (หวยเวียดนามใต้ รางวัลที่ 7 = บน 3 ตัว · รางวัลที่ 8 = ล่าง 2 ตัว) — คอลัมน์ 1 พิเศษ · 2 VIP · 3 ปกติ · ดูเฉยๆ ไม่รวมในสูตร =====
+const VNOPEN={"2026-11-10":"890-99,095-88,807-82","2026-11-11":"077-65,657-18,395-14","2026-11-12":"842-10,769-33,251-77","2026-11-13":"520-05,430-41,617-07","2026-11-14":"918-96,454-55,831-49","2026-11-15":"788-34,177-35,803-44","2026-11-16":"175-96,988-54,552-60","2026-11-17":"397-02,197-11,658-52","2026-11-18":"448-45,690-98,164-45","2026-11-19":"877-71,453-41,686-83","2026-11-20":"301-65,533-25,281-35","2026-11-21":"956-91,988-53,674-71","2026-11-22":"740-66,830-57,963-33","2026-11-23":"061-35,000-85,073-18","2026-11-24":"753-61,817-36,117-35","2026-11-25":"906-17,786-80,198-60","2026-11-26":"088-22,047-74,153-71","2026-11-27":"418-92,468-35,721-04","2026-11-28":"252-16,062-54,475-16","2026-11-29":"016-53,301-05,244-55","2026-11-30":"258-50,595-51,815-19","2026-12-01":"768-29,447-42,584-52","2026-12-02":"856-39,124-44,854-07","2026-12-03":"130-71,707-49,178-99","2026-12-04":"614-16,867-26,045-88","2026-12-05":"792-14,413-25,839-33","2026-12-06":"415-18,389-60,307-45","2026-12-07":"782-03,760-82,714-74","2026-12-08":"252-61,924-20,617-59","2026-12-09":"619-63,006-24,707-04","2026-12-10":"831-87,124-97,812-09"};
+const VNCOL={h09:0,hn:1,hm:2};
+function vnCard(k){const c=VNCOL[k],R=rowsOf(k),P=[];for(const d in VNOPEN){const [o3,o2]=VNOPEN[d].split(',')[c].split('-'),y=R.find(x=>x.d===d);P.push({d,o3,o2,y})}
+const done=P.filter(p=>p.y),last=P[P.length-1],F=[['เลขเปิด 2 ตัว มีหลักอยู่ในล่าง',(o,y)=>[...o.o2].some(c=>y.l.includes(c))],['เลขเปิด 2 ตัว มีหลักอยู่ในบน 2 ตัว',(o,y)=>[...o.o2].some(c=>y.t.slice(1).includes(c))],['เลขเปิด 3 ตัว มีหลักอยู่ในบน 3 ตัว',(o,y)=>[...o.o3].some(c=>y.t.includes(c))],['เลขเปิด 3 ตัว มีหลักอยู่ในล่าง',(o,y)=>[...o.o3].some(c=>y.l.includes(c))],['เลขเปิด 2 ตัว = ล่าง (ตรง/กลับ)',(o,y)=>o.o2===y.l||o.o2[1]+o.o2[0]===y.l],['เข้าตารางแบบหุ้น (K เดียวกัน)',(o,y)=>{const X0=+o.o3.slice(1),Y0=+o.o2,X=+y.t.slice(1),Y=+y.l;return (X+Y)%100===(X0+Y0)%100||(X-Y+100)%100===(X0-Y0+100)%100}]];
+const rows=F.map(([n,f])=>{let h=0,bh=0,bn=0;done.forEach(p=>{if(f(p,p.y))h++;done.forEach(q=>{if(q.d!==p.d){bn++;if(f(q,p.y))bh++}})});const N=done.length,b=bn?bh/bn:0,z=N&&b>0&&b<1?(h-N*b)/Math.sqrt(N*b*(1-b)):0;return `<tr><td>${n}</td><td>${h}/${N} (${N?Math.round(h/N*100):0}%)</td><td>${Math.round(b*100)}%</td><td>${z.toFixed(2)}</td></tr>`}).join('');
+const lr=last.y?` · ผล ${last.y.t}-${last.y.l}`:' · รอผล';
+return `<div class='card'><h2>🇻🇳 เลขเปิดฮานอย (ดูเฉยๆ · ไม่รวมในสูตร)</h2><div class='num' style='font-size:30px'>${last.o3} - ${last.o2}</div><div class='mu'>เลขเปิดวันที่ ${last.d}${lr} · มาจากหวยเวียดนามใต้คอลัมน์ที่ ${c+1} (รางวัลที่ 7 = บน · รางวัลที่ 8 = ล่าง)</div><table style='margin-top:8px'><tr><th>ทดสอบย้อนหลัง</th><th>เข้าจริง</th><th>ค่าสุ่ม</th><th>z</th></tr>${rows}</table><div class='mu warn'>ทุกแบบอยู่ระดับค่าสุ่ม (ต้องถึง z ≥ 2.58 จึงจะนำไปรวมในสูตร) · วันเสาร์มี 4 จังหวัด ใช้ 3 คอลัมน์แรก</div></div>`}
+function crossCard(data){const ds=nextDraw(data),w=wdOf(ds),wx=waxOf(ds),S1=[...new Set(CR.d[w])].sort().join(' '),S2=[...new Set((wx?CR.u:CR.r)[w])].sort().join(' ');
+let n=0,h1=0,h2=0,e1=0,e2=0;data.forEach(x=>{const a=wdOf(x.d),b=waxOf(x.d),A=new Set(CR.d[a]),B=new Set((b?CR.u:CR.r)[a]),dg=[x.l[0],x.l[1]];n++;if(dg.some(c=>A.has(c)))h1++;if(dg.some(c=>B.has(c)))h2++;e1+=1-Math.pow(1-A.size/10,2);e2+=1-Math.pow(1-B.size/10,2)});
+return `<div class='card'><h2>7. เลขเด่นประจำวัน (ตามภาพที่ส่งมา)</h2><div class='mu'>งวดถัดไป: วัน${WD[w]} ${ds} · ประจำวัน: <b>${S1}</b> · ${wx?'ข้างขึ้น':'ข้างแรม'}: <b>${S2}</b> (นับข้างขึ้น/ข้างแรมจากเฟสดวงจันทร์ วันแรม 15 ค่ำคือวันที่พระจันทร์ดับ อาจคลาดเคลื่อน 1 วัน)</div><div class='mu'>ทดสอบกับ ${n} งวดของหวยนี้ (มี 2 ตัวล่างอย่างน้อย 1 หลักอยู่ในชุดเลขของวันนั้น): ชุดประจำวัน ${h1} ครั้ง (ค่าสุ่ม ≈ ${e1.toFixed(1)}) · ชุดข้างขึ้น/แรม ${h2} ครั้ง (ค่าสุ่ม ≈ ${e2.toFixed(1)})</div><div class='mu warn'>ชุดเลขนี้ครอบคลุมเลข 5–8 ตัวจาก 10 ตัวในแต่ละวัน จึงตรงบ่อยตามธรรมชาติ ถ้าไม่สูงกว่าค่าสุ่มก็ไม่ควรใช้เป็นปัจจัยเลือกเลข ระบบยังไม่ได้นำไปรวมในคะแนนของการ์ด 1–6</div></div>`}
+// ===== 2 ตัวตรง 6 ชุด: เรียงหลักสิบ/หลักหน่วยตามตำแหน่งจริง ไม่ต้องกลับ =====
+function straightCard(data,o,w){
+const top=o.all.slice(0,6),txt=top.map(p=>p.n).join(' ');
+const hitS=(p,y)=>p.all.slice(0,6).some(q=>q.n===y),hitR=(p,y)=>p.pairs.some(q=>q.n===y||q.n[1]+q.n[0]===y);
+let n=0,ex=0,rv=0;for(let i=10;i<data.length;i++){const p=predict(data.slice(0,i),w),y=data[i].l;n++;if(hitS(p,y))ex++;if(hitR(p,y))rv++}
+let last='';if(data.length>10){const p=predict(data.slice(0,-1),w),y=data.at(-1);
+last=`<div class="mu">งวดล่าสุด ${y.d} ออก <b>${y.l}</b> · ชุดตรงที่ระบบให้ไว้ก่อนงวดนี้: ${p.all.slice(0,6).map(q=>q.n===y.l?`<b class="ok">${q.n}</b>`:q.n).join(' ')} → ${hitS(p,y.l)?'<b class="ok">ตรง</b>':'ไม่ตรง'} · แบบมีเลขกลับ (การ์ด 2): ${hitR(p,y.l)?'<b class="ok">ตรง</b> (ต้องซื้อกลับ)':'ไม่ตรง'}</div>`}
+return `<div class="card"><div class="row" style="justify-content:space-between"><h2>2.1 เลข 2 ตัวตรง 6 ชุด (ไม่ต้องกลับ · คิดจาก 2 ตัวล่าง)</h2>${cp(0,txt)}</div>
+<div class="num">${top.map(p=>p.n).join(' | ')}</div>
+<div class="mu">คะแนน: ${top.map(p=>p.n+'='+p.s.toFixed(3)).join(', ')}</div>
+<div class="mu">หลักแรกใช้สถิติของหลักสิบ หลักหลังใช้สถิติของหลักหน่วย เลขกลับ (เช่น 78 กับ 87) จึงได้คะแนนต่างกัน และอาจติดทั้งคู่ได้ · เลขเบิ้ล (00, 11, …) จะไม่ถูกเลือก เว้นแต่เลขนั้นออกซ้ำแล้วอย่างน้อย 2 ครั้งในช่วงที่ดู · 6 ชุดเลือกจากคู่ในวิน 6 ตัวก่อน (เรียงตามคะแนน) · เลขของงวดล่าสุดจะเลือกซ้ำได้เฉพาะเมื่อออกบ่อยจริง (2 ตัวล่างออก ≥ 3 ครั้ง · 3 ตัวบนออก ≥ 2 ครั้ง ในช่วงที่ดู)</div>
+${last}
+<div class="mu">Backtesting ${n} งวด: 2 ตัวตรง 6 ชุด ถูกเป๊ะ ${ex} ครั้ง (${pc(n,ex)} · ค่าสุ่ม 6.0%) · การ์ด 2 แบบมีเลขกลับ ${rv} ครั้ง (${pc(n,rv)} · ค่าสุ่ม ≈ 11–12% แต่ต้องซื้อสูงสุด 12 ตัว)</div>
+<div class="mu warn">ซื้อ 6 ตัวตรง โอกาสถูกตามหลักสุ่มคือ 6 ใน 100 ต่องวด การเลิกกลับเลขทำให้ใช้เงินน้อยลง แต่โอกาสถูกก็ลดลงตามจำนวนตัวที่ซื้อ</div></div>`}
+// ===== v2: ตรวจยืนยัน 2 ตัวล่าง + สถิติ 3 ตัวบนแยกหลัก =====
+function lgam(z){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=z,t=z+5.5;t-=(z+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/z)}
+function chiP(obs){const n=obs.reduce((a,b)=>a+b,0),e=n/obs.length,x=obs.reduce((s,o)=>s+(o-e)**2/e,0),a=(obs.length-1)/2;if(x<=0)return{x:0,p:1};let t=1/a,s=t;for(let k=1;k<400;k++){t*=(x/2)/(a+k);s+=t}return{x,p:Math.min(1,Math.max(0,1-s*Math.exp(-x/2+a*Math.log(x/2)-lgam(a))))}}
+function checkAll(){const el=$("ckall");el.textContent="กำลังคำนวณ…";setTimeout(()=>{
+const rows=k=>LOT[k].raw.trim().split("\n").filter(Boolean).map(l=>l.trim().split(/\s+/)).filter(x=>x.length>=3).map(x=>({d:x[0],t:x[1],l:x[2],k})).sort((a,b)=>a.d<b.d?-1:1);
+const M=[["star","⭐ เด่นสุด 1 ตัว",1],["top5","⭐ + ตัวรอง 5 ตัว",5],["str6","2 ตัวตรง 6 ชุด",6],["rev","6 ชุดแบบมีเลขกลับ",11.4],["win","วิน 6 ตัว (ถูกทั้ง 2 หลัก)",100*(6/10)*(6/10)],["rut","รูด 2 ตัว (ถูกอย่างน้อย 1 หลัก)",100*(1-0.8*0.8)]];
+let N=0,html="";const R=Object.entries(PRE).map(([name,w])=>{const t={n:0};M.forEach(m=>t[m[0]]=0);
+for(const k of Object.keys(LOT)){const r=rows(k);if(r.length<20)continue;for(let i=10;i<r.length;i++){const o=predict(r.slice(Math.max(0,i-30),i),w),y=r[i].l;t.n++;
+if(o.all[0].n===y)t.star++;if(o.all.slice(0,5).some(p=>p.n===y))t.top5++;if(o.all.slice(0,6).some(p=>p.n===y))t.str6++;if(o.pairs.some(p=>p.n===y||p.n===y[1]+y[0]))t.rev++;
+const wn=o.win.map(x=>x.d);if(wn.includes(+y[0])&&wn.includes(+y[1]))t.win++;const ru=o.rut.map(x=>x.d);if(ru.includes(+y[0])||ru.includes(+y[1]))t.rut++}}N=t.n;return [name,t]});
+let sig=[];html+="<table><tr><th>สูตร</th>"+M.map(m=>"<th>"+m[1]+"</th>").join("")+"</tr>";
+R.forEach(([name,t])=>{html+="<tr><td>"+name+"</td>"+M.map(m=>{const p=m[2]/100,se=Math.sqrt(p*(1-p)/t.n),v=t[m[0]]/t.n,z=(v-p)/se;if(z>=2.58)sig.push(name+" · "+m[1]);return "<td"+(z>=2.58?" class='hi'":"")+">"+(100*v).toFixed(1)+"%</td>"}).join("")+"</tr>"});
+html+="<tr><td><b>ค่าสุ่ม</b></td>"+M.map(m=>"<td>"+m[2].toFixed(1)+"%</td>").join("")+"</tr></table>";
+html+="<div class='mu'>ทดสอบ "+N+" งวด จากทุกหวย · ช่วงคลาดเคลื่อนปกติของ 6% ที่ "+N+" งวด คือ ±"+(196*Math.sqrt(0.06*0.94/N)).toFixed(1)+"%</div>";
+html+=sig.length?"<div class='mu warn'>สูตรที่ชนะค่าสุ่มชัดเจน (z ≥ 2.58): "+sig.join(", ")+" → ควรพิจารณาเปลี่ยนสูตร แต่ทดสอบซ้ำหลังมีผลเพิ่มก่อน เพราะทดสอบหลายแบบพร้อมกันอาจชนะได้โดยบังเอิญ</div>":"<div class='mu warn'>ยังไม่มีสูตรไหนชนะค่าสุ่มอย่างมีนัยสำคัญ → การเปลี่ยนสูตรตอนนี้จะเป็นการไล่ตามความบังเอิญ จึงยังใช้สูตรเดิม</div>";
+{const w0=Object.values(PRE)[0],uq=a=>[...new Set(a)];
+const AM=[["ปัจจุบัน (ค่าเริ่มต้น)",(tr,o)=>o.all.slice(0,6).map(p=>p.n)],
+["เลขที่ออกบ่อยสุด (ฮอต)",tr=>{const c={},la={};tr.forEach((x,i)=>{c[x.l]=(c[x.l]||0)+1;la[x.l]=i});return Object.keys(c).sort((a,b)=>c[b]-c[a]||la[b]-la[a]).slice(0,6)}],
+["คู่จากหลักวิน × รูด",(tr,o)=>{const r=o.rut.map(x=>x.d),wn=o.win.map(x=>x.d),S={},c=[];o.all.forEach(p=>S[p.n]=p.s);for(const a of r)for(const b of wn){c.push(""+a+b,""+b+a)}return uq(c).sort((x,y)=>S[y]-S[x]).slice(0,6)}],
+["เลขห่างหาย (เย็น)",(tr,o)=>o.all.slice().reverse().slice(0,6).map(p=>p.n)],
+["ความถี่ 10 งวดล่าสุด",tr=>{const ct=Array(10).fill(0),cu=Array(10).fill(0);tr.slice(-10).forEach(x=>{ct[+x.l[0]]++;cu[+x.l[1]]++});const c=[];for(let a=0;a<10;a++)for(let b=0;b<10;b++)c.push({n:""+a+b,s:ct[a]+cu[b]});return c.sort((x,y)=>y.s-x.s||(x.n<y.n?-1:1)).slice(0,6).map(x=>x.n)}],
+["เลขงวดก่อน + กลับ",tr=>{const l=tr.at(-1).l,t=tr.at(-1).t;return uq([l,l[1]+l[0],t.slice(1),t[2]+t[1],t.slice(0,2),t[1]+t[0]]).slice(0,6)}],
+["สลับหลัก 3 ตัวบนงวดก่อน",tr=>{const d=tr.at(-1).t;return uq([d[1]+d[2],d[2]+d[1],d[0]+d[1],d[1]+d[0],d[0]+d[2],d[2]+d[0],d[0]+d[0],d[1]+d[1],d[2]+d[2]]).slice(0,6)}]];
+const A=AM.map(()=>({n:0,st:0,s6:0,ln:0,ls:0}));
+for(const k of Object.keys(LOT)){const r=rows(k);if(r.length<20)continue;for(let i=10;i<r.length;i++){const tr=r.slice(Math.max(0,i-30),i),o=predict(tr,w0),y=r[i].l;AM.forEach(([,fn],j)=>{const p=fn(tr,o),a=A[j];a.n++;if(p[0]===y)a.st++;if(p.includes(y))a.s6++;if(i===r.length-1){a.ln++;if(p.includes(y))a.ls++}})}}
+const zz=(h,n,p)=>(h/n-p)/Math.sqrt(p*(1-p)/n),cell=(h,n,p)=>{const z=zz(h,n,p);return "<td"+(z>=2.58?" class='hi'":"")+">"+(100*h/n).toFixed(1)+"%"+(z<=-2.58?" ⬇":"")+"</td>"};const asig=[];
+html+="<h3 style='margin-top:18px'>ทดลองวิธีจับเลขเด่นแบบอื่น (2 ตัวล่าง)</h3><table><tr><th>วิธี</th><th>⭐ ตัวแรกถูกเป๊ะ</th><th>6 ชุดถูก</th><th>งวดล่าสุดของแต่ละหวย (6 ชุด)</th></tr>";
+AM.forEach(([nm],j)=>{const a=A[j];if(j&&(zz(a.st,a.n,.01)>=2.58||zz(a.s6,a.n,.06)>=2.58))asig.push(nm);html+="<tr><td>"+nm+"</td>"+cell(a.st,a.n,.01)+cell(a.s6,a.n,.06)+"<td>"+a.ls+" / "+a.ln+" หวย</td></tr>"});
+html+="<tr><td><b>ค่าสุ่ม</b></td><td>1.0%</td><td>6.0%</td><td>≈ "+(A[0].ln*.06).toFixed(1)+" หวย</td></tr></table>";
+html+=asig.length?"<div class='mu warn'>วิธีที่ชนะค่าสุ่มชัดเจน: "+asig.join(", ")+" → ทดสอบซ้ำหลังมีผลเพิ่มก่อนเปลี่ยนสูตร</div>":"<div class='mu'>ยังไม่มีวิธีไหนชนะค่าสุ่มชัดเจน · ⬇ = ต่ำกว่าค่าสุ่มชัดเจน</div>"}
+el.innerHTML=html},30)}
+function statCards(data,o){
+const N=data.length,R=data.slice(-10),L=data.map(x=>x.l),T=data.map(x=>x.t),RL=R.map(x=>x.l),RT=R.map(x=>x.t);
+const cntPos=(arr,p)=>{const c=Array(10).fill(0);arr.forEach(s=>c[+s[p]]++);return c};
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+const gapPos=(arr,p)=>{const g=[];for(let d=0;d<10;d++){let i=arr.length-1;while(i>=0&&+arr[i][p]!==d)i--;g.push(i<0?null:arr.length-1-i)}return g};
+const hl=c=>{const m=Math.max(...c);return c.map(v=>`<td${v===m&&m>0?' class="hi"':''}>${v}</td>`).join('')};
+const gl=g=>{const v=g.map(x=>x===null?1e9:x),m=Math.max(...v);return g.map((x,i)=>`<td${v[i]===m?' class="hi"':''}>${x===null?'ไม่เคย':x}</td>`).join('')};
+const head=`<tr><th>เลข</th>${[...Array(10).keys()].map(d=>`<th>${d}</th>`).join('')}</tr>`;
+const tbl=(rows)=>`<div class="scroll"><table>${head}${rows.map(([n,c])=>`<tr><td>${n}</td>${c}</tr>`).join('')}</table></div>`;
+const dup=arr=>{const m={};arr.forEach(k=>m[k]=(m[k]||0)+1);return Object.entries(m).filter(([,v])=>v>1).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1))};
+const lastDate=(k,f)=>{for(let i=N-1;i>=0;i--)if(f(data[i])===k)return data[i].d;return null};
+const verdict=c=>c.p>=0.05?`χ² = ${c.x.toFixed(2)}, p ≈ ${c.p.toFixed(2)} → <b>กระจายแบบสุ่ม</b> ไม่มีเลขไหนออกบ่อยผิดปกติจริง`:`χ² = ${c.x.toFixed(2)}, p ≈ ${c.p.toFixed(3)} → <b class="bad">บางเลขออกบ่อยกว่าปกติ</b> ควรตรวจซ้ำด้วยข้อมูลที่ยาวขึ้น`;
+const ok=b=>b?'<span class="ok">✓</span>':'<span class="bad">✗</span>';
+// ----- 2 ตัวล่าง -----
+const l0=cntPos(L,0),l1=cntPos(L,1),lt=add(l0,l1),cl=chiP(lt),rl=add(cntPos(RL,0),cntPos(RL,1));
+const sameFreq=lt.every((v,i)=>v===o.fl.cnt[i]),sameWin=o.win.every(x=>o.fl.cnt[x.d]===lt[x.d]);
+const rank=[...lt.keys()].sort((a,b)=>lt[b]-lt[a]||a-b),rk=d=>1+rank.findIndex(x=>lt[x]===lt[d]);
+const dl=dup(L),pairHist=o.pairs.map(p=>{const c=L.filter(x=>x===p.n).length;return `${p.n} (ออก ${c} ครั้ง)`}).join(' · ');
+let h=`<div class="card"><h2>8. ตรวจยืนยัน 2 ตัวล่าง (${N} งวด)</h2><ul class="ck">
+<li>${ok(sameFreq)} นับใหม่จากตารางผลย้อนหลัง ${sameFreq?'ตรงกับตารางความถี่ทุกช่อง':'ไม่ตรงกับตารางความถี่'} (รวม ${lt.reduce((a,b)=>a+b,0)} หลัก = ${N} งวด × 2)</li>
+<li>${ok(sameWin)} จำนวน "ออกกี่ครั้ง" ในการ์ด 3 ${sameWin?'ตรงทั้งหมด':'ไม่ตรง'}</li>
+<li>การ์ด 1: ${o.rut.map(x=>`${x.d} = ออก ${lt[x.d]} ครั้ง (อันดับความถี่ ${rk(x.d)})`).join(' · ')}</li>
+<li>การ์ด 2: ${pairHist}</li>
+<li>2 ตัวล่างที่ออกซ้ำ: ${dl.length?dl.map(([k,v])=>`<b>${k}</b> × ${v}`).join(', '):'ไม่มี'}</li>
+<li>${verdict(cl)}</li></ul>
+${tbl([['ออกรวม',hl(lt)],['หลักสิบ ห่างหาย (งวด)',gl(gapPos(L,0))],['หลักหน่วย ห่างหาย (งวด)',gl(gapPos(L,1))],[`${R.length} งวดล่าสุด (รวม)`,hl(rl)]])}
+<div class="mu">ห่างหาย 0 = ออกในงวดล่าสุด · ตัวสีเด่น = มากที่สุดในแถว · คะแนน 0.xxx ในการ์ด 1–3 เป็นคะแนนจัดอันดับ ไม่ใช่โอกาสถูก</div></div>`;
+// ----- 3 ตัวบน -----
+const tp=[0,1,2].map(p=>cntPos(T,p)),tg=[0,1,2].map(p=>gapPos(T,p)),tr=[0,1,2].map(p=>cntPos(RT,p)),ct=chiP(add(add(tp[0],tp[1]),tp[2]));
+const PN=['หลักร้อย','หลักสิบ','หลักหน่วย'];
+const tops=tp.map(c=>{const m=Math.max(...c);return [...c.keys()].filter(d=>c[d]===m)});
+const over=tg.map(g=>{const v=g.map(x=>x===null?1e9:x),m=Math.max(...v);return [...v.keys()].filter(d=>v[d]===m)});
+const combo=ds=>{let r=[''];ds.forEach(a=>{r=r.flatMap(p=>a.map(d=>p+d))});return r};
+const cTop=combo(tops),cOver=combo(over);
+const seen=k=>T.filter(x=>x===k).length;
+const show=arr=>arr.slice(0,8).map(k=>`<span class="chip">${k}</span>${seen(k)?`<span class="mu"> เคยออก ${seen(k)} ครั้ง</span>`:''}`).join(' ')+(arr.length>8?` <span class="mu">+${arr.length-8} ชุด</span>`:'');
+const dt=dup(T);
+h+=`<div class="card"><h2>9. สถิติ 3 ตัวบน แยกหลัก (${N} งวด)</h2>
+${tbl([...PN.map((n,i)=>[n,hl(tp[i])]),...PN.map((n,i)=>[n+' ห่างหาย',gl(tg[i])]),...PN.map((n,i)=>[n+` ${R.length} งวดล่าสุด`,hl(tr[i])])])}
+<ul class="ck">
+<li>ออกบ่อยสุดแต่ละหลัก: ${PN.map((n,i)=>`${n} = <b>${tops[i].join(', ')}</b> (${tp[i][tops[i][0]]} ครั้ง)`).join(' · ')}</li>
+<li>หายนานสุดแต่ละหลัก: ${PN.map((n,i)=>`${n} = <b>${over[i].join(', ')}</b> (${tg[i][over[i][0]]===null?'ไม่เคยออก':tg[i][over[i][0]]+' งวด'})`).join(' · ')}</li>
+<li>การ์ด 4: ${o.tri.map(t=>{const c=seen(t.n),d=lastDate(t.n,x=>x.t);return `${t.n} ${c?`เคยออก ${c} ครั้ง (ล่าสุด ${d})`:'ไม่เคยออก'}`}).join(' · ')}</li>
+<li>3 ตัวบนที่ออกซ้ำ: ${dt.length?dt.map(([k,v])=>`<b>${k}</b> × ${v}`).join(', '):`ไม่มี (ทั้ง ${N} งวดไม่ซ้ำกันเลย)`}</li>
+<li>${verdict(ct)}</li></ul>
+<div class="row" style="justify-content:space-between;margin-top:8px"><b>ประกอบจากเลขที่ออกบ่อยสุดแต่ละหลัก</b>${cp(0,cTop.join(' '))}</div><div class="num">${show(cTop)}</div>
+<div class="row" style="justify-content:space-between;margin-top:8px"><b>ประกอบจากเลขที่หายนานสุดแต่ละหลัก</b>${cp(0,cOver.join(' '))}</div><div class="num">${show(cOver)}</div>
+<div class="mu warn">เป็นสถิติย้อนหลัง ไม่ใช่การทำนาย · ถ้าผลออกแบบสุ่ม เลข 3 ตัวทุกชุดมีโอกาส 1 ใน 1,000 เท่ากัน ไม่ว่าจะออกบ่อยหรือหายนาน</div></div>`;
+return h}
+// 🎲 โอกาสเข้า 6 แบบ · backtest ExpHuay 13 เดือน (ถึง 11 ธ.ค. 69) ด้วยสูตรปัจจุบัน หน้าต่าง 30 งวด
+// [งวด, วินบน, วินล่าง, วิน3ตัวบน, เจาะตรงบน, เจาะตรงล่าง, เบิ้ลบน, เบิ้ลล่าง]
+const ODDS13={"dj":[376,100,126,75,18,29,10,5],"nk":[362,97,111,83,21,25,2,12],"cs":[363,104,105,81,21,26,5,7],"hs":[370,121,114,93,23,23,12,16],"tw":[365,115,108,89,36,16,4,9],"np":[362,99,97,83,15,21,8,10],"kr":[363,113,113,73,22,22,5,7],"cp":[363,119,106,85,18,25,7,5],"hp":[369,112,106,73,24,25,3,8],"sg":[378,113,99,80,25,20,7,10],"te":[363,117,108,89,30,19,5,6],"ind":[370,115,101,81,24,22,5,6],"my":[390,106,109,80,15,18,6,5],"eg":[375,95,114,65,10,24,8,8],"uk":[378,105,115,80,19,17,14,10],"de":[382,107,107,73,16,23,7,5],"ru":[379,114,110,76,25,21,6,11],"gsb":[84,19,23,17,5,7,2,1],"gov":[119,41,42,28,5,2,2,2],"bk":[48,9,14,13,0,4,1,1],"jv":[390,126,106,95,23,25,6,6],"nv":[390,129,123,92,26,26,4,4],"cn":[390,121,109,84,23,21,7,4],"hv":[390,146,124,91,30,31,4,5],"tv":[390,140,133,97,23,26,5,3],"kv":[390,133,127,103,37,28,6,7],"nw":[390,136,128,91,22,20,7,6],"cv":[390,127,125,87,24,34,4,4],"hw":[390,133,109,91,31,27,5,10],"sv":[390,126,126,81,23,24,5,12],"uv":[390,106,129,74,23,21,11,10],"dv":[390,109,124,76,28,29,9,7],"rv":[390,132,138,86,22,24,5,7],"l01":[390,112,119,80,26,24,8,7],"l02":[389,126,121,83,26,21,6,4],"l03":[390,124,117,84,25,20,7,6],"l05":[390,117,118,76,25,26,4,6],"l04":[390,123,126,89,28,22,5,5],"h01":[389,109,115,77,20,17,6,3],"l06":[390,140,130,98,34,23,13,9],"h02":[390,135,120,87,24,18,3,4],"ls":[390,137,133,92,15,28,7,6],"h03":[390,114,140,75,27,31,10,9],"l07":[390,126,127,98,21,34,11,3],"h04":[390,137,112,92,28,24,2,10],"l08":[390,137,116,100,38,21,5,2],"h05":[390,137,113,92,26,22,8,8],"l09":[390,111,120,92,25,22,7,8],"h07":[384,107,172,65,25,15,1,2],"h06":[390,123,112,94,25,26,7,9],"h09":[386,111,140,77,22,31,9,5],"h08":[390,123,111,61,31,24,5,11],"hm":[386,120,108,86,26,21,8,10],"h10":[371,99,124,68,26,23,2,1],"hn":[386,125,139,95,22,27,4,6],"hd":[390,138,122,94,27,28,6,7],"h11":[367,98,126,66,24,26,1,1],"lp":[379,117,110,86,18,22,10,6],"lk":[390,123,123,83,24,24,7,3],"l11":[390,120,132,88,25,30,11,7],"h12":[390,112,109,72,22,21,4,3],"l12":[390,125,116,101,26,23,15,10],"l13":[390,113,141,86,20,20,12,7],"l14":[390,131,122,93,19,29,5,8],"h13":[390,118,131,90,23,20,9,4],"h14":[390,120,139,84,24,24,10,6],"l15":[390,122,143,79,26,41,7,5],"eu":[390,113,133,60,27,25,4,8]};
+function oddsCards(k,o){const P=[0,0,0,0,0,0,0,0];for(const c of Object.values(ODDS13))c.forEach((v,i)=>P[i]+=v);const L=ODDS13[k],K=100,est=i=>L?(L[i]+K*P[i]/P[0])/(L[0]+K):P[i]/P[0],pc=x=>(100*x).toFixed(1)+"%",raw=i=>L?L[i]+"/"+L[0]+" ("+pc(L[i]/L[0])+")":"ยังไม่มีข้อมูล";
+const w=o.win.map(x=>""+x.d).join(""),sets=(o.all||o.pairs).slice(0,6).map(p=>p.n).join(" "),db=[w[0]+w[0],w[1]+w[1]];
+const C=[["วินเข้า 2 ตัวบน",1,.30,w,"2 ตัวท้ายบนเป็นเลขต่างกัน 2 ตัวที่อยู่ในวิน"],["วินเข้า 2 ตัวล่าง",2,.30,w,"2 ตัวล่างเป็นเลขต่างกัน 2 ตัวที่อยู่ในวิน"],["วินเข้า 3 ตัวบน",3,.216,w,"ทั้ง 3 หลักของบนอยู่ในวิน"],["เจาะเข้าตรง บน",4,.06,sets,"2 ตัวท้ายบนตรงกับ 1 ใน 6 ชุดตรง (การ์ด 2.1)"],["เจาะเข้าตรง ล่าง",5,.06,sets,"2 ตัวล่างตรงกับ 1 ใน 6 ชุดตรง (การ์ด 2.1)"],["เบิ้ล (เบิ้ลเด่น)",7,.02,db.join(" "),"ล่างตรงเบิ้ลเด่น 2 ตัว · บน "+pc(est(6))+" (สุ่ม 2%)"]];
+const both=1-(1-est(1))*(1-est(2));
+return "<div class=card><h2>🎲 โอกาสเข้า (สถิติย้อนหลัง)</h2><div class=mu>โอกาสวินเข้าบนหรือล่าง ≈ <b>"+pc(both)+"</b> (สุ่ม 51%) · คิดจากผลย้อนหลัง 13 เดือนของหวยนี้ เฉลี่ยกับทุกหวยเพื่อลดความคลาดเคลื่อน</div><div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px'>"+
+C.map(([t,i,b,nums,def])=>{const e=est(i),d=e-b,col=d>.01?"var(--ok)":d<-.01?"var(--bad)":"var(--tx)";return "<div style='border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--navy-3)'><div class=mu>"+t+"</div><div style='font-size:1.9em;font-weight:700;color:"+col+"'>"+pc(e)+"</div><div class=mu>สุ่ม "+pc(b)+" · 13 เดือน "+raw(i)+"</div><div style='margin-top:4px'><b style='letter-spacing:.08em'>"+nums+"</b></div><div class=mu style='font-size:.85em;margin-top:2px'>"+def+"</div></div>"}).join("")+
+"</div><div class=mu style='margin-top:8px'>ทุกหวยรวม 25,206 งวด: วินบน 31.1% · วินล่าง 31.4% · วิน 3 ตัวบน 21.9% · เจาะตรงบน 6.3% · เจาะตรงล่าง 6.3% · เบิ้ล 1.7% — ใกล้เคียงค่าสุ่มทุกแบบ ตัวเลขรายหวยที่สูงหรือต่ำกว่าส่วนใหญ่มาจากความบังเอิญ</div></div>"}
+function run(){applyOpen();window._tbl=null;window._four=null;const per=+$("per").value,all=D,data=per>=all.length?all:all.slice(-per),w=PRE[$("pre").value];
+if(data.length<12){$("out").innerHTML=`<div class="card warn">ข้อมูลไม่เพียงพอ (มี ${data.length} งวด ต้องการอย่างน้อย 12)</div>`;return}
+const o=predict(data,w);applyClosed(o,data,w);const rs=o.rut.map(x=>x.d).join(" – "),pr=o.pairs.map(p=>p.n).join(" | "),wn=o.win.map(x=>x.d).join(" - "),tr=o.tri.map(x=>x.n).join(" ");
+const card=(t,body,c)=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>${t}</h2>${cp(0,c)}</div>${body}</div>`;
+const why=s=>`<div class="mu">คะแนน: ${s}</div>`;
+let h=`<div class="mu">วิเคราะห์จาก <b>${data.length}</b> งวด (${data[0].d} ถึง ${data.at(-1).d}) · สูตร: ${$("pre").value}</div>`;
+// ปุ่มคัดลอกสรุปตามเทมเพลต: ชื่อหวย / > วิน รูด / 2 ตัว 6 ชุด / 3 ตัว 3 ชุด
+window._tpl=[`${EMO[$("lot").value]||"🌟"} ${$("lot").selectedOptions[0].text}`,`${o.win.map(x=>x.d).join("")} | ${o.rut.map(x=>x.d).join("-")}`,o.pairs.map(p=>p.n).join(" "),o.tri.map(x=>x.n).join(" ")].join("\n");
+h+=`<div class="card" style="border-color:var(--ac)"><div class="row" style="justify-content:space-between"><h2>สรุปพร้อมส่ง</h2><button class="p" id="tplbtn" onclick="navigator.clipboard.writeText(window._tpl).then(()=>{this.textContent='คัดลอกแล้ว ✓';setTimeout(()=>this.textContent='คัดลอกสรุป',1500)}).catch(()=>{this.textContent='คัดลอกไม่ได้'})">คัดลอกสรุป</button></div><pre id="tplpre" style="margin:0;font:inherit;font-size:15px;line-height:1.6;white-space:pre-wrap">${window._tpl.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</pre></div>`;h+=oddsCards($("lot").value,o);
+h+=card("1. เลขเด่น 2 ตัวสำหรับรูด (2 ตัวล่าง)",`<div class="num">${rs}</div>${why(o.rut.map(x=>x.d+"="+x.s.toFixed(3)).join(", "))}<div class="mu">รวมความถี่สะสม ระยะสั้น 10 งวด ความถี่ตามหลัก และช่วงห่างหาย ตามน้ำหนักสูตร</div>`,rs.replace(/ – /g,"-"));
+h+=card("2. เลขชุด 2 ตัว 6 ชุด (ไม่มีเลขกลับ · คิดจาก 2 ตัวล่าง)",`<div class="num">${pr}</div>${why(o.pairs.map(p=>p.n+"="+p.s.toFixed(3)).join(", "))}`,pr.replace(/ \| /g," "));
+h+=straightCard(data,o,w);
+h+=card("3. เลขเด่นวิน 6 ตัว (คิดจาก 2 ตัวล่าง)",`${(()=>{const f=winForm(new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)),x=f.M[$("lot").value];return x?`<div style="margin-bottom:6px">${wfBadge(x,1)}</div>`:""})()}<div class="num">${wn}</div>${why(o.win.map(x=>x.d+"="+x.s.toFixed(3)+" (ออก "+o.fl.cnt[x.d]+" ครั้ง)").join(", "))}`,wn.replace(/[ -]/g,""));
+h+=card("4. เลขชุด 3 ตัว 3 ชุด (คิดจาก 3 ตัวบน · ข้อมูลคนละชุดกับการ์ด 1–3)",`<div class="num">${tr}</div>${why(o.tri.map(p=>p.n+"="+p.s.toFixed(3)).join(", "))}<div class="mu">3 ชุดนี้ไม่ใช้เลขซ้ำกันในหลักเดียวกัน (หลักร้อย สิบ หน่วย ได้ 3 ตัวต่างกันทุกหลัก) และแต่ละชุดใช้เลขร่วมกันได้ไม่เกิน 1 ตัว (ไม่เป็นเลขสลับชุดกัน) เพื่อให้ครอบคลุมเลขมากขึ้น · ชุดแรกคือเลขคะแนนสูงสุด</div>`,tr);if(["nk","cs","hs","tw","kr","np","cp","hp","sg","ind"].includes($("lot").value)&&hasOpen())h+=tableCard(o);else h+=starCard(data,o,w);if(FOUR.includes($("lot").value))h+=fourCard(data,w);h+=crossCard(data);if($("lot").value in VNCOL)h+=vnCard($("lot").value);
+// frequency
+const f=o.fl;h+=`<div class="card"><h2>ความถี่เลข 0–9 (2 ตัวล่าง ${data.length} งวด)</h2><div class="scroll"><table><tr><th>เลข</th>${[...Array(10).keys()].map(d=>`<th>${d}</th>`).join("")}</tr><tr><td>หลักสิบ</td>${f.rawpos[0].map(x=>`<td>${x}</td>`).join("")}</tr><tr><td>หลักหน่วย</td>${f.rawpos[1].map(x=>`<td>${x}</td>`).join("")}</tr><tr><td>รวม</td>${f.cnt.map(x=>`<td>${x}</td>`).join("")}</tr></table></div></div>`;
+h+=statCards(data,o);h+=`<div class="card"><div class="row" style="justify-content:space-between"><h2>10. ตรวจสูตรรวมทุกหวย</h2><button onclick="checkAll()">ตรวจตอนนี้</button></div><div class="mu">ใช้หลังใส่ผลใหม่: ทดสอบทุกสูตรกับทุกงวดของทุกหวยที่มีข้อมูล (หน้าต่าง 30 งวด) เทียบกับค่าสุ่ม สูตรจะถูกเปลี่ยนก็ต่อเมื่อมีสูตรที่ชนะค่าสุ่มอย่างมีนัยสำคัญเท่านั้น</div><div id="ckall"></div></div>`;
+// backtest: tune on first half of tests, test on second half
+let rows="",best=null,bestScore=-1;const half={};
+for(const [name,pw] of Object.entries(PRE)){const r=bt(data,pw),m=Math.floor(r.length/2),A=agg(r),T=agg(r.slice(0,m)),V=agg(r.slice(m));half[name]={T,V};
+const sc=T.rut/Math.max(1,T.n)+T.pair/Math.max(1,T.n);if(sc>bestScore){bestScore=sc;best=name}
+rows+=`<tr><td>${name}</td><td>${A.n}</td><td>${A.rut} (${pc(A.n,A.rut)})</td><td>${A.pair} (${pc(A.n,A.pair)})</td><td>${A.wany} (${pc(A.n,A.wany)}) / เฉลี่ย ${(A.wcov/A.n).toFixed(2)}</td><td>${A.t3} · ตำแหน่ง ${A.tp.map(x=>pc(A.n,x)).join("/")}</td></tr>`}
+const V=half[best].V;
+h+=`<div class="card"><h2>Backtesting (walk-forward ใช้เฉพาะข้อมูลก่อนงวดเป้าหมาย เริ่มทดสอบหลังมี 10 งวด)</h2><div class="scroll"><table><tr><th>สูตร</th><th>ทดสอบ</th><th>รูด 2 ตัว (มี ≥1 ตัวตรงในผล)</th><th>2 ตัว 6 ชุด (ตรงเป๊ะ)</th><th>วิน 6 ตัว (ครอบคลุม)</th><th>3 ตัว ตรงทั้ง 3 หลัก/แต่ละตำแหน่ง</th></tr>${rows}
+<tr><td class="mu">ค่าที่คาดจากการสุ่มล้วน</td><td></td><td class="mu">36.0%</td><td class="mu">6.0%</td><td class="mu">84.0% / เฉลี่ย 1.20</td><td class="mu">0.3% · ตำแหน่ง ≤30%</td></tr></table></div>
+<p>สูตรที่ดีที่สุดในช่วงปรับสูตร (ครึ่งแรกของการทดสอบ): <b>${best}</b> → ผลนอกชุด (ครึ่งหลัง ${V.n} งวด): รูด ${pc(V.n,V.rut)}, 2 ตัว 6 ชุด ${pc(V.n,V.pair)}</p>
+<p class="mu warn">ข้อจำกัด: จำนวนครั้งทดสอบน้อย ผลต่างจากค่าสุ่มส่วนใหญ่อยู่ในช่วงความผันผวนปกติ ผลย้อนหลังไม่รับประกันอนาคต และคะแนนไม่ใช่ความน่าจะเป็นที่จะถูกรางวัล</p></div>`;
+h+=`<div class="card"><h2>ผลย้อนหลัง</h2><div class="scroll"><table><tr><th>วันที่</th><th>3 ตัวบน</th><th>2 ตัวล่าง</th></tr>${[...data].reverse().map(x=>`<tr><td>${x.d}</td><td>${x.t}</td><td>${x.l}</td></tr>`).join("")}</table></div></div>`;
+$("out").innerHTML=h;
+if(window._tbl){window._tpl=[`${EMO[$("lot").value]||"🌟"} ${$("lot").selectedOptions[0].text}`,`${o.win.map(x=>x.d).join("")} | ${o.rut.map(x=>x.d).join("-")}`,o.pairs.map(p=>p.n).join(" "),"",...window._tbl.p,"",window._tbl.t.join(" ")].join("\n");$("tplpre").textContent=window._tpl}
+if(window._four){window._tpl+="\n"+window._four.join(" ");$("tplpre").textContent=window._tpl}}
+
+const LOT={nk:{raw:RAW,d:[]},cn:{raw:RAW2,d:[]},cs:{raw:RAW3,d:[]},hs:{raw:RAW4,d:[]},ls:{raw:RAW5,d:[]},hv:{raw:RAW6,d:[]},tw:{raw:RAW7,d:[]},kr:{raw:RAW8,d:[]},np:{raw:RAW9,d:[]},cp:{raw:RAW10,d:[]},hp:{raw:RAW11,d:[]},cv:{raw:RAW12,d:[]},sg:{raw:RAW13,d:[]},hw:{raw:RAW14,d:[]},hn:{raw:RAW15,d:[]},hd:{raw:RAW16,d:[]},hm:{raw:RAW17,d:[]},lp:{raw:RAW18,d:[]},lk:{raw:RAW19,d:[]},te:{raw:`2026-12-11 303 41
+2026-12-09 644 13
+2026-12-08 757 35
+2026-12-04 522 85
+2026-12-03 407 03
+2026-12-02 604 47
+2026-12-01 651 16
+2026-11-30 967 38
+2026-11-27 229 85
+2026-11-26 844 06
+2026-11-25 550 15
+2026-11-24 265 84
+2026-11-23 849 21
+2026-11-20 028 36
+2026-11-19 664 63
+2026-11-18 501 67
+2026-11-17 768 85
+2026-11-16 153 35
+2026-11-13 988 82
+2026-11-12 106 05
+2026-11-11 611 80
+2026-11-10 331 24
+2026-11-09 407 37
+2026-11-06 670 29
+2026-11-05 799 10
+2026-11-04 909 08
+2026-11-03 701 19
+2026-11-02 120 39
+2026-10-30 659 01
+2026-10-29 160 50`,d:[]},ind:{raw:`2026-12-11 519 42
+2026-12-10 977 68
+2026-12-09 245 51
+2026-12-08 694 19
+2026-12-07 813 19
+2026-12-04 694 57
+2026-12-03 737 32
+2026-12-02 069 39
+2026-12-01 308 94
+2026-11-30 102 76
+2026-11-27 926 33
+2026-11-26 859 31
+2026-11-25 828 29
+2026-11-23 599 72
+2026-11-20 971 96
+2026-11-19 175 94
+2026-11-18 181 38
+2026-11-17 219 40
+2026-11-16 479 34
+2026-11-13 245 55
+2026-11-12 101 61
+2026-11-11 940 75
+2026-11-09 665 25
+2026-11-06 802 02
+2026-11-05 001 61
+2026-11-04 140 55
+2026-11-03 785 07
+2026-11-02 278 25
+2026-10-30 953 49
+2026-10-29 104 01`,d:[]},eg:{raw:`2026-12-10 517 34
+2026-12-09 751 63
+2026-12-08 014 17
+2026-12-07 531 49
+2026-12-06 082 06
+2026-12-03 988 63
+2026-12-02 851 03
+2026-12-01 954 77
+2026-11-30 177 77
+2026-11-29 700 22
+2026-11-26 178 88
+2026-11-25 866 67
+2026-11-24 533 37
+2026-11-23 196 17
+2026-11-22 979 25
+2026-11-19 804 78
+2026-11-18 482 80
+2026-11-17 162 21
+2026-11-16 983 62
+2026-11-15 721 84
+2026-11-12 337 10
+2026-11-11 047 54
+2026-11-10 346 53
+2026-11-09 493 86
+2026-11-08 207 66
+2026-11-05 273 55
+2026-11-04 018 52
+2026-11-03 566 52
+2026-11-02 314 87
+2026-11-01 401 13
+2026-10-29 614 90`,d:[]},uk:{raw:`2026-12-10 732 85
+2026-12-09 817 43
+2026-12-08 174 19
+2026-12-07 693 67
+2026-12-04 626 74
+2026-12-03 652 42
+2026-12-02 410 71
+2026-12-01 539 23
+2026-11-30 516 65
+2026-11-27 881 51
+2026-11-26 930 36
+2026-11-25 694 13
+2026-11-24 707 75
+2026-11-23 082 48
+2026-11-20 634 34
+2026-11-19 268 49
+2026-11-18 117 70
+2026-11-17 987 68
+2026-11-16 293 63
+2026-11-13 256 47
+2026-11-12 309 62
+2026-11-11 547 88
+2026-11-10 159 28
+2026-11-09 287 93
+2026-11-06 394 72
+2026-11-05 146 75
+2026-11-04 921 78
+2026-11-03 843 90
+2026-11-02 133 55
+2026-10-30 978 71
+2026-10-29 207 57`,d:[]},ru:{raw:`2026-12-10 433 85
+2026-12-09 348 35
+2026-12-08 383 98
+2026-12-07 485 51
+2026-12-04 219 64
+2026-12-03 683 39
+2026-12-02 744 08
+2026-12-01 752 12
+2026-11-30 364 89
+2026-11-27 053 54
+2026-11-26 699 44
+2026-11-25 943 56
+2026-11-24 287 32
+2026-11-23 619 51
+2026-11-20 463 33
+2026-11-19 396 21
+2026-11-18 217 90
+2026-11-17 207 67
+2026-11-16 840 67
+2026-11-13 100 67
+2026-11-12 633 42
+2026-11-11 291 91
+2026-11-10 900 28
+2026-11-09 628 48
+2026-11-06 117 77
+2026-11-05 440 51
+2026-11-04 889 80
+2026-11-03 069 44
+2026-11-02 613 00
+2026-10-30 538 91`,d:[]},de:{raw:`2026-12-11 560 45
+2026-12-10 505 21
+2026-12-09 526 27
+2026-12-08 899 37
+2026-12-07 936 69
+2026-12-04 705 37
+2026-12-03 268 44
+2026-12-02 124 44
+2026-12-01 880 12
+2026-11-30 368 56
+2026-11-27 124 72
+2026-11-26 552 39
+2026-11-25 213 68
+2026-11-24 781 46
+2026-11-23 727 49
+2026-11-20 278 03
+2026-11-19 381 43
+2026-11-18 624 13
+2026-11-17 537 27
+2026-11-16 864 31
+2026-11-13 995 93
+2026-11-12 188 11
+2026-11-11 277 32
+2026-11-10 745 26
+2026-11-09 719 83
+2026-11-06 036 65
+2026-11-05 501 66
+2026-11-04 767 05
+2026-11-03 462 47
+2026-11-02 109 88
+2026-10-30 821 47
+2026-10-29 968 66`,d:[]},dj:{raw:`2026-12-10 859 58
+2026-12-09 517 63
+2026-12-08 880 19
+2026-12-07 061 18
+2026-12-04 079 08
+2026-12-03 687 45
+2026-12-02 732 99
+2026-12-01 533 60
+2026-11-30 373 79
+2026-11-27 494 99
+2026-11-25 295 25
+2026-11-24 870 39
+2026-11-23 531 98
+2026-11-20 733 73
+2026-11-19 706 11
+2026-11-18 817 25
+2026-11-17 942 75
+2026-11-16 817 38
+2026-11-13 755 46
+2026-11-12 709 40
+2026-11-11 649 60
+2026-11-10 189 86
+2026-11-09 975 02
+2026-11-06 573 33
+2026-11-05 306 06
+2026-11-04 612 40
+2026-11-03 672 26
+2026-11-02 398 67
+2026-10-30 031 25
+2026-10-29 256 54`,d:[]},nv:{raw:`2026-12-12 132 09
+2026-12-11 850 15
+2026-12-10 871 97
+2026-12-09 157 15
+2026-12-08 294 01
+2026-12-07 491 16
+2026-12-06 705 95
+2026-12-05 882 20
+2026-12-04 908 28
+2026-12-03 106 39
+2026-12-02 492 72
+2026-12-01 731 12
+2026-11-30 683 09
+2026-11-29 587 38
+2026-11-28 115 22
+2026-11-27 551 17
+2026-11-26 089 54
+2026-11-25 004 74
+2026-11-24 036 02
+2026-11-23 207 23
+2026-11-22 689 96
+2026-11-21 343 49
+2026-11-20 385 98
+2026-11-19 860 27
+2026-11-18 978 76
+2026-11-17 025 47
+2026-11-16 009 89
+2026-11-15 232 34
+2026-11-14 724 12
+2026-11-13 121 64
+2026-11-12 181 86
+2026-11-11 023 85
+2026-11-10 391 19
+2026-11-09 341 86`,d:[]},tv:{raw:`2026-12-12 247 55
+2026-12-11 303 20
+2026-12-10 922 27
+2026-12-09 815 09
+2026-12-08 207 05
+2026-12-07 931 72
+2026-12-06 660 10
+2026-12-05 368 38
+2026-12-04 637 31
+2026-12-03 893 86
+2026-12-02 500 05
+2026-12-01 062 82
+2026-11-30 405 53
+2026-11-29 758 65
+2026-11-28 415 10
+2026-11-27 686 76
+2026-11-26 267 74
+2026-11-25 361 63
+2026-11-24 511 65
+2026-11-23 297 17
+2026-11-22 245 34
+2026-11-21 174 35
+2026-11-20 900 10
+2026-11-19 904 12
+2026-11-18 516 19
+2026-11-17 122 01
+2026-11-16 041 16
+2026-11-15 180 04
+2026-11-14 535 48
+2026-11-13 988 24
+2026-11-12 265 11
+2026-11-11 507 03
+2026-11-10 505 13
+2026-11-09 626 82`,d:[]},kv:{raw:`2026-12-12 636 96
+2026-12-11 099 58
+2026-12-10 632 29
+2026-12-09 887 27
+2026-12-08 778 92
+2026-12-07 842 22
+2026-12-06 931 36
+2026-12-05 769 14
+2026-12-04 592 27
+2026-12-03 311 50
+2026-12-02 902 79
+2026-12-01 741 24
+2026-11-30 281 74
+2026-11-29 906 62
+2026-11-28 355 97
+2026-11-27 740 89
+2026-11-26 159 68
+2026-11-25 963 23
+2026-11-24 790 34
+2026-11-23 542 64
+2026-11-22 411 05
+2026-11-21 850 16
+2026-11-20 561 07
+2026-11-19 044 56
+2026-11-18 738 10
+2026-11-17 049 93
+2026-11-16 875 74
+2026-11-15 304 06
+2026-11-14 543 14
+2026-11-13 248 07
+2026-11-12 488 82
+2026-11-11 425 77
+2026-11-10 961 09
+2026-11-09 865 45`,d:[]},nw:{raw:`2026-12-12 094 47
+2026-12-11 454 43
+2026-12-10 517 73
+2026-12-09 811 01
+2026-12-08 518 08
+2026-12-07 432 35
+2026-12-06 602 08
+2026-12-05 216 53
+2026-12-04 857 45
+2026-12-03 500 01
+2026-12-02 193 84
+2026-12-01 789 87
+2026-11-30 178 08
+2026-11-29 005 55
+2026-11-28 909 82
+2026-11-27 976 31
+2026-11-26 990 72
+2026-11-25 122 16
+2026-11-24 923 73
+2026-11-23 944 19
+2026-11-22 047 14
+2026-11-21 531 15
+2026-11-20 613 30
+2026-11-19 141 43
+2026-11-18 165 40
+2026-11-17 694 04
+2026-11-16 533 97
+2026-11-15 776 47
+2026-11-14 950 96
+2026-11-13 443 39
+2026-11-12 851 45
+2026-11-11 841 71
+2026-11-10 636 59
+2026-11-09 475 54`,d:[]},sv:{raw:`2026-12-12 587 37
+2026-12-11 321 87
+2026-12-10 663 40
+2026-12-09 214 12
+2026-12-08 670 98
+2026-12-07 544 49
+2026-12-06 340 90
+2026-12-05 194 11
+2026-12-04 139 53
+2026-12-03 769 64
+2026-12-02 351 13
+2026-12-01 764 66
+2026-11-30 237 18
+2026-11-29 938 33
+2026-11-28 143 52
+2026-11-27 760 30
+2026-11-26 473 76
+2026-11-25 117 18
+2026-11-24 681 08
+2026-11-23 556 01
+2026-11-22 765 35
+2026-11-21 905 53
+2026-11-20 388 94
+2026-11-19 550 69
+2026-11-18 776 21
+2026-11-17 953 65
+2026-11-16 192 79
+2026-11-15 721 28
+2026-11-14 582 33
+2026-11-13 793 22
+2026-11-12 109 47
+2026-11-11 170 20
+2026-11-10 955 36
+2026-11-09 161 31`,d:[]},uv:{raw:`2026-12-11 266 45
+2026-12-10 059 71
+2026-12-09 574 28
+2026-12-08 965 87
+2026-12-07 340 39
+2026-12-06 073 64
+2026-12-05 947 22
+2026-12-04 283 94
+2026-12-03 066 91
+2026-12-02 263 79
+2026-12-01 018 99
+2026-11-30 652 83
+2026-11-29 632 87
+2026-11-28 514 30
+2026-11-27 098 33
+2026-11-26 396 47
+2026-11-25 057 22
+2026-11-24 562 74
+2026-11-23 486 57
+2026-11-22 546 72
+2026-11-21 379 10
+2026-11-20 918 59
+2026-11-19 510 97
+2026-11-18 560 81
+2026-11-17 831 83
+2026-11-16 746 25
+2026-11-15 962 59
+2026-11-14 576 20
+2026-11-13 755 30
+2026-11-12 086 53
+2026-11-11 479 15
+2026-11-10 549 60`,d:[]},dv:{raw:`2026-12-11 552 83
+2026-12-10 607 48
+2026-12-09 047 23
+2026-12-08 499 86
+2026-12-07 071 52
+2026-12-06 997 32
+2026-12-05 049 35
+2026-12-04 295 66
+2026-12-03 054 16
+2026-12-02 395 40
+2026-12-01 779 46
+2026-11-30 552 49
+2026-11-29 860 89
+2026-11-28 849 87
+2026-11-27 561 89
+2026-11-26 531 42
+2026-11-25 238 94
+2026-11-24 778 42
+2026-11-23 598 15
+2026-11-22 257 31
+2026-11-21 082 15
+2026-11-20 516 77
+2026-11-19 130 91
+2026-11-18 544 13
+2026-11-17 962 45
+2026-11-16 436 05
+2026-11-15 243 29
+2026-11-14 289 66
+2026-11-13 763 87
+2026-11-12 399 20
+2026-11-11 044 70
+2026-11-10 887 53`,d:[]},rv:{raw:`2026-12-11 697 42
+2026-12-10 586 33
+2026-12-09 011 23
+2026-12-08 652 74
+2026-12-07 475 42
+2026-12-06 452 88
+2026-12-05 021 90
+2026-12-04 571 08
+2026-12-03 420 11
+2026-12-02 456 10
+2026-12-01 266 34
+2026-11-30 821 08
+2026-11-29 225 63
+2026-11-28 471 80
+2026-11-27 547 16
+2026-11-26 054 97
+2026-11-25 565 92
+2026-11-24 021 04
+2026-11-23 460 91
+2026-11-22 148 72
+2026-11-21 182 13
+2026-11-20 836 59
+2026-11-19 776 13
+2026-11-18 368 91
+2026-11-17 408 45
+2026-11-16 006 97
+2026-11-15 032 54
+2026-11-14 574 08
+2026-11-13 532 78
+2026-11-12 269 48
+2026-11-11 282 64
+2026-11-10 614 93`,d:[]},jv:{raw:`2026-12-10 665 90
+2026-12-09 167 85
+2026-12-08 640 61
+2026-12-07 027 91
+2026-12-06 761 08
+2026-12-05 720 51
+2026-12-04 094 85
+2026-12-03 096 51
+2026-12-02 402 95
+2026-12-01 552 41
+2026-11-30 092 45
+2026-11-29 008 96
+2026-11-28 670 62
+2026-11-27 864 58
+2026-11-26 005 44
+2026-11-25 351 79
+2026-11-24 841 58
+2026-11-23 718 95
+2026-11-22 941 00
+2026-11-21 342 39
+2026-11-20 560 13
+2026-11-19 610 24
+2026-11-18 384 30
+2026-11-17 807 63
+2026-11-16 993 84
+2026-11-15 630 92
+2026-11-14 869 31
+2026-11-13 884 67
+2026-11-12 403 71
+2026-11-11 994 62
+2026-11-10 118 63`,d:[]},l01:{raw:`2026-12-12 094 53
+2026-12-11 275 30
+2026-12-10 193 42
+2026-12-09 282 70
+2026-12-08 356 04
+2026-12-07 116 84
+2026-12-06 521 02
+2026-12-05 962 65
+2026-12-04 752 12
+2026-12-03 882 63
+2026-12-02 176 09
+2026-12-01 384 56
+2026-11-30 218 91
+2026-11-29 596 40
+2026-11-28 788 39
+2026-11-27 972 45
+2026-11-26 703 15
+2026-11-25 650 36
+2026-11-24 574 49
+2026-11-23 365 48
+2026-11-22 685 11
+2026-11-21 591 47
+2026-11-20 887 79
+2026-11-19 008 57
+2026-11-18 955 24
+2026-11-17 212 67
+2026-11-16 528 91
+2026-11-15 520 08
+2026-11-14 447 39
+2026-11-13 942 64
+2026-11-12 993 10
+2026-11-11 424 05`,d:[]},l02:{raw:`2026-12-12 745 95
+2026-12-11 442 06
+2026-12-10 013 87
+2026-12-09 167 38
+2026-12-08 722 85
+2026-12-07 013 34
+2026-12-06 726 82
+2026-12-05 535 78
+2026-12-04 731 06
+2026-12-03 261 12
+2026-12-02 843 60
+2026-12-01 559 31
+2026-11-30 344 70
+2026-11-29 053 97
+2026-11-28 726 32
+2026-11-27 182 57
+2026-11-26 420 03
+2026-11-25 136 28
+2026-11-24 880 35
+2026-11-23 192 56
+2026-11-22 195 96
+2026-11-21 177 21
+2026-11-20 981 24
+2026-11-19 694 68
+2026-11-18 376 44
+2026-11-17 719 82
+2026-11-16 065 49
+2026-11-15 842 58
+2026-11-14 598 31
+2026-11-13 518 71
+2026-11-12 676 11
+2026-11-11 344 90
+2026-11-10 717 89`,d:[]},l03:{raw:`2026-12-12 420 71
+2026-12-11 418 32
+2026-12-10 540 77
+2026-12-09 996 61
+2026-12-08 193 44
+2026-12-07 119 26
+2026-12-06 305 08
+2026-12-05 388 35
+2026-12-04 816 36
+2026-12-03 822 07
+2026-12-02 094 05
+2026-12-01 063 16
+2026-11-30 395 50
+2026-11-29 543 87
+2026-11-28 652 61
+2026-11-27 894 06
+2026-11-26 638 14
+2026-11-25 577 80
+2026-11-24 293 40
+2026-11-23 219 85
+2026-11-22 005 37
+2026-11-21 010 23
+2026-11-20 084 79
+2026-11-19 342 20
+2026-11-18 097 25
+2026-11-17 815 66
+2026-11-16 931 97
+2026-11-15 324 50
+2026-11-14 632 84
+2026-11-13 980 50
+2026-11-12 167 75
+2026-11-11 215 95
+2026-11-10 078 31
+2026-11-09 989 75`,d:[]},l04:{raw:`2026-12-12 815 01
+2026-12-11 279 67
+2026-12-10 612 48
+2026-12-09 820 93
+2026-12-08 189 80
+2026-12-07 858 44
+2026-12-06 625 46
+2026-12-05 131 63
+2026-12-04 093 25
+2026-12-03 585 64
+2026-12-02 443 87
+2026-12-01 884 98
+2026-11-30 447 08
+2026-11-29 052 32
+2026-11-28 696 89
+2026-11-27 891 14
+2026-11-26 429 32
+2026-11-25 752 12
+2026-11-24 732 21
+2026-11-23 365 61
+2026-11-22 318 16
+2026-11-21 579 86
+2026-11-20 680 32
+2026-11-19 580 88
+2026-11-18 602 47
+2026-11-17 433 20
+2026-11-16 357 37
+2026-11-15 190 00
+2026-11-14 439 31
+2026-11-13 579 62
+2026-11-12 207 02
+2026-11-11 336 06
+2026-11-10 004 00
+2026-11-09 161 60`,d:[]},l05:{raw:`2026-12-12 396 35
+2026-12-11 130 86
+2026-12-10 469 25
+2026-12-09 295 60
+2026-12-08 098 77
+2026-12-07 844 13
+2026-12-06 503 99
+2026-12-05 402 92
+2026-12-04 609 04
+2026-12-03 720 33
+2026-12-02 078 88
+2026-12-01 103 79
+2026-11-30 097 37
+2026-11-29 850 52
+2026-11-28 177 42
+2026-11-27 393 25
+2026-11-26 540 17
+2026-11-25 347 80
+2026-11-24 839 61
+2026-11-23 442 91
+2026-11-22 872 01
+2026-11-21 049 29
+2026-11-20 657 11
+2026-11-19 490 79
+2026-11-18 702 25
+2026-11-17 639 46
+2026-11-16 299 14
+2026-11-15 039 79
+2026-11-14 483 12
+2026-11-13 451 59
+2026-11-12 717 53
+2026-11-11 019 46
+2026-11-10 063 84`,d:[]},l06:{raw:`2026-12-12 047 07
+2026-12-11 399 41
+2026-12-10 760 49
+2026-12-09 080 60
+2026-12-08 199 90
+2026-12-07 558 52
+2026-12-06 611 03
+2026-12-05 986 32
+2026-12-04 785 36
+2026-12-03 091 80
+2026-12-02 394 25
+2026-12-01 586 27
+2026-11-30 711 53
+2026-11-29 607 46
+2026-11-28 694 11
+2026-11-27 105 83
+2026-11-26 644 67
+2026-11-25 044 50
+2026-11-24 470 30
+2026-11-23 593 07
+2026-11-22 764 91
+2026-11-21 327 22
+2026-11-20 730 97
+2026-11-19 927 68
+2026-11-18 550 16
+2026-11-17 959 87
+2026-11-16 425 34
+2026-11-15 577 51
+2026-11-14 004 99
+2026-11-13 201 39
+2026-11-12 745 01
+2026-11-11 929 35
+2026-11-10 215 66`,d:[]},l07:{raw:`2026-12-12 214 52
+2026-12-11 641 86
+2026-12-10 617 86
+2026-12-09 045 10
+2026-12-08 110 71
+2026-12-07 135 21
+2026-12-06 745 87
+2026-12-05 140 21
+2026-12-04 247 42
+2026-12-03 481 24
+2026-12-02 819 18
+2026-12-01 179 91
+2026-11-30 132 71
+2026-11-29 183 81
+2026-11-28 060 50
+2026-11-27 890 18
+2026-11-26 031 20
+2026-11-25 950 19
+2026-11-24 234 62
+2026-11-23 503 25
+2026-11-22 107 31
+2026-11-21 149 51
+2026-11-20 041 70
+2026-11-19 837 08
+2026-11-18 175 31
+2026-11-17 083 40
+2026-11-16 391 03
+2026-11-15 362 73
+2026-11-14 726 97
+2026-11-13 517 25
+2026-11-12 076 20
+2026-11-11 594 65
+2026-11-10 127 81`,d:[]},l08:{raw:`2026-12-12 723 94
+2026-12-11 655 38
+2026-12-10 975 84
+2026-12-09 080 49
+2026-12-08 897 84
+2026-12-07 762 15
+2026-12-06 288 65
+2026-12-05 234 62
+2026-12-04 900 82
+2026-12-03 512 83
+2026-12-02 595 46
+2026-12-01 160 97
+2026-11-30 856 44
+2026-11-29 850 27
+2026-11-28 256 71
+2026-11-27 095 72
+2026-11-26 647 39
+2026-11-25 822 03
+2026-11-24 815 46
+2026-11-23 674 03
+2026-11-22 678 13
+2026-11-21 136 74
+2026-11-20 807 81
+2026-11-19 439 21
+2026-11-18 538 25
+2026-11-17 356 21
+2026-11-16 269 13
+2026-11-15 485 16
+2026-11-14 962 81
+2026-11-13 768 93
+2026-11-12 062 13
+2026-11-11 825 60
+2026-11-10 286 95`,d:[]},l09:{raw:`2026-12-12 661 70
+2026-12-11 282 74
+2026-12-10 493 04
+2026-12-09 212 03
+2026-12-08 446 90
+2026-12-07 613 10
+2026-12-06 937 62
+2026-12-05 470 99
+2026-12-04 213 07
+2026-12-03 193 33
+2026-12-02 760 94
+2026-12-01 842 93
+2026-11-30 844 53
+2026-11-29 216 00
+2026-11-28 181 28
+2026-11-27 477 16
+2026-11-26 539 76
+2026-11-25 211 86
+2026-11-24 527 63
+2026-11-23 434 53
+2026-11-22 982 59
+2026-11-21 699 73
+2026-11-20 928 42
+2026-11-19 437 35
+2026-11-18 870 11
+2026-11-17 195 37
+2026-11-16 394 89
+2026-11-15 622 13
+2026-11-14 492 95
+2026-11-13 433 87
+2026-11-12 228 02
+2026-11-11 223 89
+2026-11-10 566 05`,d:[]},l11:{raw:`2026-12-11 794 23
+2026-12-10 730 91
+2026-12-09 013 82
+2026-12-08 928 63
+2026-12-07 488 56
+2026-12-06 614 27
+2026-12-05 556 48
+2026-12-04 929 67
+2026-12-03 365 94
+2026-12-02 490 35
+2026-12-01 263 71
+2026-11-30 591 60
+2026-11-29 071 64
+2026-11-28 218 25
+2026-11-27 895 67
+2026-11-26 912 99
+2026-11-25 754 86
+2026-11-24 291 85
+2026-11-23 046 82
+2026-11-22 649 78
+2026-11-21 930 67
+2026-11-20 304 78
+2026-11-19 508 63
+2026-11-18 485 72
+2026-11-17 667 41
+2026-11-16 125 74
+2026-11-15 188 19
+2026-11-14 757 00
+2026-11-13 336 21
+2026-11-12 429 41
+2026-11-11 126 94
+2026-11-10 844 01`,d:[]},l12:{raw:`2026-12-11 869 08
+2026-12-10 562 45
+2026-12-09 091 60
+2026-12-08 269 42
+2026-12-07 846 28
+2026-12-06 784 27
+2026-12-05 537 45
+2026-12-04 266 32
+2026-12-03 394 03
+2026-12-02 927 39
+2026-12-01 050 40
+2026-11-30 532 45
+2026-11-29 159 21
+2026-11-28 386 63
+2026-11-27 761 27
+2026-11-26 733 07
+2026-11-25 168 31
+2026-11-24 564 75
+2026-11-23 605 86
+2026-11-22 151 21
+2026-11-21 202 42
+2026-11-20 150 11
+2026-11-19 124 31
+2026-11-18 837 48
+2026-11-17 880 38
+2026-11-16 155 81
+2026-11-15 374 03
+2026-11-14 325 53
+2026-11-13 683 36
+2026-11-12 899 78
+2026-11-11 128 51
+2026-11-10 522 85`,d:[]},l13:{raw:`2026-12-11 760 47
+2026-12-10 260 92
+2026-12-09 621 06
+2026-12-08 094 40
+2026-12-07 169 51
+2026-12-06 595 55
+2026-12-05 007 00
+2026-12-04 991 99
+2026-12-03 184 31
+2026-12-02 692 76
+2026-12-01 802 48
+2026-11-30 688 36
+2026-11-29 753 97
+2026-11-28 865 28
+2026-11-27 388 53
+2026-11-26 304 23
+2026-11-25 367 93
+2026-11-24 736 57
+2026-11-23 100 41
+2026-11-22 567 85
+2026-11-21 922 19
+2026-11-20 250 12
+2026-11-19 853 48
+2026-11-18 903 89
+2026-11-17 702 57
+2026-11-16 862 38
+2026-11-15 941 69
+2026-11-14 241 32
+2026-11-13 465 34
+2026-11-12 180 71
+2026-11-11 856 28
+2026-11-10 921 29`,d:[]},l14:{raw:`2026-12-11 380 64
+2026-12-10 592 10
+2026-12-09 987 46
+2026-12-08 568 35
+2026-12-07 191 72
+2026-12-06 054 90
+2026-12-05 134 84
+2026-12-04 527 66
+2026-12-03 473 98
+2026-12-02 756 80
+2026-12-01 069 25
+2026-11-30 712 90
+2026-11-29 531 44
+2026-11-28 101 95
+2026-11-27 779 26
+2026-11-26 032 38
+2026-11-25 947 53
+2026-11-24 044 81
+2026-11-23 262 01
+2026-11-22 584 23
+2026-11-21 856 19
+2026-11-20 968 34
+2026-11-19 170 48
+2026-11-18 609 91
+2026-11-17 243 85
+2026-11-16 819 32
+2026-11-15 935 89
+2026-11-14 460 80
+2026-11-13 852 00
+2026-11-12 314 86
+2026-11-11 177 46
+2026-11-10 831 59`,d:[]},l15:{raw:`2026-12-11 435 26
+2026-12-10 940 66
+2026-12-09 815 18
+2026-12-08 477 48
+2026-12-07 031 20
+2026-12-06 764 08
+2026-12-05 021 93
+2026-12-04 768 94
+2026-12-03 020 81
+2026-12-02 428 46
+2026-12-01 831 99
+2026-11-30 664 28
+2026-11-29 363 04
+2026-11-28 218 74
+2026-11-27 255 01
+2026-11-26 847 36
+2026-11-25 667 34
+2026-11-24 629 70
+2026-11-23 730 55
+2026-11-22 401 92
+2026-11-21 442 39
+2026-11-20 795 61
+2026-11-19 404 53
+2026-11-18 802 19
+2026-11-17 436 92
+2026-11-16 868 14
+2026-11-15 750 42
+2026-11-14 382 74
+2026-11-13 665 07
+2026-11-12 061 88
+2026-11-11 530 95
+2026-11-10 337 01`,d:[]},h01:{raw:`2026-12-12 834 02
+2026-12-11 132 79
+2026-12-10 206 34
+2026-12-09 593 27
+2026-12-08 039 48
+2026-12-07 582 69
+2026-12-06 195 32
+2026-12-05 139 67
+2026-12-04 842 95
+2026-12-03 694 06
+2026-12-02 627 08
+2026-12-01 616 03
+2026-11-30 870 89
+2026-11-29 773 14
+2026-11-28 713 53
+2026-11-27 420 94
+2026-11-26 188 45
+2026-11-25 083 15
+2026-11-24 526 43
+2026-11-23 861 30
+2026-11-22 623 96
+2026-11-21 526 50
+2026-11-20 057 26
+2026-11-19 480 49
+2026-11-18 576 39
+2026-11-17 942 72
+2026-11-16 470 58
+2026-11-15 484 82
+2026-11-14 325 34
+2026-11-13 491 50
+2026-11-12 787 76
+2026-11-11 303 00
+2026-11-10 474 66`,d:[]},h02:{raw:`2026-12-12 458 59
+2026-12-11 873 71
+2026-12-10 552 24
+2026-12-09 003 57
+2026-12-08 634 40
+2026-12-07 503 50
+2026-12-06 221 01
+2026-12-05 442 22
+2026-12-04 031 50
+2026-12-03 671 07
+2026-12-02 628 17
+2026-12-01 401 09
+2026-11-30 275 97
+2026-11-29 472 66
+2026-11-28 076 73
+2026-11-27 209 96
+2026-11-26 589 56
+2026-11-25 427 86
+2026-11-24 870 03
+2026-11-23 619 51
+2026-11-22 227 70
+2026-11-21 979 80
+2026-11-20 515 95
+2026-11-19 710 80
+2026-11-18 213 60
+2026-11-17 871 64
+2026-11-16 276 49
+2026-11-15 603 61
+2026-11-14 298 67
+2026-11-13 833 53
+2026-11-12 080 19
+2026-11-11 138 77
+2026-11-10 928 59`,d:[]},h03:{raw:`2026-12-12 226 00
+2026-12-11 214 37
+2026-12-10 389 47
+2026-12-09 747 34
+2026-12-08 668 79
+2026-12-07 408 78
+2026-12-06 838 49
+2026-12-05 131 10
+2026-12-04 416 67
+2026-12-03 881 01
+2026-12-02 917 39
+2026-12-01 675 44
+2026-11-30 736 38
+2026-11-29 146 99
+2026-11-28 198 13
+2026-11-27 022 32
+2026-11-26 728 08
+2026-11-25 567 44
+2026-11-24 257 68
+2026-11-23 199 12
+2026-11-22 148 59
+2026-11-21 210 84
+2026-11-20 741 74
+2026-11-19 308 02
+2026-11-18 601 92
+2026-11-17 229 56
+2026-11-16 449 09
+2026-11-15 479 68
+2026-11-14 328 92
+2026-11-13 563 69
+2026-11-12 837 52
+2026-11-11 451 11
+2026-11-10 861 81`,d:[]},h04:{raw:`2026-12-12 830 35
+2026-12-11 725 37
+2026-12-10 506 96
+2026-12-09 003 97
+2026-12-08 831 46
+2026-12-07 700 47
+2026-12-06 288 05
+2026-12-05 868 75
+2026-12-04 201 77
+2026-12-03 472 34
+2026-12-02 203 88
+2026-12-01 068 52
+2026-11-30 416 04
+2026-11-29 759 80
+2026-11-28 860 89
+2026-11-27 191 82
+2026-11-26 525 40
+2026-11-25 988 74
+2026-11-24 505 22
+2026-11-23 966 75
+2026-11-22 014 29
+2026-11-21 446 63
+2026-11-20 310 49
+2026-11-19 769 16
+2026-11-18 461 44
+2026-11-17 950 90
+2026-11-16 772 67
+2026-11-15 826 58
+2026-11-14 225 47
+2026-11-13 927 60
+2026-11-12 374 30
+2026-11-11 801 60
+2026-11-10 301 36`,d:[]},h05:{raw:`2026-12-12 486 98
+2026-12-11 114 20
+2026-12-10 343 80
+2026-12-09 863 69
+2026-12-08 767 59
+2026-12-07 818 31
+2026-12-06 933 59
+2026-12-05 426 91
+2026-12-04 761 45
+2026-12-03 368 10
+2026-12-02 517 56
+2026-12-01 744 84
+2026-11-30 256 86
+2026-11-29 168 55
+2026-11-28 799 04
+2026-11-27 548 34
+2026-11-26 017 04
+2026-11-25 905 23
+2026-11-24 186 20
+2026-11-23 429 45
+2026-11-22 134 75
+2026-11-21 099 25
+2026-11-20 939 59
+2026-11-19 739 22
+2026-11-18 659 68
+2026-11-17 627 16
+2026-11-16 371 41
+2026-11-15 048 76
+2026-11-14 551 73
+2026-11-13 277 15
+2026-11-12 833 87
+2026-11-11 395 44
+2026-11-10 342 08`,d:[]},h06:{raw:`2026-12-12 593 64
+2026-12-11 607 67
+2026-12-10 576 61
+2026-12-09 028 72
+2026-12-08 616 41
+2026-12-07 834 66
+2026-12-06 812 90
+2026-12-05 707 24
+2026-12-04 424 33
+2026-12-03 004 37
+2026-12-02 560 22
+2026-12-01 211 91
+2026-11-30 501 34
+2026-11-29 405 74
+2026-11-28 216 64
+2026-11-27 527 64
+2026-11-26 805 10
+2026-11-25 718 47
+2026-11-24 556 72
+2026-11-23 814 73
+2026-11-22 631 62
+2026-11-21 025 00
+2026-11-20 337 32
+2026-11-19 684 55
+2026-11-18 936 40
+2026-11-17 323 62
+2026-11-16 802 07
+2026-11-15 230 53
+2026-11-14 806 93
+2026-11-13 651 11
+2026-11-12 980 89
+2026-11-11 717 69
+2026-11-10 723 71`,d:[]},h07:{raw:`2026-12-12 268 02
+2026-12-11 088 15
+2026-12-10 917 36
+2026-12-09 478 26
+2026-12-08 250 83
+2026-12-07 432 74
+2026-12-06 814 60
+2026-12-05 139 85
+2026-12-04 196 27
+2026-12-03 382 44
+2026-12-02 043 69
+2026-12-01 529 94
+2026-11-30 108 39
+2026-11-29 662 24
+2026-11-28 804 27
+2026-11-27 907 84
+2026-11-26 499 60
+2026-11-25 846 31
+2026-11-23 724 80
+2026-11-22 895 21
+2026-11-21 090 57
+2026-11-19 187 03
+2026-11-18 802 59
+2026-11-17 423 81
+2026-11-16 760 37
+2026-11-15 791 04
+2026-11-14 058 34
+2026-11-13 836 77
+2026-11-11 174 35
+2026-11-10 501 92`,d:[]},h08:{raw:`2026-12-11 442 68
+2026-12-10 453 26
+2026-12-09 169 37
+2026-12-08 353 29
+2026-12-07 599 60
+2026-12-06 728 36
+2026-12-05 259 81
+2026-12-04 953 92
+2026-12-03 348 15
+2026-12-02 137 28
+2026-12-01 112 03
+2026-11-30 574 08
+2026-11-29 175 96
+2026-11-28 728 01
+2026-11-27 450 72
+2026-11-26 026 84
+2026-11-25 933 56
+2026-11-24 667 48
+2026-11-23 315 70
+2026-11-22 786 01
+2026-11-21 642 38
+2026-11-20 551 53
+2026-11-19 292 05
+2026-11-18 361 28
+2026-11-17 368 09
+2026-11-16 345 30
+2026-11-15 956 83
+2026-11-14 243 70
+2026-11-13 315 78
+2026-11-12 496 00
+2026-11-11 985 13
+2026-11-10 862 70`,d:[]},h09:{raw:`2026-12-11 744 52 4744
+2026-12-10 854 39
+2026-12-09 516 58 5516
+2026-12-08 763 29 9763
+2026-12-07 086 98 4086
+2026-12-06 784 71 6784
+2026-12-05 656 13 9656
+2026-12-04 025 58 9025
+2026-12-03 066 82 5066
+2026-12-02 105 31 3105
+2026-12-01 724 31 2724
+2026-11-30 599 79 4599
+2026-11-29 833 74 5833
+2026-11-28 343 15 1343
+2026-11-27 610 08 5610
+2026-11-26 934 58 8934
+2026-11-25 939 75 7939
+2026-11-24 810 04 3810
+2026-11-23 884 55 1884
+2026-11-22 399 40 0399
+2026-11-21 485 28 0485
+2026-11-20 407 44 6407
+2026-11-19 040 84 0040
+2026-11-18 959 88 2959
+2026-11-17 306 89 1306
+2026-11-16 894 40 5894
+2026-11-15 206 65 4206
+2026-11-14 662 37 6662
+2026-11-13 427 10 3427
+2026-11-12 149 15 9149
+2026-11-11 713 96 5713
+2026-11-10 282 76 5282`,d:[]},h10:{raw:`2026-12-11 073 84
+2026-12-10 136 75
+2026-12-09 985 14
+2026-12-08 967 24
+2026-12-07 144 65
+2026-12-06 873 46
+2026-12-05 890 24
+2026-12-04 051 92
+2026-12-03 782 34
+2026-12-02 047 50
+2026-12-01 038 62
+2026-11-30 716 04
+2026-11-29 954 73
+2026-11-28 056 92
+2026-11-26 971 40
+2026-11-25 086 23
+2026-11-24 934 89
+2026-11-23 825 16
+2026-11-22 206 27
+2026-11-21 284 91
+2026-11-20 473 16
+2026-11-19 815 26
+2026-11-18 094 33
+2026-11-17 872 05
+2026-11-16 745 98
+2026-11-15 682 70
+2026-11-14 751 61
+2026-11-12 836 24
+2026-11-11 875 69
+2026-11-10 714 83`,d:[]},h11:{raw:`2026-12-11 215 04
+2026-12-10 922 76
+2026-12-08 863 41
+2026-12-07 905 89
+2026-12-06 917 23
+2026-12-05 735 42
+2026-12-04 748 96
+2026-12-03 682 56
+2026-12-02 791 30
+2026-12-01 122 47
+2026-11-30 816 73
+2026-11-29 738 12
+2026-11-28 357 11
+2026-11-27 826 84
+2026-11-26 891 54
+2026-11-25 934 76
+2026-11-24 106 52
+2026-11-22 188 17
+2026-11-21 513 49
+2026-11-20 057 21
+2026-11-19 946 38
+2026-11-18 132 07
+2026-11-17 996 51
+2026-11-16 812 35
+2026-11-15 237 54
+2026-11-14 026 18
+2026-11-13 297 66
+2026-11-12 350 48
+2026-11-11 265 03
+2026-11-10 874 15`,d:[]},h12:{raw:`2026-12-11 027 16
+2026-12-10 547 06
+2026-12-09 619 40
+2026-12-08 792 98
+2026-12-07 217 71
+2026-12-06 812 05
+2026-12-05 520 18
+2026-12-04 489 51
+2026-12-03 344 48
+2026-12-02 244 41
+2026-12-01 444 03
+2026-11-30 304 43
+2026-11-29 363 91
+2026-11-28 849 26
+2026-11-27 216 52
+2026-11-26 095 65
+2026-11-25 945 81
+2026-11-24 211 21
+2026-11-23 322 84
+2026-11-22 829 06
+2026-11-21 241 08
+2026-11-20 315 86
+2026-11-19 592 93
+2026-11-18 410 84
+2026-11-17 951 10
+2026-11-16 397 13
+2026-11-15 444 29
+2026-11-14 501 51
+2026-11-13 771 35
+2026-11-12 000 40
+2026-11-11 444 95
+2026-11-10 483 41`,d:[]},h13:{raw:`2026-12-11 052 80
+2026-12-10 112 85
+2026-12-09 608 31
+2026-12-08 091 22
+2026-12-07 276 80
+2026-12-06 435 27
+2026-12-05 558 60
+2026-12-04 386 17
+2026-12-03 979 50
+2026-12-02 984 16
+2026-12-01 867 58
+2026-11-30 316 45
+2026-11-29 952 67
+2026-11-28 820 48
+2026-11-27 294 73
+2026-11-26 725 69
+2026-11-25 491 83
+2026-11-24 370 15
+2026-11-23 933 28
+2026-11-22 719 72
+2026-11-21 534 09
+2026-11-20 766 51
+2026-11-19 528 90
+2026-11-18 057 49
+2026-11-17 335 28
+2026-11-16 399 80
+2026-11-15 046 72
+2026-11-14 206 83
+2026-11-13 141 68
+2026-11-12 280 74
+2026-11-11 406 45
+2026-11-10 759 20`,d:[]},h14:{raw:`2026-12-11 036 74
+2026-12-10 614 39
+2026-12-09 354 87
+2026-12-08 909 66
+2026-12-07 072 80
+2026-12-06 445 55
+2026-12-05 358 21
+2026-12-04 644 39
+2026-12-03 214 30
+2026-12-02 588 71
+2026-12-01 311 78
+2026-11-30 360 13
+2026-11-29 764 74
+2026-11-28 696 43
+2026-11-27 932 46
+2026-11-26 771 60
+2026-11-25 596 50
+2026-11-24 022 92
+2026-11-23 126 03
+2026-11-22 099 91
+2026-11-21 218 27
+2026-11-20 453 15
+2026-11-19 399 08
+2026-11-18 199 71
+2026-11-17 516 05
+2026-11-16 210 87
+2026-11-15 767 92
+2026-11-14 004 98
+2026-11-13 482 41
+2026-11-12 069 40
+2026-11-11 543 50
+2026-11-10 498 07`,d:[]},my:{raw:`2026-12-09 400 90 3400
+2026-12-06 663 14 3663
+2026-12-05 489 38 9489
+2026-12-02 246 73 2246
+2026-11-29 856 72 5856
+2026-11-28 113 09 4113
+2026-11-25 621 62 8621
+2026-11-22 661 26 3661
+2026-11-21 117 67 5117
+2026-11-18 630 07 0630
+2026-11-15 678 77 1678
+2026-11-14 916 38 3916
+2026-11-11 466 62 6466
+2026-11-08 037 22 0037
+2026-11-07 532 42 4532
+2026-11-04 588 07 1588
+2026-11-01 060 33 5060
+2026-10-31 240 17 5240
+2026-10-28 243 87 8243
+2026-10-25 719 31 3719
+2026-10-24 434 23 0434
+2026-10-21 450 37 8450
+2026-10-18 196 06 3196
+2026-10-17 294 44 1294
+2026-10-14 872 75 3872
+2026-10-11 319 21 6319
+2026-10-10 471 01 5471
+2026-10-07 087 54 5087
+2026-10-04 614 01 1614
+2026-10-03 313 11 5313`,d:[]},gov:{raw:`2026-12-01 375 83
+2026-11-16 654 06
+2026-11-01 224 85
+2026-10-16 781 48
+2026-10-01 701 70
+2026-09-16 640 64
+2026-09-01 212 04
+2026-08-16 615 53
+2026-08-01 479 69
+2026-07-16 214 71
+2026-07-01 495 62
+2026-06-16 184 48
+2026-06-01 770 95
+2026-05-16 387 08
+2026-05-02 077 43
+2026-04-16 612 77
+2026-04-01 514 47
+2026-03-16 009 64
+2026-03-01 866 06
+2026-02-16 563 07
+2026-02-01 629 48
+2026-01-17 972 02
+2026-01-02 706 16
+2025-12-16 895 52
+2025-12-01 252 22
+2025-11-16 145 37
+2025-11-01 898 87
+2025-10-16 696 61
+2025-10-01 978 77
+2025-09-16 646 58`,d:[]},gsb:{raw:`2026-12-01 250 65
+2026-11-16 716 07
+2026-11-01 071 92
+2026-10-16 952 91
+2026-10-01 591 60
+2026-09-16 039 45
+2026-09-01 051 84
+2026-08-16 497 65
+2026-08-01 555 82
+2026-07-16 094 80
+2026-07-01 884 32
+2026-06-16 833 67
+2026-06-01 781 03
+2026-05-16 899 03
+2026-05-02 959 81
+2026-04-16 945 15
+2026-04-01 254 51
+2026-03-16 395 68
+2026-03-15 395 68
+2026-03-01 379 46
+2026-02-16 966 09
+2026-02-01 332 82
+2026-01-16 095 80
+2025-12-30 327 79
+2025-12-16 649 60
+2025-12-01 959 47
+2025-11-16 300 61
+2025-11-01 025 10
+2025-10-16 159 11
+2025-10-01 475 35`,d:[]},bk:{raw:`2026-11-16 966 34
+2026-10-16 612 21
+2026-09-16 762 57
+2026-08-16 087 98
+2026-07-16 233 68
+2026-06-16 574 52
+2026-05-16 322 05
+2026-04-16 159 85
+2026-03-16 628 99
+2026-02-16 973 00
+2026-01-17 559 89
+2025-12-16 923 26
+2025-11-16 520 39
+2025-10-16 353 30
+2025-09-16 090 47
+2025-08-16 101 38
+2025-07-16 141 12
+2025-06-16 958 43
+2025-05-16 183 23
+2025-04-16 675 38
+2025-03-16 621 91
+2025-02-16 807 97
+2025-01-17 233 05
+2024-12-16 349 02
+2024-11-16 875 13
+2024-10-16 002 62
+2024-09-16 401 53
+2024-08-16 295 66
+2024-07-16 921 06`,d:[]},eu:{raw:`2026-12-11 591 73
+2026-12-10 328 94
+2026-12-09 766 25
+2026-12-08 245 79
+2026-12-07 704 35
+2026-12-06 848 30
+2026-12-05 749 62
+2026-12-04 315 73
+2026-12-03 628 05
+2026-12-02 273 54
+2026-12-01 433 51
+2026-11-30 424 70
+2026-11-29 584 98
+2026-11-28 215 24
+2026-11-27 834 55
+2026-11-26 609 62
+2026-11-25 348 73
+2026-11-24 938 15
+2026-11-23 627 40
+2026-11-22 929 53
+2026-11-21 625 88
+2026-11-20 364 13
+2026-11-19 293 40
+2026-11-18 236 91
+2026-11-17 496 75
+2026-11-16 325 41
+2026-11-15 157 28
+2026-11-14 366 54
+2026-11-13 405 33
+2026-11-12 930 26
+2026-11-11 718 57
+2026-11-10 794 28`,d:[]}};function sel(){const k=$("lot").value;D=LOT[k].d;const OP={},q=OP[k]||["","",""];$("op").value="";$("opinfo").textContent="";$("dir").value="dn";$("o3").value=q[0];$("o2").value=q[1];$("pc").value=q[2];if(!D.length){parse(LOT[k].raw);LOT[k].d=D}$("src").textContent="แหล่งข้อมูล: ผลจริงจากหน้า ExpHuay (ถอดจากภาพที่ผู้ใช้ส่ง) · "+$("lot").selectedOptions[0].text+" · "+D.length+" งวด · ยังไม่ได้เชื่อม scraper อัตโนมัติ"+(["ls","hn","hd","hm","lp","lk","l01","l02","l03","l04","l08","l09","l11","l12","l13","l14","l15","h01","h02","h03","h04","h05","h06","h07","h08","h09","h10","h11","h12","eu","my","uv","dv","rv","jv","bk","gsb","gov","l05","l06","l07"].includes(k)?" · ⚠ ความถี่ 3 ตัวบนไม่ตรงตารางสถิติของเว็บ ใช้ผล 3 ตัวด้วยความระวัง":"")}(function(){const s=$('lot');if(!s.options||!s.options.length)return;const G=LOT_GROUPS,m={};Array.from(s.options).forEach(o=>m[o.value]=o);const cur=s.value;while(s.firstChild)s.removeChild(s.firstChild);for(const g in G){const og=document.createElement('optgroup');og.label=g;G[g].forEach(k=>{if(m[k])og.appendChild(m[k])});s.appendChild(og)}s.value=cur})();sel();$("lot").onchange=()=>{sel();run()};{const _run=run;run=function(){_run.apply(this,arguments);try{addPred()}catch(e){console.error(e)};try{addClosed()}catch(e){console.error(e)}}}
+function rowsOf(k){if(!LOT[k].d.length){const keep=D;D=[];parse(LOT[k].raw);LOT[k].d=D;D=keep}const a=LOT[k].d;for(const y of a)if(y.k!==k)y.k=k;return a}
+function closedFor(data){const last=data.length?data[data.length-1].d:"";const d=Object.keys(CLOSED).sort().at(-1);return d&&d>last?{d,list:CLOSED[d]}:null}
+function topSets(data,w,win,closedTop){const o2=predict(data.map(x=>({d:x.d,t:x.t,l:x.t.slice(1),k:x.k})),w),wd=win.map(x=>""+x.d),inW=n=>wd.includes(n[0])&&wd.includes(n[1]),c=o2.all.map(p=>p.n),order=[...c.filter(inW),...c.filter(n=>!inW(n))],out=[];for(const n of closedTop)if(!out.includes(n))out.push(n);for(const n of order){if(out.length>=6)break;if(out.includes(n)||out.includes(n[1]+n[0]))continue;out.push(n)}return out.slice(0,Math.max(6,Math.min(out.length,6)))}
+function applyClosed(o,data,w){window._origPick={star:o.pairs[0]?.n,sets:o.pairs.map(p=>p.n)};const k=$("lot").value,cf=closedFor(data),key=k;let low=[],top=[];if(cf&&CLOSED[cf.d][key]){const c=cParse(CLOSED[cf.d][key]);low=c.filter(x=>x.s!=="t").map(x=>x.n);top=c.filter(x=>x.s!=="l").map(x=>x.n)}
+const rank={};o.all.forEach((p,i)=>rank[p.n]=i);low=[...new Set(low)].sort((a,b)=>(rank[a]??99)-(rank[b]??99));o.closed={d:cf?.d,low,top};
+if(low.length){const byN={};o.all.forEach(p=>byN[p.n]=p);const lowP=low.map(n=>byN[n]||{n,s:0,closed:1});lowP.forEach(p=>p.closed=1);const picked=[...lowP];for(const p of o.pairs){if(picked.length>=6)break;if(picked.some(q=>q.n===p.n))continue;picked.push(p)}window._closedSets=picked.slice(0,6).map(p=>p.n);const wd=o.win.map(x=>""+x.d),strong=low.filter(n=>n[0]!==n[1]&&wd.includes(n[0])&&wd.includes(n[1])&&(rank[n]??99)<15);window._strongClosed=strong;const sp=strong.map(n=>byN[n]),np=[...sp];for(const p of window._origPick.sets.map(n=>byN[n]||{n})){if(np.length>=6)break;if(!np.some(q=>q.n===p.n))np.push(p)}o.pairs=np.slice(0,6);o.all=[...sp,...o.all.filter(p=>!strong.includes(p.n))]}else{window._closedSets=null;window._strongClosed=[]}
+window._closedDay=cf?.d;window._closedNoSide=!!(cf&&CLOSED[cf.d][key])&&!/[บล]/.test(CLOSED[cf.d][key]);{const wd2=o.win.map(x=>""+x.d),tS=[...new Set(top)].filter(n=>n[0]!==n[1]&&wd2.includes(n[0])&&wd2.includes(n[1]));window._strongTop=tS;window._winTopRate=null;if(tS.length){let n=0,h=0;for(let i=Math.max(12,data.length-20);i<data.length;i++){const p=predict(data.slice(Math.max(0,i-30),i),w),d=p.win.map(x=>""+x.d),t2=data[i].t.slice(1);n++;if(d.includes(t2[0])&&d.includes(t2[1]))h++}window._winTopRate={n,h}}}o.top6=topSets(data,w,o.win,[...new Set(top)]);window._top6={sets:o.top6,closed:top,d:cf?.d};window._closedLow=low}
+function cParse(str){let side="a";const out=[];for(const t of String(str||"").split(/\s+/)){if(t==="บ"){side="t";continue}if(t==="ล"){side="l";continue}if(/^\d\d$/.test(t))out.push({n:t,s:side})}return out}
+function cHit(c,y){const r=[];if(c.s!=="t"&&c.n===y.l)r.push("ล่าง "+c.n);if(c.s!=="l"&&c.n===y.t.slice(1))r.push("บน "+c.n);return r}
+function cCross(c,y){const r=[];if(c.s==="t"&&c.n===y.l)r.push("ปิดบน "+c.n+" ออกล่าง");if(c.s==="l"&&c.n===y.t.slice(1))r.push("ปิดล่าง "+c.n+" ออกบน");return r}
+function cRev(c,y){const v=c.n[1]+c.n[0],r=[];if(v===c.n)return r;const t2=y.t.slice(1),L=c.s==="t"?"ปิดบน":c.s==="l"?"ปิดล่าง":"ปิด";if(v===y.l)r.push(L+" "+c.n+" ออกกลับล่าง "+v+(c.s==="t"?" (สลับฝั่ง)":""));if(v===t2)r.push(L+" "+c.n+" ออกกลับบน "+v+(c.s==="l"?" (สลับฝั่ง)":""));return r}
+function cLab(c){return (c.s==="t"?"บ":c.s==="l"?"ล":"")+c.n}
+const CLOSED={"2026-12-01":{"l01":"25 77 41 07 01","l02":"61 93","l03":"04 69","l04":"30 33 05","h02":"89 53 40 29","ls":"05 11","h03":"75 39","h04":"00 34","l08":"29 13","h05":"30 23","l09":"10 18","h06":"66 59","h08":"20 48","hd":"12 60 23 58","lk":"27 42","l11":"02 17","l12":"16 99","l14":"74 44","h13":"81 33","l15":"70 04","nv":"20 77 94","cn":"98 99 40 83 96","hv":"54 74 36 93","tv":"45 00 41","kv":"21 44 61 84","nw":"57 38","cv":"09 44","hw":"89 97","sv":"21 08 49","uv":"40 11 84 96","dv":"18 38 44 79","rv":"56 67 72 80","jv":"74 56"},"2026-12-02":{"l01":"77 66 28 53 98","l02":"58","l03":"21 80","l04":"45 33 09","h02":"45 50 86 41 49","ls":"62 03","h03":"01 39","h04":"56 36","l08":"85 17","h05":"06 30","l09":"62 99","h06":"65 82","h08":"93 88","hd":"65 33 25","lk":"86 14","l11":"42 34","l12":"71 35","l14":"78 99","h13":"47 58","l15":"57 00","nv":"76 52 39","cn":"09 33","hv":"87 66 48 84","tv":"56 77 03","kv":"56 33 69 17","nw":"87 69 80","cv":"23 55 81","hw":"90 88","sv":"43 08 29 96 70","uv":"43 32 51 93","dv":"75 21 51 79","rv":"92 95 66 94","jv":"84 41"},"2026-12-03":{"l01":"29 46 74 19 71","l02":"82","l03":"78 00","l04":"78 88 29","h02":"43 22 08 27","ls":"76 17","h03":"21 01","h04":"14 22","l08":"82 00","h05":"43 32","l09":"63 67","h06":"45 50","h08":"97 35","hd":"37 66 10","lk":"07 33","l11":"78 34","l12":"58 46","l14":"73 99","h13":"03 14","l15":"39 31","nv":"78 88 37","cn":"32 48 08 47","hv":"78 31 96 85","tv":"21 11 48 57 53","kv":"43 56","nw":"01 80","cv":"76 64","hw":"87 99","sv":"78 53 82","uv":"15 45 20 69","dv":"16 34 80 49","rv":"32 71 34 70","jv":"12 31"},"2026-12-04":{"l01":"17 53 29","l02":"58","l03":"31 05","l04":"29 08 39","h02":"67 08 31 84 30","ls":"43 17","h03":"07 84","h04":"87 77","l08":"55 33","h05":"82 71","l09":"40 11","h06":"40 26","h08":"95 18","hd":"34 44 70","lk":"04 37","l11":"49 11","l12":"81 23","l14":"46 99","h13":"90 84","l15":"73 71","nv":"67 11 86 03","cn":"90 99","hv":"32 31 60","tv":"90 77","kv":"01 22 31 39 97","nw":"90 02 53","cv":"24 41","hw":"98 44","sv":"09 22","uv":"04 79 88 90","dv":"89 06 22 42","rv":"25 32 47 73","jv":"01 88"},"2026-12-05":{"l01":"บ 98 04 ล 60","l02":"ล 28","l03":"บ 12 ล 00","l04":"บ 89 ล 22","h02":"บ 98 82 ล 50 19 52","ls":"บ 62 ล 33","h03":"บ 27 ล 65","h04":"บ 76 ล 35","l08":"บ 04 ล 77","h05":"บ 02 ล 72","l09":"บ 32 ล 41","h06":"บ 16 ล 66","h08":"บ 78 ล 85","hd":"บ 65 14 ล 66","lk":"บ 83 ล 55","l11":"บ 17 ล 99","l12":"บ 15 ล 99","h13":"บ 66 ล 61","l14":"บ 10 ล 55","l15":"บ 03 ล 73","nv":"บ 14 ล 77","cn":"บ 12 ล 86","hv":"บ 46 ล 44 41 82 28","tv":"บ 76 64 ล 70","kv":"บ 87 ล 00","nw":"บ 80 ล 53","cv":"บ 37 ล 91","hw":"บ 89 92 ล 95","sv":"บ 08 40 ล 57","uv":"บ 31 89 92 ล 83","dv":"บ 10 91 ล 33 67","rv":"บ 21 43 70 ล 81","jv":"บ 63 ล 81"},"2026-12-06":{"l01":"59 99 06 71 89","l02":"81 57 89 54 05","l03":"58 99","l04":"47 99","h02":"76 00 23 53 64","ls":"74 93","h03":"29 70","h04":"96 59","l08":"10 55","h05":"32 91","l09":"60 48","h06":"25 55","h08":"06 78","hd":"27 77 74","lk":"65 88","l11":"01 17","l12":"09 91","l14":"54 66","h13":"27 81","l15":"75 86","nv":"87 03","cn":"01 44 05 71","hv":"85 81 96","tv":"89 88","kv":"32 37","nw":"97 33","cv":"14 11","hw":"21 00","sv":"86 22 82 31 47","uv":"18 27 82 38","dv":"14 35 85 67","rv":"03 53 76 90","jv":"91 78"},"2026-12-07":{"l01":"94 97 80 64 68","l02":"11","l03":"60 35","l04":"08 11 59","h02":"78 11 72","ls":"64 00","h03":"71 70","h04":"90 73","l08":"86 12","h05":"90 44","l09":"42 00","h06":"11 65","h08":"10 35","hd":"62 94 17","lk":"06 48","l11":"18 22","l12":"20 16","l14":"95 98","h13":"64 86","l15":"50 84","nv":"83 15","cn":"98 00 81 18","hv":"72 22 15 05 02","tv":"28 44","kv":"67 66","nw":"54 35","cv":"36 44 91 82 74","hw":"09 99","sv":"60 00","uv":"09 25 47 69","dv":"12 60 17 69","rv":"14 19 74 29","jv":"92 66"},"2026-12-08":{"l01":"61 60 12 87 72","l02":"99 71","l03":"16 00","l04":"23 95 07 63","h02":"34 50 48","ls":"72 66","h03":"22 82","h04":"35 32","l08":"28 80","h05":"24 20","l09":"12 00","h06":"84 60","h08":"04 37","hd":"27 11 60","lk":"22 42","l11":"71 00","l12":"81 95","l14":"56 52","h13":"81 25","l15":"18 64","nv":"98 60","cn":"87 49","hv":"89 16 47","tv":"43 15 67","kv":"78 55 16 73 43","nw":"92 71","cv":"56 91","hw":"96 22","sv":"72 55 54 71 86","uv":"79 87 62 88","dv":"03 22 58 64","rv":"04 60 61 99","jv":"10 00"},"2026-12-09":{"l01":"87 68 07 20 56","l02":"77 93 17 02 36","l03":"36 11","l04":"89 14 93","h02":"56 34 38 57","ls":"63 92","h03":"14 02","h04":"51 60","l08":"98 34","h05":"96 45","l09":"08 41","h06":"05 84","h08":"23 68","hd":"54 62 97","lk":"02 89","l11":"89 56","l12":"05 44","l14":"31 99","h13":"49 21","l15":"97 20","nv":"75 89 53","cn":"40 00","hv":"43 31 17 69 03","tv":"83 44","kv":"23 43","nw":"35 71","cv":"86 91","hw":"68 77","sv":"94 07","uv":"03 05 68 88","dv":"56 23 38 57","rv":"31 65 87 75","jv":"95 33"},"2026-12-10":{"l01":"89 04 19 17 03","l02":"00","l03":"52 64","l04":"บ 48 ล 33","h02":"13 05 บ 89 ล 34","ls":"บ 16 ล 94","h03":"บ 08 ล 26","h04":"บ 75 ล 99 96","l08":"บ 10 ล 99","h05":"บ 66 ล 82","l09":"บ 74 ล 21","h06":"บ 89 ล 65","h08":"บ 05 ล 33","hd":"บ 12 ล 18 62","lk":"บ 33 ล 89","l11":"บ 59 ล 88","l12":"บ 40 ล 77","l14":"บ 45 ล 77","h13":"บ 14 ล 83","l15":"บ 76 ล 97","nv":"30 68 บ 64 ล 50","cn":"บ 02 ล 38","hv":"20 บ 56 ล 71","tv":"บ 10 ล 88","kv":"บ 76 ล 83","nw":"15 79 40 บ 32 ล 18","cv":"บ 98 ล 25","hw":"บ 05 ล 00","sv":"27 63 บ 21 ล 55","uv":"บ 21 39 79 ล 68","dv":"บ 25 30 43 ล 21","rv":"บ 02 69 90 ล 65","jv":"บ 25 ล 95"},"2026-12-11":{"l01":"43 58 74 บ 84 ล 99","l02":"ล 99","l03":"บ 27 ล 36","l04":"บ 76 85 ล 02","h02":"45 22 73 28","ls":"43 37","h03":"07 37","h04":"50 22","l08":"16 33","h05":"44 82","l09":"43 88","h06":"83 95","h08":"01 36","hd":"98 53 68","lk":"57 77","l11":"56 53","l12":"73 40","l13":"31 99","l14":"24 00","h13":"34 60","l15":"90 26","nv":"65 77","cn":"18 95 39 54","hv":"69 33 91","tv":"95 81 79 34","kv":"10 46","nw":"78 00","cv":"21 66","hw":"53 05","sv":"32 42 80","uv":"13 47 63 77","dv":"17 26 94 11","rv":"10 24 56 75","jv":"06 59"},"2026-12-12":{"l01":"61 20","l02":"33","l03":"87 66","l04":"67 00","h02":"54 45 06","ls":"09 28","h03":"26 39","h04":"87 22","l08":"53 22","h05":"86 29","l09":"67 28","h06":"82 44","h08":"87 55","hd":"10 99","lk":"68 26","l11":"68 33","l12":"38 55","l13":"95 25","l14":"54 81","h13":"53 60","l15":"69 66","nv":"67 11","cn":"58 06","hv":"53 42","tv":"57 11","kv":"60 88 13 45","nw":"98 47","cv":"70 51","hw":"07 22","sv":"19 21","uv":"91 94 00 78","dv":"96 17 65 98","rv":"34 67 70 79","jv":"10 29"}};
+function closedStats(){let n=0,hl=0,ht=0,lot=0;const hits=[];for(const d in CLOSED)for(const k in CLOSED[d]){if(!LOT[k])continue;const r=rowsOf(k).find(x=>x.d===d);if(!r)continue;lot++;const c=cParse(CLOSED[d][k]);n+=c.length;c.forEach(x=>cHit(x,r).forEach(h=>{h.startsWith("ล่าง")?hl++:ht++;hits.push(k+" "+h)}))}return{n,hl,ht,lot,hits}}
+function addClosed(){document.getElementById("closedcard")?.remove();const k=$("lot").value,days=Object.keys(CLOSED).sort(),d=days.at(-1),list=CLOSED[d]?.[k];const pc=document.getElementById("predcard")||document.getElementById("tplbtn")?.closest(".card");if(!pc)return;
+const c=document.createElement("div");c.className="card";c.id="closedcard";const st=closedStats(),nm=k=>[...$("lot").options].find(o=>o.value===k)?.textContent||k;
+let h="<h2>🚫 เลขปิดรับ ("+d+") <span class=mu>· ดูเฉยๆ ไม่อยู่ในสรุปพร้อมส่ง</span></h2>";
+if(!list){h+="<div class=mu>ไม่มีเลขปิดรับของหวยนี้ในวันที่ "+d+"</div>"}else{const per=+$("per").value,data=D.filter(x=>x.d<d),tr=per>=data.length?data:data.slice(-per),o=predict(tr,PRE[$("pre").value]),rank={};o.all.forEach((p,i)=>rank[p.n]=i+1);const w=o.win.map(x=>""+x.d),sets=o.pairs.map(p=>p.n),res=D.find(x=>x.d===d);
+h+="<table><tr><th>เลขปิด</th><th>ล่างออกใน "+tr.length+" งวด</th><th>บนออก</th><th>อันดับคะแนน (1 = สูงสุด · จาก 100)</th><th>อยู่ในวิน</th><th>อยู่ใน 6 ชุด</th>"+(res?"<th>ผล "+res.t+"-"+res.l+"</th>":"")+"</tr>";
+for(const cc of cParse(list)){const x=cc.n,cl=tr.filter(y=>y.l===x).length,ct=tr.filter(y=>y.t.slice(1)===x).length,inw=x[0]!==x[1]&&w.includes(x[0])&&w.includes(x[1]);h+="<tr><td><b>"+cLab(cc)+"</b></td><td>"+cl+"</td><td>"+ct+"</td><td>"+(rank[x]||"–")+"</td><td>"+(inw?"✅":"–")+"</td><td>"+(sets.includes(x)?"✅":"–")+"</td>"+(res?"<td>"+(cHit(cc,res).length?"<b style=\"color:var(--ok)\">✅ ตรง "+cHit(cc,res).join(", ")+"</b>":cCross(cc,res).length?"<b style=\"color:var(--sw)\">🔄 สลับฝั่ง: "+cCross(cc,res).join(", ")+"</b>":cRev(cc,res).length?"<b style=\"color:var(--rv)\">🔁 กลับ: "+cRev(cc,res).join(", ")+"</b>":"❌")+"</td>":"")+"</tr>"}h+="</table>"}
+const exp=st.n/100;h+="<div class=mu style='margin-top:8px'>รวมทุกหวยที่มีทั้งเลขปิดและผลแล้ว: "+st.lot+" หวย · เลขปิด "+st.n+" ตัว · ออกตรงล่าง "+st.hl+" ครั้ง · ออกตรงบน "+st.ht+" ครั้ง (ถ้าสุ่ม คาดไว้ราว "+exp.toFixed(1)+" ครั้งต่อฝั่ง)"+(st.hits.length?" · เข้า: "+st.hits.map(x=>nm(x.split(" ")[0])+" "+x.split(" ").slice(1).join(" ")).join(", "):"")+"</div><div class=mu>เลขปิดรับคือเลขที่เจ้ามือหยุดรับแทงเพราะมีคนซื้อมาก ไม่ได้มาจากการคำนวณผล ถ้าผลออกแบบสุ่ม เลขปิดจะมีโอกาสออกเท่าเลขอื่น (ตัวละ 1%) ต้องเก็บหลายวันจึงจะบอกได้ว่าออกบ่อยกว่าปกติจริงหรือไม่</div>";
+c.innerHTML=h;pc.after(c)}
+
+function dashDates(){const set=new Set(Object.keys(CLOSED));for(const k in LOT)rowsOf(k).slice(-10).forEach(x=>set.add(x.d));set.add(new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10));return [...set].sort().reverse().slice(0,10)}
+function lotName(k){return [...$("lot").options].find(o=>o.value===k)?.textContent||k}
+// ===== ป้าย "วินเข้าดีต่อเนื่อง": อัตราวินเข้าของแต่ละหวยใน 7 วันก่อนวันที่ d (ทดสอบ 11 ธ.ค. 69: กลุ่ม 1/3 บน → วันถัดไป 0.67 vs 1/3 ล่าง 0.52 ครั้ง/งวด, z 2.80) =====
+function winForm(d){if(WF_OFF)return {M:{}};const C=window._wfC||(window._wfC={});if(C[d])return C[d];const W=PRE[$("pre").value],pair=(w,p)=>p[0]!==p[1]&&w.includes(p[0])&&w.includes(p[1]),x0=new Date(d+"T12:00:00Z");x0.setUTCDate(x0.getUTCDate()-7);const from=x0.toISOString().slice(0,10),L=[];
+for(const o of $("lot").options){const k=o.value,R=rowsOf(k),rec=R.filter(x=>x.d<d&&x.d>=from);if(rec.length<4)continue;let n=0,h=0;for(const y of rec){const tr=R.filter(x=>x.d<y.d).slice(-30);if(tr.length<10)continue;const w=predict(tr,W).win.map(x=>""+x.d);n++;h+=pair(w,y.t.slice(1))+pair(w,y.l)}if(n>=4)L.push({k,n,h,r:h/n})}
+L.sort((a,b)=>b.r-a.r);const q=Math.floor(L.length/3),hi=q?L[q-1].r:9,lo=q?L[L.length-q].r:-1,M={};L.forEach((x,i)=>{x.rank=i+1;x.tier=x.r>=hi&&x.r>0.6?"hi":x.r<=lo&&x.r<0.5?"lo":"";M[x.k]=x});return C[d]={L,M,from}}
+function wfBadge(x,full){if(!x)return "";const t=x.tier==="hi"?"🔥 วินเข้าดีต่อเนื่อง":x.tier==="lo"?"🧊 วินเข้าน้อยช่วงนี้":"วินเข้าปกติ";return "<span class='wfb "+x.tier+"' title='7 วันก่อนหน้า วินเข้า "+x.h+" ครั้ง จาก "+x.n+" งวด (บน+ล่าง) · ค่าสุ่ม 0.6 ครั้ง/งวด'>"+t+(full?" · 7 วันเข้า "+x.h+" ครั้ง จาก "+x.n+" งวด ("+x.r.toFixed(2)+"/งวด · อันดับ "+x.rank+")":"")+"</span>"}
+// ===== ติดตามเลขเบิ้ล: สมมติฐานที่ตั้งไว้ 11 ธ.ค. 69 (ประวัติจาก ExpHuay ต.ค. 68–10 ธ.ค. 69) + สถิติเบิ้ลรายหวยจากข้อมูลในแอป =====
+const DBL_START="2026-12-11";
+const DBL_H=[{k:"eu",t:"ยูโร · ล่างเบิ้ลวันศุกร์",f:(y,R)=>dblWd(y.d)===5,h:[8,59],b:.09},
+{k:"eu",t:"ยูโร · ศุกร์ถัดจากศุกร์ที่เบิ้ล",f:(y,R)=>{if(dblWd(y.d)!==5)return false;const p=R.find(x=>x.d===dblShift(y.d,-7));return !!p&&p.l[0]===p.l[1]},h:[3,8],b:.09},
+{k:"h09",t:"ฮานอยพิเศษ · ล่างเบิ้ลวันพฤหัส–ศุกร์",f:y=>[4,5].includes(dblWd(y.d)),h:[15,119],b:.099},
+{k:"h03",t:"ฮานอย HD · ล่างเบิ้ลวันเสาร์",f:y=>dblWd(y.d)===6,h:[12,60],b:.124},
+{k:"h04",t:"ฮานอยสตาร์ · ล่างเบิ้ลทุกวัน (เด่นทั้งปี z 3.74)",f:y=>true,h:[65,420],b:.10},
+{k:"h06",t:"ฮานอยกาชาด · บนเบิ้ลวันศุกร์",f:y=>dblWd(y.d)===5,h:[13,60],b:.10,s:"T"}];
+function dblWd(d){return new Date(d+"T12:00:00Z").getUTCDay()}
+function dblShift(d,n){const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+// ===== ทำนายเลขเบิ้ลประจำวัน: โอกาสเบิ้ลรายหวย (ปรับเข้าหาค่าเฉลี่ย) + เบิ้ลเด่นจากเลขวินอันดับ 1–2 =====
+const DBL_LONG={eu:[38,420],h09:[41,416],h03:[52,420],h04:[65,420]};// ล่างเบิ้ลย้อนหลัง 13 เดือนจาก ExpHuay (ต.ค. 68–10 ธ.ค. 69)
+function dblPick(R,W){const w=predict(R.slice(-30),W).win.map(x=>""+x.d);return [w[0]+w[0],w[1]+w[1]]}
+function dblPredict(d){const C=window._dpC||(window._dpC={});if(C[d])return C[d];const W=PRE[$("pre").value],isD=s=>s[0]===s[1],out=[];
+for(const o of $("lot").options){const k=o.value,R=rowsOf(k).filter(x=>x.d<d);if(R.length<10)continue;let n=R.length,nl=R.filter(x=>isD(x.l)).length,nt=R.filter(x=>isD(x.t.slice(1))).length;if(DBL_LONG[k]&&R.length<60){nl=DBL_LONG[k][0];n=DBL_LONG[k][1]}
+const pl=(nl+60*.09)/(n+60),pt=(nt+60*.10)/(R.length+60),hy=DBL_H.filter(H=>H.k===k&&H.f({d},rowsOf(k))).map(H=>H.t.split(" · ")[1]),y=rowsOf(k).find(x=>x.d===d);out.push({k,pl,pt,pick:dblPick(R,W),hy,y})}
+out.sort((a,b)=>b.pl-a.pl);return C[d]=out}
+function dblBacktest(){if(window._dbBT)return window._dbBT;const W=PRE[$("pre").value];let n=0,l1=0,t1=0,l2=0,t2=0;for(const o of $("lot").options){const R=rowsOf(o.value);R.forEach((y,i)=>{if(i<10)return;const p=dblPick(R.slice(0,i),W),t=y.t.slice(1);n++;l1+=y.l===p[0];t1+=t===p[0];l2+=p.includes(y.l);t2+=p.includes(t)})}return window._dbBT={n,l1,t1,l2,t2}}
+// ข้อความ "น้องเจลฝากเบิ้ล" พร้อมปุ่มคัดลอก (เสาร์-อาทิตย์ ไม่รวมหุ้นปกติ)
+// หวยที่ออกวันที่ d: มีผลวันนั้น หรือเคยออกวันเดียวกันของสัปดาห์ใน 21 วันก่อน · เสาร์-อาทิตย์ไม่นับหุ้นปกติ
+function dblDraws(d,k){const wd=dblWd(d);if((wd===0||wd===6)&&LOT_GROUPS["หุ้นปกติ"].includes(k))return false;const R=rowsOf(k),from=dblShift(d,-21);return R.some(y=>y.d===d)||R.some(y=>y.d<d&&y.d>=from&&dblWd(y.d)===wd)}
+function dblShare(d){const W=PRE[$("pre").value],wd=dblWd(d),wkend=wd===0||wd===6,from=dblShift(d,-21),DN=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],EM=["❤️","💛","🩷","💚","🧡","💙","💜"];
+const L=dblPredict(d).filter(x=>dblDraws(d,x.k)).slice(0,10);
+const sc=Array(10).fill(0),wc=Array(10).fill(0);for(const x of L){sc[+x.pick[0][0]]+=2;sc[+x.pick[1][0]]+=1;const tr=rowsOf(x.k).filter(y=>y.d<d).slice(-30);predict(tr,W).win.forEach((v,i)=>wc[v.d]+=6-i)}
+const D=sc.map((v,i)=>[i,v]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4).map(x=>""+x[0]),used=new Set(),T=D.slice(0,3).map(b=>{const a=wc.map((v,i)=>[i,v]).filter(([i])=>""+i!==b&&!used.has(i)).sort((x,y)=>y[1]-x[1]||x[0]-y[0])[0][0];used.add(a);return a+b+b});
+const flag=k=>EMO[k]?[...EMO[k]].slice(0,2).join(""):({eu:"🇪🇺",my:"🇲🇾",gsb:"🇹🇭",gov:"🇹🇭",bk:"🇹🇭"})[k]||(/^h/.test(k)?"🇻🇳":/^l/.test(k)?"🇱🇦":"🎯"),grp=k=>LOT_GROUPS["หุ้นปกติ"].includes(k)?3:LOT_GROUPS["หุ้น VIP"].includes(k)?2:flag(k)==="🇻🇳"?0:flag(k)==="🇱🇦"?1:4,GN=["หวยฮานอย","หวยลาว","หุ้น VIP","หุ้นปกติ","อื่น ๆ"];
+const body=[0,1,2,3,4].map(g=>{const a=L.filter(x=>grp(x.k)===g);return a.length?"🌷 ["+GN[g]+"]\n"+a.map(x=>flag(x.k)+" "+lotName(x.k)).join("\n"):""}).filter(Boolean).join("\n");
+const txt=EM[wd]+" วัน"+DN[wd]+" น้องเจลฝากเบิ้ล "+EM[wd]+"\n"+D.map(x=>x+x).join(" ")+"\n"+T.join(" ")+"\n\n"+body;
+return {txt,L,D,T}}
+function dblShareHTML(d){const S=dblShare(d);window._dblTxt=S.txt;if(!S.L.length)return "";
+return "<div class='czbox czhl'><div class=row style='justify-content:space-between'><h3>💌 น้องเจลฝากเบิ้ล</h3><button class=p type=button onclick=\"navigator.clipboard.writeText(window._dblTxt).then(()=>{this.textContent='คัดลอกแล้ว ✓';setTimeout(()=>this.textContent='📋 Copy',1500)}).catch(()=>{this.textContent='คัดลอกไม่ได้'})\">📋 Copy</button></div><pre style='margin:6px 0 0;font:inherit;font-size:15px;line-height:1.6;white-space:pre-wrap'>"+S.txt.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))+"</pre><div class=mu style='margin-top:6px'>หวย = 10 อันดับโอกาสล่างเบิ้ลสูงสุดที่ออกวันนี้"+([0,6].includes(dblWd(d))?" (เสาร์-อาทิตย์ไม่รวมหุ้นปกติ)":"")+" · เบิ้ลเด่น 4 ตัว = เลขที่เป็นเบิ้ลเด่นของหวยเหล่านี้บ่อยสุด · 3 ตัว = เลขวินที่เด่นรวม + เบิ้ลเด่น · อีโมจิตามสีมงคลประจำวัน · ใช้ดูประกอบ ยังไม่พบวิธีเลือกเบิ้ลที่ดีกว่าสุ่ม</div></div>"}
+function dblPredictHTML(d){const P=dblPredict(d).filter(x=>dblDraws(d,x.k)),bt=dblBacktest(),isD=s=>s[0]===s[1],top=[...P.slice(0,10),...P.slice(10).filter(x=>x.hy.length)],pc=x=>(100*x).toFixed(1)+"%";
+const st=x=>{if(!x.y)return "<span class=mu>⏳ รอผล</span>";const t=x.y.t.slice(1),hL=x.pick.includes(x.y.l),hT=x.pick.includes(t);return hL?"<span class='dbc ok'>✅ ล่างตรง "+x.y.l+(hT?" · บน "+t:"")+"</span>":hT?"<span class='dbc up'>⬆️ ขึ้นบน "+t+" <small>("+x.y.t+"-"+x.y.l+")</small></span>":isD(x.y.l)||isD(t)?"<span class='dbc rv'>👯 เบิ้ลคนละตัว "+x.y.t+"-"+x.y.l+"</span>":"<span class=mu>❌ "+x.y.t+"-"+x.y.l+"</span>"};
+return dblShareHTML(d)+"<div class='czbox czhl'><h3>🔮 ทำนายเลขเบิ้ลประจำวัน</h3><div class=mu>10 หวยที่โอกาสล่างเบิ้ลสูงสุด (เฉพาะหวยที่ออกวันนี้ · เสาร์-อาทิตย์ไม่รวมหุ้นปกติ · ชุดเดียวกับข้อความ 💌) + หวยที่เข้าเงื่อนไข 👯 วันนี้ · เบิ้ลเด่น = เลขวินอันดับ 1 และ 2 ทำเป็นเบิ้ล (ตัวแรกคือตัวหลัก)</div><table style='margin-top:6px'><tr><th>หวย</th><th class=czn>โอกาสล่างเบิ้ล</th><th class=czn>โอกาสบนเบิ้ล</th><th>เบิ้ลเด่น (ล่าง/กันบน)</th><th>ผล</th></tr>"+
+top.map(x=>"<tr><td><b>"+lotName(x.k)+"</b>"+(x.hy.length?"<div class=czsub>👯 "+x.hy.join(", ")+"</div>":"")+"</td><td class=czn>"+pc(x.pl)+"</td><td class=czn>"+pc(x.pt)+"</td><td><b style='font-size:1.15em'>"+x.pick[0]+"</b> <span class=mu>"+x.pick[1]+"</span></td><td>"+st(x)+"</td></tr>").join("")+"</table>"+
+"<ul class=mu style='margin:6px 0 0;padding-left:18px;line-height:1.7'><li>ย้อนหลัง "+bt.n+" งวด: เบิ้ลเด่นตัวหลักเข้าล่าง "+bt.l1+" ครั้ง ("+pc(bt.l1/bt.n)+") · บน "+bt.t1+" ครั้ง ("+pc(bt.t1/bt.n)+") · ค่าสุ่ม 1%</li><li>ซื้อทั้ง 2 ตัว: เข้าล่าง "+bt.l2+" ("+pc(bt.l2/bt.n)+") · บน "+bt.t2+" ("+pc(bt.t2/bt.n)+") · ค่าสุ่ม 2%</li><li><span class='dbc ok'>เขียว</span> ล่างตรงเบิ้ลเด่น · <span class='dbc up'>ฟ้า</span> เบิ้ลเด่นขึ้นบน · <span class='dbc rv'>ม่วง</span> ออกเบิ้ลแต่คนละตัว</li><li>โอกาสรายหวยต่างกันแค่ประมาณ 8–13% (ค่าสุ่ม 10%) และยังไม่พบวิธีเลือกเลขเบิ้ลที่ดีกว่าสุ่ม ใช้ดูประกอบเท่านั้น</li></ul></div>"}
+function dashDouble(d){const isD=s=>s[0]===s[1],DN=["อา","จ","อ","พ","พฤ","ศ","ส"],pc=(h,n)=>n?(100*h/n).toFixed(0)+"%":"–",fd=x=>(+x.slice(8))+"/"+(+x.slice(5,7));
+// 1) สมมติฐาน
+const hr=DBL_H.map(H=>{const R=rowsOf(H.k),q=R.filter(y=>y.d>=DBL_START&&y.d<=d&&H.f(y,R)),sv=y=>H.s==="T"?y.t.slice(1):y.l,hit=q.filter(y=>isD(sv(y)));const y0=R.find(y=>y.d===d),today=y0?H.f(y0,R):H.f({d},R);
+return "<tr><td><b>"+H.t+"</b>"+(today?" <span class='wfb hi'>เข้าเงื่อนไขวันที่เลือก</span>":"")+"</td><td class=czn>"+H.h[0]+"/"+H.h[1]+" ("+pc(H.h[0],H.h[1])+")</td><td class=czn>"+(100*H.b).toFixed(0)+"%</td><td class=czn><b>"+hit.length+"/"+q.length+"</b>"+(q.length?" ("+pc(hit.length,q.length)+")":"")+"</td><td>"+(q.length?q.map(y=>"<span"+(isD(sv(y))?" style='color:var(--ok);font-weight:700'":"")+">"+fd(y.d)+" "+(H.s==="T"?"บน ":"")+sv(y)+"</span>").join(" · "):"<span class=mu>ยังไม่มีงวด</span>")+"</td></tr>"}).join("");
+// 2) วันที่เลือก
+const today=[];let n0=0;for(const o of $("lot").options){const y=rowsOf(o.value).find(x=>x.d===d);if(!y)continue;n0++;const L=isD(y.l),T=isD(y.t.slice(1));if(L||T){const t2=y.t.slice(1);today.push({g:L&&T?1:L?0:2,h:"<tr><td>"+o.textContent+"</td><td style=\"white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.5px\">"+y.t[0]+(T?"<b style=\"color:var(--gold)\">"+t2+"</b>":t2)+"-"+(L?"<b style=\"color:var(--gold)\">"+y.l+"</b>":y.l)+"</td><td>"+(L&&T?"บน+ล่าง":L?"ล่าง":"บน")+"</td></tr>"})}}today.sort((a,b)=>a.g-b.g);
+// 3) รายหวย
+const rows=[];for(const o of $("lot").options){const k=o.value,R=rowsOf(k).filter(x=>x.d<=d);if(R.length<10)continue;const iL=R.map(x=>isD(x.l)),nl=iL.filter(Boolean).length,nt=R.filter(x=>isD(x.t.slice(1))).length,li=iL.lastIndexOf(true),ago=li<0?null:R.length-1-li;rows.push({k,name:o.textContent,n:R.length,nl,nt,ago,last:li<0?"":fd(R[li].d)+" "+R[li].l})}
+rows.sort((a,b)=>lotOrd(a.k)-lotOrd(b.k));
+return dblPredictHTML(d)+"<div class=czbox><h3>👯 สมมติฐานเบิ้ลที่ติดตาม</h3><div class=mu>ตั้งไว้ 11 ธ.ค. 69 จากที่สังเกต · นับเฉพาะงวดตั้งแต่ 11 ธ.ค. 69 เป็นต้นไป จึงเป็นการทดสอบที่ยุติธรรม</div><table style='margin-top:6px'><tr><th>สมมติฐาน</th><th class=czn>ย้อนหลัง 13 เดือน</th><th class=czn>ปกติของหวยนี้</th><th class=czn>ตั้งแต่ 11 ธ.ค.</th><th>งวดที่นับ (สีเขียว = เบิ้ล)</th></tr>"+hr+"</table><div class=mu style='margin-top:4px'>ต้องสะสมหลายเดือนก่อนสรุป · Backtest 46 หวย 13 เดือน: รอบตามวันไม่เกิดซ้ำในช่วงใหม่ · มีแค่ฮานอยสตาร์ที่ล่างเบิ้ลบ่อยกว่าปกติทั้งปี (z 3.74)</div></div>"+
+"<div class=czbox><h3>เลขเบิ้ลวันที่ "+fd(d)+" ("+DN[dblWd(d)]+")</h3>"+(today.length?"<table><tr><th>หวย</th><th>ผล</th><th>เบิ้ล</th></tr>"+today.map(x=>x.h).join("")+"</table><div class=mu style='margin-top:4px'>ออกเบิ้ล "+today.length+" จาก "+n0+" หวยที่มีผล</div>":"<div class=mu>"+(n0?"ยังไม่มีหวยออกเบิ้ล (มีผลแล้ว "+n0+" หวย)":"ยังไม่มีผลของวันนี้")+"</div>")+"</div>"+
+"<div class=czbox><h3>สถิติเบิ้ลรายหวย <span class=mu>(ข้อมูลในแอป)</span></h3><table><tr><th>หวย</th><th class=czn>ล่างเบิ้ล</th><th class=czn>บนเบิ้ล</th><th>ล่างเบิ้ลล่าสุด</th><th class=czn>ห่างมาแล้ว</th></tr>"+
+rows.map(r=>"<tr><td>"+r.name+"</td><td class=czn>"+r.nl+"/"+r.n+" ("+pc(r.nl,r.n)+")</td><td class=czn>"+r.nt+"/"+r.n+"</td><td>"+(r.last||"<span class=mu>ยังไม่เคย</span>")+"</td><td class=czn>"+(r.ago==null?"–":r.ago===0?"<b>งวดนี้</b>":r.ago+" งวด")+"</td></tr>").join("")+"</table>"+
+"<ul class=mu style='margin:6px 0 0;padding-left:18px;line-height:1.7'><li>ค่าสุ่ม: เบิ้ลประมาณ 10% ต่องวด (ราว 1 ใน 10)</li><li>ห่างมานานไม่ได้แปลว่าใกล้ออก: ทดสอบแล้วระยะห่างเป็นแบบสุ่ม</li><li>หลังออกเบิ้ล วันถัดไปเบิ้ลซ้ำ 4.6% (6/131 ใน 3 หวย) ยังไม่ถึงเกณฑ์</li></ul></div>"}
+// ===== เลขกำลังวัน (จากสถิติ): เลขที่ออกบ่อยสุดของวันเดียวกันในสัปดาห์ จากผลทุกหวยก่อนวันที่ d (นับ 2 ตัวล่าง + 2 ตัวท้ายของบน) =====
+// ทดสอบ 11 ธ.ค. 69: 6 ชุดจับคู่จากเลขเด่น 3 ตัว ล่างเข้า 7.6% vs ค่าสุ่ม 6% (z 2.56, 1,389 งวด) · ติดตามต่อตั้งแต่ 12 ธ.ค. 69
+const PW_START="2026-12-12",PW_DN=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+function pwAll(){if(window._pwA)return window._pwA;const rows=[];for(const o of $("lot").options)for(const y of rowsOf(o.value))rows.push({k:o.value,d:y.d,w:dblWd(y.d),l:y.l,t2:y.t.slice(1),t:y.t});rows.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+const days=[...new Set(rows.map(r=>r.d))],seen=Array.from({length:7},()=>Array(10).fill(0)),snap={},ev=[];
+for(const d of days){const w=dblWd(d),cnt=[...seen[w]],S=cnt.reduce((a,b)=>a+b,0),ord=cnt.map((v,i)=>[i,v]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]),top=ord.slice(0,3).map(x=>""+x[0]),pairs=[[0,1],[1,0],[0,2],[2,0],[1,2],[2,1]].map(([a,b])=>top[a]+top[b]);snap[d]={w,S,cnt,top,low:ord.slice(-2).map(x=>""+x[0]),pairs};
+const dr=rows.filter(r=>r.d===d);if(S>=300)dr.forEach(r=>ev.push({d,k:r.k,hit:pairs.includes(r.l)}));dr.forEach(r=>{for(const ch of r.l+r.t2)seen[w][+ch]++})}
+return window._pwA={rows,snap,ev,seen}}
+function pwFor(d){const A=pwAll();if(A.snap[d])return A.snap[d];const w=dblWd(d),cnt=[...A.seen[w]],ord=cnt.map((v,i)=>[i,v]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]),top=ord.slice(0,3).map(x=>""+x[0]);return {w,S:cnt.reduce((a,b)=>a+b,0),cnt,top,low:ord.slice(-2).map(x=>""+x[0]),pairs:[[0,1],[1,0],[0,2],[2,0],[1,2],[2,1]].map(([a,b])=>top[a]+top[b])}}
+// 🧭 วันนี้ไปไหนดี ? · จัดอันดับหวยตามอัตราวินเข้า (30 วันล่าสุดในแอป ถ่วงด้วย 13 เดือนจาก ExpHuay)
+const GO13={"dj":[259,141],"nk":[250,122],"cs":[250,123],"hs":[254,136],"tw":[249,126],"np":[250,111],"kr":[252,137],"cp":[250,131],"hp":[252,135],"sg":[259,138],"te":[252,130],"ind":[254,121],"eg":[262,119],"uk":[261,126],"de":[261,129],"ru":[262,133],"jv":[375,203],"nv":[375,201],"cn":[375,181],"hv":[375,200],"tv":[375,202],"kv":[375,205],"nw":[375,201],"cv":[375,204],"hw":[373,188],"sv":[375,198],"uv":[375,195],"dv":[375,208],"rv":[374,222],"l01":[374,199],"l02":[375,207],"l03":[373,204],"l05":[375,191],"l04":[375,207],"h01":[374,193],"l06":[375,229],"h02":[375,201],"ls":[375,217],"h03":[375,210],"l07":[375,205],"h04":[375,199],"l08":[375,213],"h05":[375,202],"l09":[375,193],"h07":[369,237],"h06":[375,188],"h09":[371,207],"h08":[373,204],"hm":[371,191],"h10":[359,190],"hn":[371,208],"hd":[375,203],"h11":[354,196],"lp":[228,122],"lk":[375,206],"l11":[375,214],"h12":[374,177],"l12":[375,197],"l13":[375,214],"l14":[375,216],"h13":[375,207],"h14":[375,217],"l15":[375,219]};
+const GO_PLAYED=new Set("l01 l02 l03 l04 nv nk cn cs ls hv hs h03 tw tv kr kv h04 nw np l08 h05 cp cv hp hw l09 h06 sg sv h09 h08 hm hn hd lp lk l11 l12 l13 l14 l15 eu uv dv rv jv".split(" "));
+function goData(d){window._goC=window._goC||{};if(window._goC[d])return window._goC[d];const W=PRE[$("pre").value],wd=dblWd(d),from=dblShift(d,-30),from3=dblShift(d,-21),pr=(a,b)=>a[0]!==a[1]&&b.includes(a[0])&&b.includes(a[1]),out=[];
+for(const o of $("lot").options){const k=o.value,R=rowsOf(k),y=R.find(x=>x.d===d),draws=y||R.some(x=>x.d<d&&x.d>=from3&&dblWd(x.d)===wd);if(!draws)continue;const tr=R.filter(x=>x.d<d).slice(-30);if(tr.length<10)continue;const p=predict(tr,W),w=p.win.map(x=>""+x.d);
+let n=0,h=0;for(const z of R){if(z.d<from||z.d>=d)continue;const t=R.filter(x=>x.d<z.d).slice(-30);if(t.length<10)continue;const ww=predict(t,W).win.map(x=>""+x.d);n++;h+=+(pr(z.t.slice(1),ww)||pr(z.l,ww))}
+const L=GO13[k]||[0,0],r13=L[0]?L[1]/L[0]:null,base=r13==null?.52:r13,sc=(h+40*base)/(n+40);out.push({k,name:o.textContent,played:GO_PLAYED.has(k),cold:p.cold,w:w.join(""),rut:p.rut.map(x=>x.d).join(""),n,h,r13,L,sc,y,hit:y?{t:pr(y.t.slice(1),w),l:pr(y.l,w)}:null})}
+out.sort((a,b)=>b.sc-a.sc||a.k.localeCompare(b.k));return window._goC[d]=out}
+function dashGo(d){const DN=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],fd=x=>(+x.slice(8))+"/"+(+x.slice(5,7)),A=goData(d),pc=(h,n)=>n?Math.round(100*h/n)+"%":"–",row=(x,i)=>"<tr"+(i<10&&x.played?" style='background:color-mix(in srgb,var(--gold) 9%,transparent)'":"")+"><td class=mu>"+(i+1)+"</td><td style='text-align:left'>"+(x.played?"⭐ ":"")+x.name+"</td><td>"+(x.cold?"❄️":"🔥")+"</td><td style='font-weight:600;letter-spacing:1px;white-space:nowrap'>"+x.w+"</td><td>"+x.rut+"</td><td>"+(x.n?x.h+"/"+x.n+" ("+pc(x.h,x.n)+")":"–")+"</td><td>"+(x.L[0]?pc(x.L[1],x.L[0]):"–")+"</td><td><b>"+Math.round(100*x.sc)+"</b></td><td style='white-space:nowrap'>"+(x.y?x.y.t+"-"+x.y.l+" "+(x.hit.t||x.hit.l?"✅":"❌"):"<span class=mu>รอผล</span>")+"</td></tr>",
+head="<tr><th>#</th><th style='text-align:left'>หวย</th><th>สูตร</th><th>วิน</th><th>รูด</th><th>30 วันล่าสุด</th><th>13 เดือน</th><th>คะแนน</th><th>ผลวันนี้</th></tr>",P=A.filter(x=>x.played),O=A.filter(x=>!x.played),done=A.filter(x=>x.y),dh=done.filter(x=>x.hit.t||x.hit.l).length;
+return "<div class=czbox><h3>🧭 วันนี้ไปไหนดี ? · "+fd(d)+" ("+DN[dblWd(d)]+")</h3><div class=mu>เรียงตามคะแนน = อัตราวินเข้า 30 วันล่าสุดในแอป ถ่วงกับ 13 เดือนย้อนหลังจาก ExpHuay · ⭐ หวยที่เล่น · แถวไฮไลต์ทอง = 10 อันดับแรกที่เล่น"+(done.length?" · วันนี้ออกแล้ว "+done.length+" หวย วินเข้า "+dh+" ("+pc(dh,done.length)+")":"")+"</div>"+
+"<h4 style='margin:10px 0 4px'>⭐ หวยที่เล่น ("+P.length+")</h4><table>"+head+P.map(row).join("")+"</table>"+
+(O.length?"<details style='margin-top:8px'><summary>หวยอื่นที่ออกวันนี้ ("+O.length+")</summary><table>"+head+O.map((x,i)=>row(x,i+99)).join("")+"</table></details>":"")+
+"<ul class=mu style='margin-top:8px'><li>ทดสอบย้อนหลัง 13 เดือน (13,463 งวด): เลือก 1 ใน 4 ของหวยที่ 30 วันก่อนหน้าเข้าเยอะสุด งวดถัดไปเข้า 55.9% เทียบเฉลี่ย 54.6% (z 1.6 ยังไม่ถึงเกณฑ์) · อันดับช่วยได้นิดเดียว ส่วนใหญ่เป็นความแกว่งแบบสุ่ม</li><li>ที่ต่างกันชัดคือกลุ่ม: หวยสูตรเย็น ❄️ เฉลี่ย 54.6% · หุ้นปกติ 🔥 เฉลี่ย 50.2% (ใกล้ค่าสุ่ม)</li><li>คะแนน 54 = คาดว่าเข้าประมาณ 54 ใน 100 งวด · ค่าสุ่มประมาณ 52</li></ul></div>"}
+function pw5(c){return c.map((v,i)=>[i,v]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,5).map(x=>""+x[0])}
+const PW5_SUB=(()=>{const o=[];for(let m=0;m<1024;m++){const s=[];for(let i=0;i<10;i++)if(m>>i&1)s.push(""+i);if(s.length===5)o.push(s)}return o})();
+function pw5Hit(r,w){const pr=a=>a[0]!==a[1]&&w.includes(a[0])&&w.includes(a[1]);return pr(r.t2)||pr(r.l)}
+function pw5Stats(d){const A=pwAll(),pc={},T={ns:[0,0,0],st:[0,0,0],fns:[0,0,0],fst:[0,0,0]};for(const r of A.rows){if(r.d>d)break;const P=A.snap[r.d];if(!P||P.S<300)continue;const w=pw5(P.cnt),key=r.t2+r.l;if(pc[key]==null)pc[key]=PW5_SUB.filter(s=>pw5Hit(r,s)).length/252;const g=WIN_STOCK.has(r.k)?"st":"ns";for(const q of r.d>=PW_START?[g,"f"+g]:[g]){T[q][0]++;T[q][1]+=+pw5Hit(r,w);T[q][2]+=pc[key]}}return T}
+function dashPower(d){const A=pwAll(),P=pwFor(d),z=(h,n,p)=>n?((h-n*p)/Math.sqrt(n*p*(1-p))).toFixed(2):"–",pc=(h,n)=>n?(100*h/n).toFixed(1)+"%":"–";
+const W5=pw5(P.cnt),txt="เลขกำลังวัน"+PW_DN[P.w]+" (จากสถิติ)\nเด่น: "+P.top.join(" ")+"\n6 ชุด: "+P.pairs.join(" ")+"\nวิน 5 ตัว: "+W5.join("");
+const res=A.rows.filter(r=>r.d===d),hits=res.filter(r=>P.pairs.includes(r.l));
+const all=A.ev.filter(e=>e.d<=d),fw=all.filter(e=>e.d>=PW_START),ha=all.filter(e=>e.hit).length,hf=fw.filter(e=>e.hit).length;
+// ตาราง 7 วัน ณ วันที่ d (ใช้ข้อมูลก่อน d)
+const wk=[1,2,3,4,5,6,0].map(w=>{let dd=d;for(let i=0;i<7&&dblWd(dd)!==w;i++)dd=dblShift(dd,1);const p=dd===d?P:(()=>{const c=[...A.seen[w]];if(dd>d){const B=A.rows.filter(r=>r.d<d&&r.w===w);const cc=Array(10).fill(0);B.forEach(r=>{for(const ch of r.l+r.t2)cc[+ch]++});const o=cc.map((v,i)=>[i,v]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);return {cnt:cc,top:o.slice(0,3).map(x=>""+x[0]),S:cc.reduce((a,b)=>a+b,0)}}return pwFor(dd)})();const S=p.S||1;return "<tr"+(w===P.w?" class=czhit":"")+"><td><b>"+PW_DN[w]+"</b></td><td><b style='font-size:1.2em;letter-spacing:.15em'>"+p.top.join(" ")+"</b></td><td class=mu>"+p.top.map(x=>x+" "+(100*p.cnt[+x]/S).toFixed(1)+"%").join(" · ")+"</td></tr>"}).join("");
+return "<div class='czbox czhl'><div class=row style='justify-content:space-between'><h3>📅 เลขกำลังวัน"+PW_DN[P.w]+" <span class=mu>(จากสถิติ · "+(+d.slice(8))+"/"+(+d.slice(5,7))+")</span></h3>"+cp(0,txt)+"</div>"+
+"<div class=row style='gap:28px;align-items:flex-end;margin:6px 0'><div><div class=mu>เลขเด่น 3 ตัว</div><div style='font-size:2.2em;font-weight:700;letter-spacing:.25em'>"+P.top.join(" ")+"</div></div><div><div class=mu>6 ชุด (ล่าง)</div><div style='font-size:1.5em;font-weight:700'>"+P.pairs.join(" ")+"</div></div><div><div class=mu>ออกน้อยสุด</div><div style='font-size:1.2em'>"+P.low.join(" ")+"</div></div></div>"+
+"<div class=mu>คิดจาก "+P.S+" หลัก ของวัน"+PW_DN[P.w]+"ก่อนหน้า (ทุกหวย · 2 ตัวล่าง + 2 ตัวท้ายบน) · ค่าปกติแต่ละเลข 10%</div>"+
+"<div style='margin-top:8px'>"+(res.length?"วันนี้ล่างเข้า 6 ชุด <b>"+hits.length+"</b> จาก "+res.length+" หวย ("+pc(hits.length,res.length)+" · ค่าสุ่ม 6%)"+(hits.length?" · "+hits.map(r=>lotName(r.k)+" <b>"+r.t+"-"+r.l+"</b>").join(" · "):""):"<span class=mu>⏳ ยังไม่มีผลของวันนี้</span>")+"</div></div>"+
+(()=>{const res5=res.map(r=>({r,h:pw5Hit(r,W5)})),T=pw5Stats(d),row=(lab,a)=>"<tr><td>"+lab+"</td><td class=czn>"+a[1]+"/"+a[0]+"</td><td class=czn>"+pc(a[1],a[0])+"</td><td class=czn>"+(a[0]?(100*a[2]/a[0]).toFixed(1)+"%":"–")+"</td><td class=czn>"+(a[0]?((a[1]-a[2])/Math.sqrt(a[2]*(1-a[2]/a[0]))).toFixed(2):"–")+"</td></tr>",hn=res5.filter(x=>x.h&&!WIN_STOCK.has(x.r.k)),nn=res5.filter(x=>!WIN_STOCK.has(x.r.k)).length;
+return "<div class=czbox><div class=row style='justify-content:space-between'><h3>🎯 วิน 5 ตัวกำลังวัน"+PW_DN[P.w]+"</h3></div><div style='font-size:2.2em;font-weight:700;letter-spacing:.25em'>"+W5.join(" ")+"</div><div class=mu>5 เลขที่ออกบ่อยสุดในวัน"+PW_DN[P.w]+"ก่อนหน้า · เข้า = 2 ตัวบนหรือ 2 ตัวล่าง เป็นเลขต่างกัน 2 ตัวที่อยู่ในวินทั้งคู่ · ค่าสุ่มราว 37%</div>"+
+"<div style='margin-top:8px'>"+(nn?"วันนี้ (หวยที่ไม่ใช่หุ้น) วินเข้า <b>"+hn.length+"</b> จาก "+nn+" หวย ("+pc(hn.length,nn)+")"+(hn.length?" · "+hn.map(x=>lotName(x.r.k)+" <b>"+x.r.t+"-"+x.r.l+"</b>").join(" · "):""):"<span class=mu>⏳ ยังไม่มีผลของวันนี้</span>")+"</div>"+
+"<table style='margin-top:8px'><tr><th>ช่วง (ข้อมูลในแอป)</th><th class=czn>เข้า</th><th class=czn>%</th><th class=czn>ค่าสุ่ม</th><th class=czn>z</th></tr>"+row("ไม่ใช่หุ้น · ย้อนหลัง",T.ns)+row("หุ้น · ย้อนหลัง",T.st)+row("<b>ไม่ใช่หุ้น · ติดตามจริง ตั้งแต่ 12 ธ.ค. 69</b>",T.fns)+"</table>"+
+"<div class=mu style='margin-top:4px'>Backtest ExpHuay 13 เดือน (ไม่ใช่หุ้น 16,700 งวด): เข้า 39.0% vs สุ่ม 37.3% · ครึ่งปีแรกไม่ต่างจากสุ่ม (37.8% vs 37.3%) · ครึ่งปีหลัง 39.9% vs 37.3% · 60 วันล่าสุด 40.6% vs 37.3% · หวยหุ้นไม่ได้ผล (35.5% vs 36.0%) · ผลยังไม่สม่ำเสมอ ต้องรอติดตามจริงให้ z ≥ 2.58</div></div>"})()+
+"<div class=czbox><h3>ผลสะสมของ 6 ชุดกำลังวัน</h3><table><tr><th>ช่วง</th><th class=czn>ล่างเข้า</th><th class=czn>%</th><th class=czn>ค่าสุ่ม</th><th class=czn>z</th></tr><tr><td>ย้อนหลังทั้งหมด (ถึงวันที่เลือก)</td><td class=czn>"+ha+"/"+all.length+"</td><td class=czn>"+pc(ha,all.length)+"</td><td class=czn>6%</td><td class=czn>"+z(ha,all.length,.06)+"</td></tr><tr><td><b>ติดตามจริง ตั้งแต่ 12 ธ.ค. 69</b></td><td class=czn>"+hf+"/"+fw.length+"</td><td class=czn>"+pc(hf,fw.length)+"</td><td class=czn>6%</td><td class=czn>"+z(hf,fw.length,.06)+"</td></tr></table><div class=mu style='margin-top:4px'>ผ่านเกณฑ์เมื่อ z ≥ 2.58 ในช่วงติดตามจริง · ย้อนหลังตอนตั้งสูตร z 2.56 (เกือบถึง) · เลขเดี่ยวกำลังวันไม่ได้ออกบ่อยกว่าปกติ</div></div>"+
+"<div class=czbox><h3>เลขกำลังวันทั้งสัปดาห์ (จากสถิติ)</h3><table><tr><th>วัน</th><th>เลขเด่น</th><th>ออกกี่ %</th></tr>"+wk+"</table><div class=mu style='margin-top:4px'>คำนวณใหม่ทุกวันจากผลจริง ไม่ใช่ค่าตายตัว · ทดสอบแล้วการกระจายของเลขยังไม่ต่างกันระหว่างวันอย่างมีนัยสำคัญ</div></div>"}
+function dashDay(d){const W=PRE[$("pre").value],out=[],T={n:0,wt:0,wl:0,we:0,r:0,rt:0,s6:0,st:0,t3:0,w3:0,cl:0};const pair=(w,p)=>p[0]!==p[1]&&w.includes(p[0])&&w.includes(p[1]);
+for(const o of $("lot").options){const k=o.value,R=rowsOf(k),y=R.find(x=>x.d===d);if(!y)continue;const tr=R.filter(x=>x.d<d).slice(-30);if(tr.length<10)continue;const p=predict(tr,W),w=p.win.map(x=>""+x.d),r=p.rut.map(x=>""+x.d),sets=p.pairs.map(x=>x.n),top2=y.t.slice(1),cl=cParse(CLOSED[d]?.[k]);
+const f={wt:pair(w,top2),wl:pair(w,y.l),rt:r.some(x=>top2.includes(x)),r:r.some(x=>y.l.includes(x)),s6:sets.includes(y.l),st:sets[0]===y.l,t3:p.tri.some(x=>x.n===y.t),w3:[...y.t].every(c=>w.includes(c)),cl:cl.some(c=>cHit(c,y).length),cx:cl.some(c=>cCross(c,y).length),cr:cl.some(c=>cRev(c,y).length)};T.n++;for(const q in f)if(f[q])T[q]++;if(f.wt||f.wl)T.we++;
+const m=v=>v?"✅":"–";{const g=lotGrp(k);if(g!==T._g){T._g=g;out.push("<tr class=grph><td colspan=11>"+g+"</td></tr>")}}const wfx=winForm(d).M[k];if(wfx&&wfx.tier){const g=T["wf_"+wfx.tier]||(T["wf_"+wfx.tier]={n:0,h:0});g.n++;g.h+=f.wt+f.wl}out.push("<tr><td>"+o.textContent+(wfx?.tier==="hi"?" <span title=\"วินเข้าดีต่อเนื่อง 7 วันก่อนหน้า\">🔥</span>":wfx?.tier==="lo"?" <span title=\"วินเข้าน้อยช่วงนี้\">🧊</span>":"")+"</td><td><b>"+y.t+"-"+y.l+"</b></td><td>"+w.join("")+"</td><td>"+m(f.wt)+"</td><td>"+m(f.wl)+"</td><td>"+m(f.rt)+"</td><td>"+m(f.r)+"</td><td>"+(f.s6?(f.st?"⭐":"✅"):"–")+"</td><td>"+m(f.t3)+"</td><td>"+m(f.w3)+"</td><td>"+(cl.length?(f.cl?"<b style=\"color:var(--ok)\">✅ ตรง</b>":f.cx?"<b style=\"color:var(--sw)\">🔄 สลับฝั่ง</b>":f.cr?"<b style=\"color:var(--rv)\">🔁 กลับ</b>":"❌"):"")+"</td></tr>")}
+if(!T.n)return "<div class=mu>ยังไม่มีผลของวันที่ "+d+"</div>";const pc=x=>(100*x/T.n).toFixed(0)+"%";
+return "<table><tr><th>หวย</th><th>ผล</th><th>วิน</th><th>วินบน</th><th>วินล่าง</th><th>รูดบน</th><th>รูดล่าง</th><th>6 ชุด</th><th>3 ตัว</th><th title=\"เลข 3 ตัวบนอยู่ในวินครบทุกหลัก\">วิน 3 ตัวบน</th><th>เลขปิด</th></tr>"+out.join("")+"<tr><td><b>รวม "+T.n+" หวย</b></td><td></td><td></td><td><b>"+T.wt+"</b> ("+pc(T.wt)+")</td><td><b>"+T.wl+"</b> ("+pc(T.wl)+")</td><td><b>"+T.rt+"</b> ("+pc(T.rt)+")</td><td><b>"+T.r+"</b> ("+pc(T.r)+")</td><td><b>"+T.s6+"</b> ("+pc(T.s6)+")</td><td><b>"+T.t3+"</b></td><td><b>"+T.w3+"</b> ("+pc(T.w3)+")</td><td><b>"+T.cl+"</b></td></tr></table><ul class=mu style='margin:6px 0 0;padding-left:18px;line-height:1.7'><li>วินเข้าบนหรือล่าง <b>"+T.we+"</b> หวย ("+pc(T.we)+") · ค่าสุ่ม 51%</li>"+(()=>{const c=coldTrack(d);return c.n?"<li>❄️ สูตรเลขเย็น (ใช้ตั้งแต่ 11 ธ.ค.) หวย VIP/ลาว/ฮานอย: เข้า <b>"+c.hn+"/"+c.n+"</b> ("+(100*c.hn/c.n).toFixed(0)+"%) · สูตรเดิมจะได้ "+c.ho+"/"+c.n+" ("+(100*c.ho/c.n).toFixed(0)+"%) · backtest 13 เดือน 54.5% vs เดิม 50.6%</li>":""})()+(()=>{const b=coldTrack(d,dblShift(d,-30));return b.n?"<li>❄️ ย้อนหลัง 30 วันในแอป (ถึงวันที่เลือก): สูตรใหม่ <b>"+(100*b.hn/b.n).toFixed(1)+"%</b> · สูตรเดิม "+(100*b.ho/b.n).toFixed(1)+"% ("+b.n+" งวด)</li>":""})()+[["hi","🔥 วินดีต่อเนื่อง"],["lo","🧊 วินน้อยช่วงนี้"]].map(([t,l])=>{const g=T["wf_"+t];return g?"<li>"+l+" "+g.n+" หวย · วันนี้เข้า <b>"+(g.h/g.n).toFixed(2)+"</b> ครั้ง/หวย (ค่าสุ่ม 0.60)</li>":""}).join("")+"<li>ค่าสุ่ม: วินบน/ล่าง 30% · รูดบน/ล่าง 36% · 6 ชุด 6% · วิน 3 ตัวบน (ทั้ง 3 หลักอยู่ในวิน) ราว 22%</li><li>วิน = 2 ตัว 15 คู่ ไม่นับเบิ้ล · รูดไม่นับหลักร้อย</li><li>คำนวณย้อนหลังด้วยสูตรปัจจุบัน อาจต่างจากที่ส่งจริงเล็กน้อย</li></ul>"}
+function dashClosedPeriod(d,per){const TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],fd=x=>+x.slice(8)+" "+TM[+x.slice(5,7)-1],dt=new Date(d+"T00:00:00Z");let from,to,label;
+if(per==="w"){const wd=(dt.getUTCDay()+6)%7,a=new Date(dt);a.setUTCDate(a.getUTCDate()-wd);const b=new Date(a);b.setUTCDate(b.getUTCDate()+6);from=a.toISOString().slice(0,10);to=b.toISOString().slice(0,10);label="สัปดาห์ "+fd(from)+" – "+fd(to)}else{from=d.slice(0,8)+"01";to=d.slice(0,8)+"31";label="เดือน "+TM[+d.slice(5,7)-1]+" "+(+d.slice(0,4)+543)}
+const days=Object.keys(CLOSED).filter(x=>x>=from&&x<=to).sort();if(!days.length)return "<div class=mu>ยังไม่มีเลขปิดรับใน"+label+"</div>";
+const T={lot:0,nl:0,nt:0,hl:0,ht:0,x:0,r:0,wait:0},byLot={},rows=[];
+const chip=(cls,ic,txt)=>"<span class='cz "+cls+"'>"+ic+" "+txt+"</span>";
+for(const day of days){const D0={lot:0,nl:0,nt:0,hl:0,ht:0,x:0,r:0,c:[]};for(const k of lotKeys(CLOSED[day])){const y=LOT[k]?rowsOf(k).find(x=>x.d===day):null;if(!y){T.wait++;continue}D0.lot++;for(const c of cParse(CLOSED[day][k])){if(c.s!=="t")D0.nl++;if(c.s!=="l")D0.nt++;const h=cHit(c,y);if(h.length){for(const q of h){q.startsWith("ล่าง")?D0.hl++:D0.ht++;D0.c.push(chip("ok","✅",lotName(k)+" <b>"+q+"</b>"))}byLot[k]=(byLot[k]||0)+h.length;continue}
+const x=cCross(c,y);if(x.length){D0.x+=x.length;x.forEach(q=>D0.c.push(chip("sw","🔄",lotName(k)+" <b>"+q+"</b>")));continue}const r=cRev(c,y);if(r.length){D0.r+=r.length;r.forEach(q=>D0.c.push(chip("rv","🔁",lotName(k)+" <b>"+q.replace(/^ปิด\S* /,"")+"</b>")))}}}
+for(const q of ["lot","nl","nt","hl","ht","x","r"])T[q]+=D0[q];
+rows.push("<tr><td class=czd>"+fd(day)+"<div class=czsub>"+D0.lot+" หวย</div></td><td class=czn>"+(D0.hl?"<b class=okc>"+D0.hl+"</b>":"<span class=mu>0</span>")+"</td><td class=czn>"+(D0.ht?"<b class=okc>"+D0.ht+"</b>":"<span class=mu>0</span>")+"</td><td class=czn>"+(D0.x?"<b class=swc>"+D0.x+"</b>":"<span class=mu>–</span>")+"</td><td class=czn>"+(D0.r?"<b class=rvc>"+D0.r+"</b>":"<span class=mu>–</span>")+"</td><td>"+(D0.c.join(" ")||"<span class=mu>ไม่มีเลขปิดออก</span>")+"</td></tr>")}
+const ratio=(o,n)=>n?o/(n/100):0,zz=(o,n)=>{const e=n/100;return e?(o-e)/Math.sqrt(e*0.99):0},verdict=(o,n)=>{const z=zz(o,n),r=ratio(o,n);return z>=2.58?"<b class=hot>สูงกว่าปกติชัดเจน ("+r.toFixed(1)+" เท่า)</b>":z<=-2.58?"ต่ำกว่าปกติ":"<span class=mu>อยู่ในช่วงปกติ</span>"};
+const tile=(cls,ic,big,lab,sub)=>"<div class='czt "+cls+"'><div class=czi>"+ic+" "+lab+"</div><div class=czb>"+big+"</div><div class=mu>"+sub+"</div></div>";
+const top=Object.entries(byLot).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>"<span class='cz ok'>"+lotName(k)+" <b>"+v+"</b></span>").join(" ");
+return "<style>.czw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.czt{flex:1 1 150px;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--card)}.czi{font-size:.85em;color:var(--mu)}.czb{font-size:1.6em;font-weight:700;line-height:1.3}.czt.ok .czb,.okc{color:var(--ok)}.czt.sw .czb,.swc{color:var(--sw)}.czt.rv .czb,.rvc{color:var(--rv)}.hot{color:var(--bad)}.cz{display:inline-block;border-radius:999px;padding:2px 10px;margin:2px 2px;font-size:.88em;white-space:nowrap;border:1px solid transparent}.cz.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}.cz.sw{background:color-mix(in srgb,var(--sw) 14%,transparent);border-color:color-mix(in srgb,var(--sw) 40%,transparent)}.cz.rv{background:color-mix(in srgb,var(--rv) 14%,transparent);border-color:color-mix(in srgb,var(--rv) 40%,transparent)}.czd{white-space:nowrap;font-weight:600}.czsub{font-size:.72em;font-weight:400;color:var(--mu);opacity:.65;background:none!important}.czn{text-align:center;width:64px}.czv{border-left:3px solid var(--ac);padding:4px 10px;margin:6px 0}</style>"+
+"<div style='font-size:1.15em;font-weight:700'>🚫 "+label+"</div><div class=mu>"+days.length+" วัน · "+T.lot+" หวย-วัน ที่ออกผลแล้ว"+(T.wait?" · รอผลอีก "+T.wait:"")+"</div>"+
+"<div class=czw>"+tile("ok","✅","<span>"+T.hl+"</span>","ตรง ล่าง","จาก "+T.nl+" ตัว · ถ้าสุ่มคาดไว้ "+(T.nl/100).toFixed(1))+tile("ok","✅",T.ht,"ตรง บน","จาก "+T.nt+" ตัว · ถ้าสุ่มคาดไว้ "+(T.nt/100).toFixed(1))+tile("sw","🔄",T.x,"สลับฝั่ง","เลขเดียวกัน ออกอีกฝั่ง")+tile("rv","🔁",T.r,"กลับ","ออกเป็นตัวกลับ")+"</div>"+
+"<div class=czv>ล่าง: "+verdict(T.hl,T.nl)+"<br>บน: "+verdict(T.ht,T.nt)+"</div>"+
+"<div class=czbox><h3>รายวัน</h3><table><tr><th>วันที่</th><th class=czn>✅ ล่าง</th><th class=czn>✅ บน</th><th class=czn>🔄 สลับ</th><th class=czn>🔁 กลับ</th><th>เลขปิดที่ออก</th></tr>"+rows.join("")+
+"<tr><td><b>รวม</b></td><td class=czn><b class=okc>"+T.hl+"</b></td><td class=czn><b class=okc>"+T.ht+"</b></td><td class=czn><b class=swc>"+T.x+"</b></td><td class=czn><b class=rvc>"+T.r+"</b></td><td></td></tr></table>"+
+(top?"<div style='margin-top:10px'><b>หวยที่เลขปิดออกตรงบ่อย</b><div>"+top+"</div></div>":"")+
+"<div class=mu style='margin-top:8px'>✅ ตรง = ออกเลขเดียวกันฝั่งเดียวกัน · 🔄 สลับฝั่ง = เลขเดียวกันแต่ออกอีกฝั่ง · 🔁 กลับ = ออกเป็นตัวกลับ · การตัดสินว่าสูงกว่าปกติใช้เฉพาะ ✅ ตรง (z ≥ 2.58)</div></div>"}
+(()=>{const st=document.createElement("style");st.textContent=".czbox{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card);box-shadow:var(--sh)}.czbox h3{margin:0 0 2px;font-size:1.05em}.czbox table{margin-top:8px}.czsub{font-size:.72em;font-weight:400;color:var(--mu);opacity:.65}.czn{text-align:center}.cz{display:inline-block;border-radius:999px;padding:2px 10px;margin:2px;font-size:.88em;white-space:nowrap;border:1px solid transparent}.cz.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}tr.czhit td{background:color-mix(in srgb,var(--ok) 5%,transparent)}.czhl{border:2px solid var(--sw)}.czstars{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.czsc{flex:1 1 120px;border:1px solid color-mix(in srgb,var(--sw) 50%,transparent);background:color-mix(in srgb,var(--sw) 10%,transparent);border-radius:12px;padding:8px 10px;text-align:center}.czsc.won{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.czbig{font-size:1.9em;font-weight:800;line-height:1.2}.czgrp{flex:0 1 auto;min-width:150px}.czgname{font-weight:700;font-size:.9em;margin-bottom:4px}.czrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.czn1{padding:4px 8px;border-radius:10px;min-width:56px}.czn1.hit{background:color-mix(in srgb,var(--ok) 22%,transparent);outline:2px solid var(--ok)}.czn1.swh{background:color-mix(in srgb,var(--sw) 20%,transparent);outline:2px solid var(--sw)}.czres{margin-top:6px;font-size:.85em;color:var(--mu)}.okc{color:var(--ok);font-weight:700;font-size:.8em}.swc{color:var(--sw);font-weight:700;font-size:.8em}.czsc.czgrp.won{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:var(--ok)}.czn1.hit{background:color-mix(in srgb,var(--ok) 18%,var(--card));outline:2px solid var(--ok)}.czn1.hit .okc,.czsc.won .okc{color:var(--ok)}.czn1.rvh{background:color-mix(in srgb,var(--rv) 16%,var(--card));outline:2px solid var(--rv)}.rvc{color:var(--rv);font-weight:700;font-size:.8em}.czgrp{min-width:0;padding:5px 8px;border-radius:10px}.czhl .czstars{gap:6px}.czgrp .czbig{font-size:1.3em;line-height:1.15}.czgrp .czn1{padding:2px 5px;min-width:38px}.czgrp .czrow{gap:2px}.czgrp .czgname{font-size:.8em;margin-bottom:1px}.czgrp .czsub{font-size:.66em}.czgrp .czres{margin-top:2px;font-size:.75em}.czgrp .czwin{font-size:.66em;padding:0 6px}.czgrp .okc,.czgrp .swc,.czgrp .rvc{font-size:.7em}.czhl .czstars{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));grid-auto-rows:1fr;gap:6px}.czhl .czgrp .czrow{flex-wrap:nowrap}.czhl .czgrp{display:flex;flex-direction:column;justify-content:space-between;min-height:96px}.czhl .czgrp .czrow{flex:1;align-items:center}.czhl .czgrp .czrow{align-items:flex-start}.czfire{font-size:.45em;margin-left:1px;vertical-align:super}.czfoot{margin-top:6px;font-size:.72em;color:var(--mu);line-height:1.5}.czfoot b{font-weight:600}.czhl .dbc{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:.92em}.dbc.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.dbc.up{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold-hi)}.dbc.rv{background:color-mix(in srgb,var(--rv) 16%,transparent);color:var(--ivory)}.dbc small{font-weight:400;opacity:.8}.wfb{display:inline-block;font-size:.85em;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--mu) 12%,transparent);color:var(--mu)}.wfb.hi{background:color-mix(in srgb,var(--sw) 16%,transparent);color:var(--gold-hi);font-weight:600}.wfb.lo{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal-tx)}.czsc.czgrp.rvp{background:color-mix(in srgb,var(--rv) 10%,var(--card));border-color:var(--rv)}.czsc.czgrp.lost{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:var(--bad)}.grph td{background:color-mix(in srgb,var(--ac) 14%,transparent);font-weight:700;font-size:.85em;padding:4px 8px}.czwin{display:inline-block;margin:2px 0;padding:0 8px;border-radius:999px;font-size:.78em;font-weight:700;color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.czsc.swp{border-color:var(--sw);background:color-mix(in srgb,var(--sw) 14%,transparent)}.cz.sw{background:color-mix(in srgb,var(--sw) 14%,transparent);border-color:color-mix(in srgb,var(--sw) 40%,transparent)}.cz.czstar{background:color-mix(in srgb,var(--sw) 18%,transparent);border-color:var(--sw)}";document.head.appendChild(st)})();
+function lotOrd(k){let i=0;for(const g in LOT_GROUPS){const j=LOT_GROUPS[g].indexOf(k);if(j>=0)return i+j;i+=100}return 9999}
+function lotGrp(k){for(const g in LOT_GROUPS)if(LOT_GROUPS[g].includes(k))return g;return "อื่น ๆ"}
+function lotKeys(o){return Object.keys(o||{}).sort((a,b)=>lotOrd(a)-lotOrd(b))}
+function cGroup(k){return /^h(0|d|1)/.test(k)?"ฮานอย":/^l/.test(k)||k==="ls"?"ลาว":"หุ้น VIP"}
+function closedModel(before){const G={},F={f0:{n:0,h:0},f1:{n:0,h:0}},L={};let N=0,H=0;for(const d of Object.keys(CLOSED).filter(x=>x<before))for(const k in CLOSED[d]){if(!LOT[k])continue;const R=rowsOf(k),y=R.find(x=>x.d===d);if(!y)continue;const tr=R.filter(x=>x.d<d).slice(-30);const lk=L[k]=L[k]||{days:0,h:0};lk.days++;for(const c of cParse(CLOSED[d][k]))for(const sd of ["l","t"]){if(c.s!=="a"&&c.s!==sd)continue;const act=sd==="l"?y.l:y.t.slice(1),hit=c.n===act?1:0,fr=tr.some(x=>(sd==="l"?x.l:x.t.slice(1))===c.n)?"f1":"f0",g=cGroup(k)+sd;(G[g]=G[g]||{n:0,h:0});G[g].n++;G[g].h+=hit;F[fr].n++;F[fr].h+=hit;N++;H+=hit;lk.h+=hit}}
+const all=N?H/N:0.01,sh=(o,pri,m)=>(o.h+pri*m)/(o.n+m);const rg={};for(const g in G)rg[g]=sh(G[g],all,150);const rf={f0:sh(F.f0,all,150)/all||1,f1:sh(F.f1,all,150)/all||1};return {all,rg,rf,L,N,H,G,F}}
+function closedWatch(d){const M=closedModel(d),C=CLOSED[d]||{},out=[];for(const k of lotKeys(C)){if(!LOT[k])continue;const R=rowsOf(k),y=R.find(x=>x.d===d),tr=R.filter(x=>x.d<d).slice(-30);let miss=1,exp=0;const why=[];for(const c of cParse(C[k]))for(const sd of ["l","t"]){if(c.s!=="a"&&c.s!==sd)continue;const fr=tr.some(x=>(sd==="l"?x.l:x.t.slice(1))===c.n)?"f1":"f0";const p=(M.rg[cGroup(k)+sd]??M.all)*M.rf[fr];exp+=p;miss*=1-p;if(fr==="f0"){const w=why.find(q=>q.n===c.n)||(why.push({n:c.n,s:[]}),why.at(-1));if(!w.s.includes(sd))w.s.push(sd)}}
+const hit=y?cParse(C[k]).some(c=>cHit(c,y).length):null;let iw=[],win="";if(tr.length>=10){const o=predict(tr,PRE[$("pre").value]||Object.values(PRE)[0]),wd=o.win.map(x=>""+x.d);win=wd.join("");iw=cParse(C[k]).filter(c=>c.n[0]!==c.n[1]&&wd.includes(c.n[0])&&wd.includes(c.n[1]))}let tc=[];if(tr.length>=10){const o2=predict(tr.map(x=>({d:x.d,t:x.t,l:x.t.slice(1),k:x.k})),PRE[$("pre").value]||Object.values(PRE)[0]),rk={};o2.all.forEach((q,i)=>rk[q.n]=i+1);tc=cParse(C[k]).filter(c=>c.s!=="l").map(c=>{const fr=tr.some(x=>x.t.slice(1)===c.n)?"f1":"f0";return {n:c.n,p:(M.rg[cGroup(k)+"t"]??M.all)*M.rf[fr],rank:rk[c.n]||100,fresh:fr==="f0",inW:iw.some(q=>q.n===c.n),q:cGroup(k)!=="ลาว"&&fr==="f0",hit:y?y.t.slice(1)===c.n:null}}).sort((a,b)=>b.q-a.q||b.p-a.p||b.inW-a.inW)}out.push({k,p:1-miss,exp,fresh:why,hist:M.L[k],y,hit,iw,win,tc})}return {list:out.sort((a,b)=>b.p-a.p),M}}
+function closedPicks(d){const days=Object.keys(CLOSED).sort(),prev=days[days.indexOf(d)-1],C=CLOSED[d]||{},R=[];for(const k of lotKeys(C)){if(!LOT[k])continue;const rows=rowsOf(k),y=rows.find(x=>x.d===d),tr=rows.filter(x=>x.d<d).slice(-30);if(tr.length<10)continue;const pc=prev&&CLOSED[prev]?.[k]?cParse(CLOSED[prev][k]).map(c=>c.n):[],last=tr.at(-1),wd=predict(tr,PRE[$("pre").value]||Object.values(PRE)[0]).win.map(x=>""+x.d);for(const c of cParse(C[k])){const n=c.n;const g=cGroup(k),fresh=!tr.some(x=>x.l===n||x.t.slice(1)===n),dbl=n[0]===n[1],rp=pc.includes(n);const sc=(g==="ฮานอย"?2:g==="หุ้น VIP"?1:0)+(dbl?-1:0)+(rp?1:0);let st=null;if(y){const t2=y.t.slice(1),onL=n===y.l,onT=n===t2;const rv=n[1]+n[0];st=!(onL||onT)?(rv!==n&&(rv===y.l||rv===t2)?"rv":"miss"):c.s==="a"||(c.s==="l"&&onL)||(c.s==="t"&&onT)?"ok":"sw"}R.push({k,c,n,sc,fresh,rp,g,y,st,inW:!dbl&&wd.includes(n[0])&&wd.includes(n[1])})}}
+const seen=new Set();return R.filter(r=>{const key=r.k+r.n;if(seen.has(key))return false;seen.add(key);return true}).filter(r=>r.sc>=2)}
+function picksHTML(d){const P=closedPicks(d);if(!P.length)return "<div class='czbox czhl'><h3>⭐ เลขปิดเด่น</h3><div class=mu>วันนี้ไม่มีเลขปิดที่คะแนนถึงเกณฑ์ (≥ 2)</div></div>";const hits=P.filter(p=>p.st==="ok"||p.st==="sw").length,done=P.filter(p=>p.st).length;
+const card=p=>"<div class='czsc"+(p.st==="ok"?" won":p.st==="sw"?" swp":"")+"'><div class=czsub>"+lotName(p.k)+"</div><div class=czbig>"+p.n+"</div><div class=czsub>"+(p.c.s==="t"?"ปิดบน":p.c.s==="l"?"ปิดล่าง":"ปิดบน+ล่าง")+(p.rp?" · ปิดซ้ำจากเมื่อวาน":"")+"</div>"+(p.inW?"<div class=czwin>🔥 ชนวิน</div>":"")+"<div>"+(p.st==="ok"?"<span class='cz ok'>✅ ตรง "+p.y.t+"-"+p.y.l+"</span>":p.st==="sw"?"<span class='cz sw'>🔄 สลับฝั่ง "+p.y.t+"-"+p.y.l+"</span>":p.st==="miss"?"<span class=mu>❌ "+p.y.t+"-"+p.y.l+"</span>":"<span class=mu>⏳ รอผล</span>")+"</div></div>";
+return "<div class='czbox czhl'><h3>⭐ เลขปิดเด่น "+(+d.slice(8))+" "+["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][+d.slice(5,7)-1]+"</h3><div class=mu>"+P.length+" ตัวที่คะแนนถึงเกณฑ์ (≥ 2) · นับว่าเข้าเมื่อออกตรงตัว (บนหรือล่าง ไม่นับกลับ)"+(done?" · เข้าแล้ว <b>"+hits+"</b> จาก "+done+" ที่ออกผล":"")+"</div><div class=czstars>"+(()=>{const G=[];for(const p of P){let g=G.find(x=>x.k===p.k);if(!g){g={k:p.k,y:p.y,ps:[]};G.push(g)}g.ps.push(p)}return G.map(g=>{const any=g.ps.some(p=>p.st==="ok"),sw=g.ps.some(p=>p.st==="sw"),rvv=g.ps.some(p=>p.st==="rv");return "<div class='czsc czgrp"+(any?" won":sw?" swp":rvv?" rvp":g.y?" lost":"")+"'><div class=czgname>"+lotName(g.k)+"</div><div class=czrow>"+g.ps.map(p=>"<div class='czn1"+(p.st==="ok"?" hit":p.st==="sw"?" swh":p.st==="rv"?" rvh":"")+"'><div class=czbig>"+p.n+(p.inW?"<sup class=czfire title='ชนวิน'>🔥</sup>":"")+"</div><div class=czsub>"+(p.c.s==="t"?"บน":p.c.s==="l"?"ล่าง":"บน+ล่าง")+(p.rp?" · ซ้ำเมื่อวาน":"")+"</div>"+(p.st==="ok"?"<div class=okc>✅ ตรง</div>":p.st==="sw"?"<div class=swc>🔄 สลับฝั่ง</div>":p.st==="rv"?"<div class=rvc>🔁 กลับ</div>":"")+"</div>").join("")+"</div><div class=czres>"+(g.y?"ผล <b>"+g.y.t+"-"+g.y.l+"</b>"+(any||sw||rvv?"":" ❌"):"⏳ รอผล")+"</div></div>"}).join("")})()+"</div><div class=czfoot><div>🔥 ชนวิน</div><div><b>คะแนน</b> ฮานอย +2 · VIP +1 · ปิดซ้ำเมื่อวาน +1 · เบิ้ล −1</div><div><b>ย้อนหลัง</b> เข้า 9/171 (5.3%) · มีเข้าทุกวัน 9/10 · ค่าสุ่ม ~2%</div></div></div>"}
+function watchHTML(d){const {list,M}=closedWatch(d);if(!list.length)return "";if(M.N<200)return picksHTML(d)+"<div class=czbox><h3>🎯 หวยที่ควรจับตาเลขปิด</h3><div class=mu>ต้องมีเลขปิดย้อนหลังก่อนวันนี้อย่างน้อย 200 ตัว (ตอนนี้มี "+M.N+" ตัว) จึงจะคำนวณโอกาสรายหวยได้</div></div>";const top=list.slice(0,8).sort((a,b)=>lotOrd(a.k)-lotOrd(b.k)),avg=list.reduce((a,x)=>a+x.p,0)/list.length,TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const gr=["ฮานอย","หุ้น VIP","ลาว"].map(g=>{const a=M.G[g+"l"]||{n:0,h:0},b=M.G[g+"t"]||{n:0,h:0};return g+" ล่าง "+(a.n?(100*a.h/a.n).toFixed(1):"–")+"% · บน "+(b.n?(100*b.h/b.n).toFixed(1):"–")+"%"}).join(" | ");
+const row=x=>"<tr"+(x.hit?" class=czhit":"")+"><td><b>"+lotName(x.k)+"</b><div class=czsub>"+cGroup(x.k)+(x.hist?" · เคยออกตรง "+x.hist.h+" ครั้งใน "+x.hist.days+" วัน":"")+"</div></td><td class=czn><b>"+(100*x.p).toFixed(1)+"%</b><div class=czsub>"+(x.p/avg).toFixed(1)+" เท่าของค่าเฉลี่ย</div></td><td>"+cParse(CLOSED[d][x.k]).map(c=>"<b>"+c.n+"</b>"+(c.s==="a"?"":"<span class=czsub>"+(c.s==="t"?"บ":"ล")+"</span>")).join(" ")+"</td><td>"+(x.y?(x.hit?"<span class='cz ok'>✅ ออก "+x.y.t+"-"+x.y.l+"</span>":"<span class=mu>❌ "+x.y.t+"-"+x.y.l+"</span>"):"<span class=mu>⏳ รอผล</span>")+"</td></tr>";
+const iwl=list.filter(x=>x.iw.length).sort((a,b)=>lotOrd(a.k)-lotOrd(b.k)),iwH=iwl.length?"<div class=czbox><h3>🔥 เลขปิดชนวิน</h3><div class=mu>ดูประกอบ ไม่ได้ใช้จัดอันดับ · ข้อมูลตอนนี้ยังไม่พบว่าเลขปิดที่ชนวินออกบ่อยกว่าตัวอื่น</div><table><tr><th>หวย</th><th>วิน</th><th>เลขปิดที่ชนวิน</th><th>ผล</th></tr>"+iwl.map(x=>{const st=x.y?x.iw.map(c=>cHit(c,x.y).length?"✅":cCross(c,x.y).length?"🔄":cRev(c,x.y).length?"🔁":"").join(""):"";return "<tr"+(x.y&&x.iw.some(c=>cHit(c,x.y).length)?" class=czhit":"")+"><td><b>"+lotName(x.k)+"</b></td><td>"+x.win+"</td><td>"+x.iw.map(c=>"<b>"+c.n+"</b> <span class=czsub>("+(c.s==="t"?"บน":c.s==="l"?"ล่าง":"บน+ล่าง")+")</span>").join(" · ")+"</td><td>"+(x.y?(st?"<span class='cz ok'>"+st+" "+x.y.t+"-"+x.y.l+"</span>":"<span class=mu>❌ "+x.y.t+"-"+x.y.l+"</span>"):"<span class=mu>⏳ รอผล</span>")+"</td></tr>"}).join("")+"</table></div>":"";
+const starH=picksHTML(d);
+return starH+"<div class=czbox><h3>🎯 หวยที่ควรจับตาเลขปิด "+(+d.slice(8))+" "+TM[+d.slice(5,7)-1]+"</h3><div class=mu>คำนวณจากเลขปิดย้อนหลัง "+M.N+" ตัว ก่อนวันนี้ · โอกาส = โอกาสที่เลขปิดของหวยนั้นจะออกตรงอย่างน้อย 1 ตัว</div><table style='margin-top:6px'><tr><th>หวย</th><th class=czn>โอกาส</th><th>เลขปิด</th><th>ผล</th></tr>"+top.map(row).join("")+"</table><div class=mu style='margin-top:4px'>อัตราออกตรงต่อเลขปิด 1 ตัว: "+gr+" (ค่าสุ่ม 1%) · เลขที่ไม่มีวงเล็บ = นับทั้งบนและล่าง · เลขปิดที่ยังไม่ออกใน 30 งวดล่าสุด ออกบ่อยกว่าตัวที่เคยออก "+(M.rf.f0/M.rf.f1).toFixed(1)+" เท่า</div></div>"+iwH}
+// ===== การ์ดแชร์ "ทำนายเลขปิด" (ออกแบบสำหรับ export เป็น JPG) =====
+function shareCardHTML(d){const P=closedPicks(d),W=closedWatch(d),TM=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"],DN=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+const dt=new Date(d+"T12:00:00Z"),dateTx="วัน"+DN[dt.getUTCDay()]+"ที่ "+(+d.slice(8))+" "+TM[+d.slice(5,7)-1]+" "+(+d.slice(0,4)+543);
+const G=[];for(const p of P){let g=G.find(x=>x.k===p.k);if(!g){g={k:p.k,y:p.y,ps:[]};G.push(g)}g.ps.push(p)}G.sort((a,b)=>lotOrd(a.k)-lotOrd(b.k));
+const side=c=>c.s==="t"?"บน":c.s==="l"?"ล่าง":"บน·ล่าง";
+const st=p=>p.st==="ok"?"<span class='sh-b ok'>ตรง</span>":p.st==="sw"?"<span class='sh-b sw'>สลับฝั่ง</span>":p.st==="rv"?"<span class='sh-b rv'>กลับ</span>":"";
+const gcls=g=>g.ps.some(p=>p.st==="ok")?" ok":g.ps.some(p=>p.st==="sw")?" sw":g.ps.some(p=>p.st==="rv")?" rv":g.y?" done":"";
+const cards=G.map(g=>"<div class='sh-c"+gcls(g)+(g.ps.length>3?" many":"")+"'><div class=sh-cn>"+lotName(g.k)+"</div><div class=sh-nums>"+g.ps.map(p=>"<div class=sh-n><div class=sh-big>"+p.n+(p.inW?"<i>🔥</i>":"")+"</div><div class=sh-sd>"+side(p.c)+"</div>"+st(p)+"</div>").join("")+"</div><div class=sh-res>"+(g.y?"ผล "+g.y.t+"-"+g.y.l:"รอผล")+"</div></div>").join("");
+const list=(W.M.N>=200?W.list.slice(0,8):[]),mx=Math.max(...list.map(x=>x.p),.0001);
+const rows=list.map(x=>"<div class='sh-r"+(x.hit?" ok":"")+"'><div class=sh-rn>"+lotName(x.k)+"</div><div class=sh-rc>"+cParse(CLOSED[d][x.k]).map(c=>"<b>"+c.n+"</b>").join(" ")+"</div><div class=sh-bar><span style='width:"+(100*x.p/mx).toFixed(0)+"%'></span></div><div class=sh-pc>"+(100*x.p).toFixed(1)+"%</div></div>").join("");
+const css="<style>.sh{width:1080px;box-sizing:border-box;padding:56px 56px 44px;background:linear-gradient(170deg,#17264A 0%,#101C35 55%,#101C35 100%);font-family:Anuphan,sans-serif;color:#F2E9D8}.sh *{box-sizing:border-box}"+
+".sh-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid rgba(212,175,87,.35)}.sh-brand{font-size:22px;letter-spacing:.14em;color:#D4AF57;font-weight:600;text-transform:uppercase}.sh-h1{font-size:64px;font-weight:700;line-height:1.05;margin-top:6px;color:#F2E9D8}.sh-date{font-size:26px;color:#ADB3C2;text-align:right}.sh-date b{display:block;font-size:30px;color:#D4AF57}"+
+".sh-sec{font-size:26px;font-weight:600;margin:30px 0 14px;display:flex;align-items:center;gap:10px;color:#F2E9D8}.sh-sec small{font-size:19px;font-weight:400;color:#ADB3C2}"+
+".sh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.sh-c{background:#17264A;border-radius:22px;padding:18px 18px 14px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6);border:2px solid #2C3D66;display:flex;flex-direction:column}"+
+".sh-c.ok{border-color:#4FB8B3;background:#16313F}.sh-c.sw{border-color:#D4AF57;background:#2A2C35}.sh-c.rv{border-color:#F2E9D8;background:#232D45}.sh-c.done{opacity:.6}"+
+".sh-cn{font-size:21px;font-weight:600;color:#D4AF57}.sh-nums{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 6px;flex:1}.sh-n{text-align:center}.sh-big{font-size:52px;font-weight:700;line-height:1;letter-spacing:.02em;position:relative;color:#F2E9D8}.sh-big i{font-style:normal;font-size:18px;position:absolute;top:-6px;right:-12px}.sh-c.many .sh-big{font-size:42px}"+
+".sh-sd{font-size:16px;color:#ADB3C2;margin-top:4px}.sh-b{display:inline-block;margin-top:5px;font-size:15px;font-weight:600;padding:2px 10px;border-radius:99px;color:#101C35}.sh-b.ok{background:#4FB8B3}.sh-b.sw{background:#D4AF57}.sh-b.rv{background:#F2E9D8}.sh-res{font-size:17px;color:#ADB3C2;border-top:1px dashed #2C3D66;padding-top:8px}"+
+".sh-list{background:#17264A;border-radius:22px;padding:10px 26px;border:1px solid #2C3D66;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}.sh-r{display:grid;grid-template-columns:260px 1fr 260px 90px;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #2C3D66;font-size:22px}.sh-r:last-child{border:0}.sh-r.ok .sh-rn:after{content:' ✓';color:#4FB8B3}"+
+".sh-rn{font-weight:600}.sh-rc b{font-size:26px;margin-right:10px;color:#D4AF57}.sh-bar{height:12px;background:#101C35;border-radius:99px;overflow:hidden}.sh-bar span{display:block;height:100%;background:#D4AF57;border-radius:99px}.sh-pc{text-align:right;font-weight:600;color:#D4AF57}"+
+".sh-foot{margin-top:30px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:#ADB3C2}.sh-leg span{margin-right:18px}.sh-warn{font-weight:600;color:#E08A99}</style>";
+return css+"<div class=sh><div class=sh-top><div><div class=sh-brand>JellyKitty</div><div class=sh-h1>เลขปิดเด่น</div></div><div class=sh-date>เลขปิดรับประจำวัน<b>"+dateTx+"</b></div></div>"+
+(G.length?"<div class=sh-sec>⭐ เลขปิดเด่น <small>"+P.length+" ตัว จาก "+G.length+" หวย</small></div><div class=sh-grid>"+cards+"</div>":"<div class=sh-sec>วันนี้ไม่มีเลขปิดที่ถึงเกณฑ์</div>")+
+(rows?"<div class=sh-sec>🎯 หวยที่ควรจับตา <small>โอกาสที่เลขปิดจะออกตรงอย่างน้อย 1 ตัว</small></div><div class=sh-list>"+rows+"</div>":"")+
+"<div class=sh-foot><div class=sh-leg><span>🔥 ชนวิน</span><span>บน·ล่าง = นับทั้งสองฝั่ง</span></div><div class=sh-warn>สถิติย้อนหลัง ไม่ใช่การทำนาย</div></div></div>"}
+// ===== export การ์ดแชร์เป็น JPG (SVG foreignObject → canvas) =====
+function shDate(d){const TM=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"],DN=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],dt=new Date(d+"T12:00:00Z");return "วัน"+DN[dt.getUTCDay()]+"ที่ "+(+d.slice(8))+" "+TM[+d.slice(5,7)-1]+" "+(+d.slice(0,4)+543)}
+function shareWinHTML(d){const W=closedWatch(d),L=W.list.filter(x=>x.iw.length).sort((a,b)=>lotOrd(a.k)-lotOrd(b.k));const side=c=>c.s==="t"?"บน":c.s==="l"?"ล่าง":"บน·ล่าง";
+const stOf=(c,y)=>!y?"":cHit(c,y).length?"ok":cCross(c,y).length?"sw":cRev(c,y).length?"rv":"";const lab={ok:"ตรง",sw:"สลับฝั่ง",rv:"กลับ"};
+const cards=L.map(x=>{const ss=x.iw.map(c=>stOf(c,x.y)),g=ss.includes("ok")?" ok":ss.includes("sw")?" sw":ss.includes("rv")?" rv":x.y?" done":"",ws=new Set(x.iw.flatMap(c=>[...c.n]));
+return "<div class='sh-c"+g+(x.iw.length>3?" many":"")+"'><div class=sh-cn>"+lotName(x.k)+"</div><div class=sh-win>"+[...String(x.win)].map(ch=>"<span"+(ws.has(ch)?" class=on":"")+">"+ch+"</span>").join("")+"</div><div class=sh-nums>"+x.iw.map((c,i)=>"<div class=sh-n><div class=sh-big>"+c.n+"</div><div class=sh-sd>"+side(c)+"</div>"+(ss[i]?"<span class='sh-b "+ss[i]+"'>"+lab[ss[i]]+"</span>":"")+"</div>").join("")+"</div><div class=sh-res>"+(x.y?"ผล "+x.y.t+"-"+x.y.l:"รอผล")+"</div></div>"}).join("");
+const css=shareCardHTML(d).split("<div class=sh>")[0].replace("</style>",".sh-win{display:flex;gap:6px;margin-top:8px}.sh-win span{width:30px;height:30px;border-radius:8px;background:#1E3160;color:#ADB3C2;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center}.sh-win span.on{background:#D4AF57;color:#101C35}.sh-h1 em{font-style:normal}</style>");
+return css+"<div class=sh><div class=sh-top><div><div class=sh-brand>JellyKitty</div><div class=sh-h1>เลขปิดชนวิน <em>🔥</em></div></div><div class=sh-date>เลขปิดรับประจำวัน<b>"+shDate(d)+"</b></div></div>"+
+(L.length?"<div class=sh-sec>🔥 เลขปิดที่ประกอบจากเลขวิน <small>"+L.reduce((a,x)=>a+x.iw.length,0)+" ตัว จาก "+L.length+" หวย · ช่องสีส้ม = เลขวินที่ใช้</small></div><div class=sh-grid>"+cards+"</div>":"<div class=sh-sec>วันนี้ไม่มีเลขปิดที่ชนวิน</div>")+
+"<div class=sh-foot><div class=sh-leg><span>วิน = เลข 6 ตัวจากสถิติ</span><span>บน·ล่าง = นับทั้งสองฝั่ง</span></div><div class=sh-warn>สถิติย้อนหลัง ไม่ใช่การทำนาย</div></div></div>"}
+let _shFont=null;async function shFont(){if(_shFont)return _shFont;const b=await (await fetch("fonts/Anuphan-wght.ttf")).blob();_shFont=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});return _shFont}
+async function shareJPG(d,kind){const html=(kind==="win"?shareWinHTML:shareCardHTML)(d),tmp=document.createElement("div");tmp.style.cssText="position:fixed;left:-99999px;top:0";tmp.innerHTML=html;document.body.appendChild(tmp);await document.fonts.ready;const w=1080,h=Math.ceil(tmp.querySelector(".sh").getBoundingClientRect().height);tmp.remove();
+const font=await shFont(),xh=new XMLSerializer().serializeToString(new DOMParser().parseFromString("<div xmlns='http://www.w3.org/1999/xhtml'><style>@font-face{font-family:Anuphan;src:url("+font+") format('truetype');font-weight:100 700}.sh{min-height:"+h+"px}</style>"+html+"</div>","text/html").body.firstChild);
+const svg="<svg xmlns='http://www.w3.org/2000/svg' width='"+w+"' height='"+h+"'><foreignObject width='100%' height='100%'>"+xh+"</foreignObject></svg>";
+const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await img.decode();await new Promise(r=>setTimeout(r,150));
+const S=2,c=document.createElement("canvas");c.width=w*S;c.height=h*S;const x=c.getContext("2d");x.fillStyle="#101C35";x.fillRect(0,0,c.width,c.height);x.scale(S,S);x.drawImage(img,0,0);
+const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jellykitty-"+(kind==="win"?"เลขปิดชนวิน":"เลขปิด")+"-"+d+".jpg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return {w:c.width,h:c.height,size:blob.size}}
+function dashCalc(d){const w=watchHTML(d);return w?"<div class=row style=\"justify-content:flex-end;margin-bottom:8px\"><button type=button onclick=\"const b=this;b.disabled=true;b.textContent='กำลังสร้างรูป…';shareJPG($('dbDate').value).finally(()=>{b.disabled=false;b.textContent='🖼️ บันทึกเป็นรูป JPG'})\">🖼️ บันทึกเป็นรูป JPG</button><button type=button style=\"margin-left:8px\" onclick=\"const b=this;b.disabled=true;b.textContent='กำลังสร้างรูป…';shareJPG($('dbDate').value,'win').finally(()=>{b.disabled=false;b.textContent='🔥 รูปเลขปิดชนวิน'})\">🔥 รูปเลขปิดชนวิน</button></div>"+w:"<div class=mu>ยังไม่มีเลขปิดรับของวันที่ "+d+" หรือข้อมูลย้อนหลังยังไม่พอ</div>"}
+function dashClosed(d){if($("dbPer").value!=="d")return dashClosedPeriod(d,$("dbPer").value);const C=CLOSED[d];if(!C)return "<div class=mu>ยังไม่มีเลขปิดรับของวันที่ "+d+"</div>";
+const TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],rows=[],T={lot:0,nl:0,nt:0,hl:0,ht:0,x:0,r:0,wait:0};const chip=(cls,ic,txt)=>"<span class='cz "+cls+"'>"+ic+" "+txt+"</span>";
+for(const k of lotKeys(C)){const cl=cParse(C[k]),y=LOT[k]?rowsOf(k).find(x=>x.d===d):null;const nums=c=>"<span class=czl>"+cLab(c)+"</span>";
+if(!y){T.wait++;rows.push({o:4,h:"<tr class=czwait><td>"+lotName(k)+"</td><td>"+cl.map(cLab).join(" ")+"</td><td class=mu>รอผล</td><td class=mu>⏳ รอผล</td></tr>"});continue}
+T.lot++;const ch=[];let o=3;for(const c of cl){if(c.s!=="t")T.nl++;if(c.s!=="l")T.nt++;const h=cHit(c,y);if(h.length){h.forEach(q=>{q.startsWith("ล่าง")?T.hl++:T.ht++;ch.push(chip("ok","✅","ตรง <b>"+q+"</b>"))});o=Math.min(o,0);continue}const x=cCross(c,y);if(x.length){T.x+=x.length;x.forEach(q=>ch.push(chip("sw","🔄","สลับ <b>"+q+"</b>")));o=Math.min(o,1);continue}const r=cRev(c,y);if(r.length){T.r+=r.length;r.forEach(q=>ch.push(chip("rv","🔁","กลับ <b>"+q.replace(/^ปิด\S* /,"")+"</b>")));o=Math.min(o,2)}}
+const mark=c=>cHit(c,y).length||cCross(c,y).length||cRev(c,y).length?"<b><u>"+cLab(c)+"</u></b>":cLab(c);
+rows.push({o,h:"<tr"+(o<3?" class=czhit":"")+"><td><b>"+lotName(k)+"</b></td><td>"+cl.map(mark).join(" ")+"</td><td><b>"+y.t+"-"+y.l+"</b></td><td>"+(ch.join(" ")||"<span class=mu>❌ ไม่ออก</span>")+"</td></tr>"})}
+rows.sort((a,b)=>Math.sign(a.o<3?0:a.o)-Math.sign(b.o<3?0:b.o)||(a.o>=3?a.o:0)-(b.o>=3?b.o:0));const nHit=rows.filter(r=>r.o<3).length;
+const tile=(cls,ic,big,lab,sub)=>"<div class='czt "+cls+"'><div class=czi>"+ic+" "+lab+"</div><div class=czb>"+big+"</div><div class=mu>"+sub+"</div></div>";
+return "<style>.czw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.czt{flex:1 1 140px;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--card)}.czi{font-size:.85em;color:var(--mu)}.czb{font-size:1.6em;font-weight:700;line-height:1.3}.czt.ok .czb{color:var(--ok)}.czt.sw .czb{color:var(--sw)}.czt.rv .czb{color:var(--rv)}.cz{display:inline-block;border-radius:999px;padding:2px 10px;margin:2px;font-size:.88em;white-space:nowrap;border:1px solid transparent}.cz.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}.cz.sw{background:color-mix(in srgb,var(--sw) 14%,transparent);border-color:color-mix(in srgb,var(--sw) 40%,transparent)}.cz.rv{background:color-mix(in srgb,var(--rv) 14%,transparent);border-color:color-mix(in srgb,var(--rv) 40%,transparent)}tr.czhit td{background:color-mix(in srgb,var(--ok) 5%,transparent)}tr.czwait td{opacity:.6}.czsep td{font-size:.85em;color:var(--mu);font-weight:600;padding-top:10px}.czv{border-left:3px solid var(--ac);padding:4px 10px;margin:6px 0}.czsub{font-size:.72em;font-weight:400;color:var(--mu);opacity:.65}.czn{text-align:center}</style>"+
+"<div style='font-size:1.15em;font-weight:700'>🚫 เลขปิดรับ "+(+d.slice(8))+" "+TM[+d.slice(5,7)-1]+" "+(+d.slice(0,4)+543)+"</div><div class=mu>ออกผลแล้ว "+T.lot+" หวย · รอผล "+T.wait+" หวย · เลขปิดออก "+nHit+" หวย</div>"+
+"<div class=czw>"+tile("ok","✅",T.hl,"ตรง ล่าง","จาก "+T.nl+" ตัว · ถ้าสุ่มคาดไว้ "+(T.nl/100).toFixed(1))+tile("ok","✅",T.ht,"ตรง บน","จาก "+T.nt+" ตัว · ถ้าสุ่มคาดไว้ "+(T.nt/100).toFixed(1))+tile("sw","🔄",T.x,"สลับฝั่ง","เลขเดียวกัน ออกอีกฝั่ง")+tile("rv","🔁",T.r,"กลับ","ออกเป็นตัวกลับ")+"</div>"+
+"<div class=czbox><h3>รายหวย</h3><table><tr><th>หวย</th><th>เลขปิดรับ</th><th>ผล</th><th>เลขปิดที่ออก</th></tr>"+rows.map((r,i)=>(i===0||rows[i-1].o!==r.o&&(r.o===3||r.o===4||rows[i-1].o>=3)?"<tr class=czsep><td colspan=4>"+(r.o<3?"เลขปิดออก":r.o===3?"ไม่ออก":"รอผล")+"</td></tr>":"")+r.h).join("")+"</table>"+
+"<div class=mu style='margin-top:8px'>✅ ตรง = ออกเลขเดียวกันฝั่งเดียวกัน · 🔄 สลับ = เลขเดียวกันแต่ออกอีกฝั่ง · 🔁 กลับ = ออกเป็นตัวกลับ · เลขที่ขีดเส้นใต้ = เลขปิดที่ออก · บ/ล = ปิดเฉพาะบน/ล่าง</div></div>"}
+{let mode="day";const ds=$("dbDate");const fill=()=>{const cur=ds.value;ds.innerHTML=dashDates().map(d=>"<option>"+d+"</option>").join("");if([...ds.options].some(o=>o.value===cur))ds.value=cur};
+const draw=()=>{const ana=mode==="ana";$("anaWrap").hidden=!ana;$("dbAna").className=ana?"p":"";for(const id of ["dbDate","dbHide"])$(id).hidden=ana;$("dbDate").previousElementSibling.hidden=ana;try{localStorage.setItem("jk_tab",mode)}catch(e){}if(ana){$("dbOut").hidden=true;$("dbDay").className="";$("dbCalc").className="";$("dbClosed").className="";$("dbDbl").className="";$("dbPw").className="";$("dbGo").className="";$("dbPer").hidden=true;return}$("dbOut").hidden=$("dbHide").textContent==="▸";if($("dbOut").hidden)return;$("dbOut").innerHTML=mode==="day"?dashDay(ds.value):mode==="calc"?dashCalc(ds.value):mode==="dbl"?dashDouble(ds.value):mode==="pw"?dashPower(ds.value):mode==="go"?dashGo(ds.value):dashClosed(ds.value);$("dbDbl").className=mode==="dbl"?"p":"";$("dbPw").className=mode==="pw"?"p":"";$("dbGo").className=mode==="go"?"p":"";$("dbDay").className=mode==="day"?"p":"";$("dbClosed").className=mode==="closed"?"p":"";$("dbCalc").className=mode==="calc"?"p":"";$("dbPer").hidden=mode!=="closed"};
+$("dbDay").onclick=()=>{mode="day";draw()};$("dbClosed").onclick=()=>{mode="closed";draw()};$("dbCalc").onclick=()=>{mode="calc";draw()};$("dbAna").onclick=()=>{mode="ana";draw()};$("dbDbl").onclick=()=>{mode="dbl";draw()};$("dbPw").onclick=()=>{mode="pw";draw()};$("dbGo").onclick=()=>{mode="go";draw()};try{const m=localStorage.getItem("jk_tab");if(["day","calc","closed","ana","dbl","pw","go"].includes(m))mode=m}catch(e){}ds.onchange=draw;$("dbPer").onchange=()=>{mode="closed";draw()};$("dbHide").onclick=()=>{$("dbOut").hidden=!$("dbOut").hidden;$("dbHide").textContent=$("dbOut").hidden?"▸":"▾";draw()};
+fill();draw();window._dashRefresh=()=>{fill();draw()}}
+function addPred(){document.getElementById("predcard")?.remove();const t=(window._tpl||"").split("\n");if(t.length<3)return;const b=document.getElementById("tplbtn")?.closest(".card");if(!b)return;
+const [win,rut]=t[1].split(" | "),w15=(()=>{const d=[...win],a=[];for(let i=0;i<d.length;i++)for(let j=i+1;j<d.length;j++)a.push(d[i]+d[j]);return a.join(" ")})(),sets=t[2].split(" ").filter(Boolean),s8=(()=>{const per=+$("per").value,o=predict(per>=D.length?D:D.slice(-per),PRE[$("pre").value]),a=sets.slice();for(const x of o.all){if(a.length>=8)break;const rv=x.n[1]+x.n[0];if(!a.includes(x.n)&&!a.includes(rv))a.push(x.n)}return a})(),tri=(t.at(-1)||"").split(" ").filter(Boolean),star=sets[0];
+const CL=new Set([...(window._closedLow||[]),...(window._top6?.closed||[])]),mk=a=>a.map(n=>CL.has(n)?"<span style=\"color:var(--bad)\">🚫"+n+"</span>":n).join(" "),op=window._origPick||{},alert=(()=>{const lo=window._closedLow||[],tp=window._top6?.closed||[];if(!lo.length&&!tp.length)return "";const m=[];const st=window._strongClosed||[],weak=lo.filter(n=>!st.includes(n));if(lo.length)m.push(window._closedNoSide?"เลขปิด: <b>"+lo.join(" ")+"</b> <span class=mu>(ไม่ได้แยกบน/ล่าง จึงใช้ทั้งสองฝั่ง)</span>":"เลขปิดล่าง: <b>"+lo.join(" ")+"</b>");if(st.length)m.push("🔥 เด่น + ชนวิน: <b>"+st.join(" ")+"</b> → ใส่ในสรุปพร้อมส่ง"+(st.includes(star)?" (เป็น ⭐ ตัวเด่น)":""));if(weak.length)m.push("ไม่ชนวิน: "+weak.join(" ")+" → อยู่แค่ในแถว \"แบบใส่เลขปิดก่อน\"");{const tS=window._strongTop||[],R=window._winTopRate;if(tS.length)m.push("<span style=\"color:var(--bad)\">🔥 <b>Warning:</b> เลขปิดบน <b>"+tS.join(" ")+"</b> ชนวิน"+(R?" · หวยนี้วินเข้าบน 2 ตัว "+R.h+" ใน "+R.n+" งวดล่าสุด ("+Math.round(100*R.h/R.n)+"% · ค่าเฉลี่ยทุกหวย 31%)"+(R.h/R.n>=0.4?" → <b>วินขึ้นบนบ่อย ควรระวัง</b>":""):"")+"</span>")}if(tp.length)m.push(window._closedNoSide?"ฝั่งบน: ใส่เลขปิดชุดเดียวกันไว้ก่อนใน 2 ตัวบน 6 ชุด":"เลขปิดบน: <b>"+tp.join(" ")+"</b> → ใส่ไว้ก่อนใน 2 ตัวบน 6 ชุด");const both=[...CL].filter(n=>(op.sets||[]).includes(n));if(both.length)m.push("✅ ตรงกับ 6 ชุดจากสูตรด้วย: <b>"+both.join(" ")+"</b>");return "<div style=\"border:1px solid var(--bad);border-radius:8px;padding:6px 10px;margin:6px 0\"><b>⚠️ เลขปิดรับงวดนี้ ("+(window._closedDay||"")+" เท่านั้น)</b><ul style=\"margin:4px 0 4px 18px;padding:0\">"+m.map(x=>"<li>"+x+"</li>").join("")+"</ul><div class=mu>🚫 = เลขปิดรับ · *ทดสอบ 1–10 ธ.ค. เท่านั้น</div></div>"})(),R=(lab,val,p,r,odds)=>`<tr><td>${lab}</td><td><b>${val}</b></td><td>${p}</td><td class="mu">${r}</td><td class="mu">${odds}</td></tr>`;
+const c=document.createElement("div");c.className="card";c.id="predcard";
+c.innerHTML=`<h2>🔮 คาดการณ์งวดถัดไป + โอกาสเข้า</h2>`+alert+`<table><tr><th>ชุดที่ทำนาย</th><th>เลข</th><th>โอกาสเข้าจริง</th><th>ค่าสุ่ม</th><th>ประมาณ</th></tr>`+
+R("⭐ 2 ตัวล่างตรง (ตัวเด่น)",mk([star]),"0.8%","1%","1 ใน 100 งวด")+
+R("2 ตัวล่างตรง 6 ชุด <span class=mu>(ในสรุปพร้อมส่ง)</span>",mk(sets),"6.7%","6%","1 ใน 15 งวด")+(window._closedSets?R("2 ตัวล่าง 6 ชุด แบบใส่เลขปิดก่อน <span class=mu>(ดูในการ์ดเท่านั้น)</span>",mk(window._closedSets),"10.1%*","6%","1 ใน 10 งวด"):"")+R("2 ตัวล่างตรง 8 ชุด <span class=mu>(ดูเฉยๆ ไม่อยู่ในสรุปพร้อมส่ง)</span>",mk(sets)+" <u>"+s8.slice(6).join(" ")+"</u>","8.4%","8%","1 ใน 12 งวด")+
+(window._top6?R("2 ตัวบน 6 ชุด (ไม่กลับ)"+(window._top6.closed.length?" <span class=mu>· เลขปิดบน "+window._top6.closed.join(" ")+" ใส่ไว้ก่อน</span>":""),mk(window._top6.sets),"7.1%","6%","1 ใน 14 งวด"):"")+R("รูด 2 ตัวล่าง",rut,"35.4%","36%","1 ใน 3 งวด")+
+R("3 ตัวบนตรง 3 ชุด",tri.join(" "),"0.3%","0.3%","1 ใน 330 งวด")+
+R("3 ตัวโต๊ด 3 ชุด",tri.join(" "),"0.9%","≈ 1–1.8%","1 ใน 110 งวด")+
+`</table><div class="mu" style="margin-top:8px">โอกาสเข้าจริงวัดจากการทดสอบย้อนหลังทุกหวยรวม 1,385 งวด (แต่ละงวดใช้เฉพาะข้อมูลก่อนออกผล) · ทุกชุดเข้าใกล้เคียงค่าสุ่ม แปลว่าการทำนายนี้ช่วยเลือกเลขอย่างมีหลักการ แต่ยังไม่ได้เพิ่มโอกาสถูกเกินการสุ่มอย่างมีนัยสำคัญ</div>`;
+b.after(c)}{const q=$("lotq"),L=$("lot"),norm=x=>x.toLowerCase().replace(/\s+/g,"");const go=v=>{if(v&&L.value!==v){L.value=v;sel();run()}};q.oninput=()=>{const t=norm(q.value);let first=null;for(const o of L.options){const ok=!t||norm(o.textContent).includes(t)||o.value===t;o.hidden=!ok;if(ok&&!first)first=o}for(const g of L.querySelectorAll("optgroup"))g.hidden=![...g.children].some(o=>!o.hidden);if(first&&L.selectedOptions[0]?.hidden)go(first.value)};q.onkeydown=e=>{if(e.key==="Enter"){const f=[...L.options].find(o=>!o.hidden);if(f)go(f.value)}if(e.key==="Escape"){q.value="";q.oninput()}}}$("src").textContent="แหล่งข้อมูล: ผลจริงจากหน้า ExpHuay (ถอดจากภาพที่ผู้ใช้ส่ง) · หุ้นนิเคอิเช้า · "+D.length+" งวด · ยังไม่ได้เชื่อม scraper อัตโนมัติ";
+$("go").onclick=run;$("add").onclick=()=>{parse($("imp").value);LOT[$("lot").value].d=D;$("src").textContent="แหล่งข้อมูล: ExpHuay (ถอดจากภาพ + ข้อมูลที่นำเข้า) · "+D.length+" งวด";run()};run();
+</script></main><div id="jkPanel" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:999;align-items:center;justify-content:center"><div style="background:var(--card,#fff);border-radius:14px;padding:16px 18px;max-width:560px;width:92%;max-height:82vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🔄 ผลจาก exphuay.com</h2><button type="button" id="jkClose">ปิด</button></div><div id="jkBody" class="mu" style="margin-top:8px"></div></div></div>
+<script>
+// ===== ดึงผลวันนี้จาก exphuay.com (ผ่าน serve.js ในเครื่อง) — ยืนยันก่อนบันทึกทุกครั้ง =====
+const JK_SLUG={dji:"dj","nikkei-morning":"nk","szse-morning":"cs","hsi-morning":"hs",twse:"tw","nikkei-afternoon":"np",ktop30:"kr","szse-afternoon":"cp","hsi-afternoon":"hp",moexbc:"ru",
+xsktvn:"h01",hanoiasean:"h02",xosohd:"h03",minhngocstar:"h04",minhngoctv:"h05",xosoredcross:"h06",xstachroi:"h07",xsthm:"h09",xosounion:"h08",xosokqx:"h10",minhngoc:"hm",xosokqxvip:"h11",mlnhngo:"hn",xosodevelop:"hd",ketqua4d:"h12",xsdky:"h14",xosoextra:"h13",
+laopatuxay:"l01",laosantipap:"l02",laocitizen:"l03",laoextra:"l04",laochowlottery:"l05","laopattana-morning":"l06",laotv:"ls",laosspecial:"l07",laoshd:"l08",laostars:"l09",laounion:"lk",laosasean:"l11",laounionvip:"l12",laosvip:"l13",laostarsvip:"l14",laoredcross:"l15",
+"dowjones-vip":"jv","nikkei-vip-morning":"nv","szse-vip-morning":"cn","hsi-vip-morning":"hv","twse-vip":"tv","ktop30-vip":"kv","nikkei-vip-afternoon":"nw","szse-vip-afternoon":"cv","hsi-vip-afternoon":"hw","sgx-vip":"sv","england-vip":"uv","germany-vip":"dv","russia-vip":"rv",euluckynumber:"eu"};
+const JK_F4=new Set(["hm","h09","hn"]);// หวยที่เก็บเลขชุด 4 ตัว (4 ตัวท้ายของผล 5 หลัก)
+(function(){if(!/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))return;const btn=document.createElement('button');btn.type='button';btn.id='jkRefresh';btn.textContent='🔄 ดึงผลวันนี้';const anchor=document.getElementById('dbClosed');if(anchor)anchor.after(btn);
+const P=document.getElementById('jkPanel'),B=document.getElementById('jkBody'),nm=k=>{const o=[...document.getElementById('lot').options].find(o=>o.value===k);return o?o.text:k},esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+document.getElementById('jkClose').onclick=()=>P.style.display='none';
+const api=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json','x-jk':'1'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j});
+btn.onclick=async()=>{const date=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}),known={},last={};
+for(const [s,k] of Object.entries(JK_SLUG)){if(!LOT[k])continue;const R=rowsOf(k),y=R[R.length-1];known[s]=y?y.t+'-'+y.l:'';last[k]=y}
+P.style.display='flex';B.innerHTML='กำลังเปิดหน้าเว็บแบบซ่อนและอ่านผล… (ประมาณ 10–40 วินาที)';btn.disabled=true;
+try{const {items}=await api('/api/fetch',{date,known});const nw=items.filter(x=>x.status==='new'),old=items.filter(x=>x.status==='old').length,wait=items.filter(x=>x.status==='wait'),bad=items.filter(x=>x.status==='nodate');
+const rows=nw.map(x=>{const k=JK_SLUG[x.slug],y=last[k],fix=y&&y.d===date,f=JK_F4.has(k)&&x.full&&x.full.length>=4?x.full.slice(-4):'';return{k,date,t:x.top,l:x.low,f,fix,old:fix?y.t+'-'+y.l:'',name:nm(k)}}).sort((a,b)=>lotOrd(a.k)-lotOrd(b.k));
+window._jkRows=rows;
+B.innerHTML=(rows.length?`<div style="margin-bottom:6px">ผลใหม่ของวันที่ <b>${date}</b> — เลือกแล้วกดบันทึก</div><table style="width:100%">${rows.map((r,i)=>`<tr><td><input type="checkbox" data-i="${i}" checked></td><td>${esc(r.name)}</td><td><b>${r.t}-${r.l}</b>${r.f?' · 4 ตัว '+r.f:''}</td><td>${r.fix?'<span class="bad">แก้ผลเดิม '+r.old+'</span>':''}</td></tr>`).join('')}</table><div class="row" style="margin-top:10px;gap:8px"><button type="button" id="jkSave">💾 บันทึกที่เลือก</button></div>`:'<div>ยังไม่มีผลใหม่ที่ยังไม่ได้บันทึก</div>')
++`<div class="mu" style="margin-top:10px">มีแล้ว ${old} หวย · ยังไม่ออก ${wait.length} หวย${bad.length?' · ยืนยันวันที่ไม่ได้ '+bad.length+' หวย ('+bad.map(x=>esc(x.name)).join(', ')+')':''}</div><div class="mu">หวยที่เว็บนี้ไม่มี (สิงคโปร์ ไทย อินเดีย มาเลย์ อียิปต์ อังกฤษ เยอรมัน ลาวพัฒนา ออมสิน รัฐบาล ธกส.) ยังต้องส่งผลเอง</div>`;
+const sv=document.getElementById('jkSave');if(sv)sv.onclick=async()=>{const sel=[...B.querySelectorAll('input[data-i]:checked')].map(c=>rows[+c.dataset.i]).map(r=>({code:r.k,date:r.date,t:r.t,l:r.l,f:r.f||undefined}));if(!sel.length)return;sv.disabled=true;sv.textContent='กำลังบันทึก…';
+try{const j=await api('/api/save',{rows:sel});jkDone(B,'บันทึกแล้ว ',j)}catch(e){B.innerHTML+='<div class="bad">บันทึกไม่สำเร็จ: '+esc(e.message)+'</div>';sv.disabled=false}}}
+catch(e){B.innerHTML='<span class="bad">ดึงผลไม่สำเร็จ: '+esc(e.message)+'</span><div class="mu">ตรวจว่าเปิดหน้านี้ผ่าน serve.js (127.0.0.1:5330) และเชื่อมต่ออินเทอร์เน็ตอยู่</div>'}
+finally{btn.disabled=false}}})();
+</script>
+<script>
+// ===== วางข้อความสรุปผลรายวัน / แจ้งเลขปิดรับ → ตรวจ → บันทึก (ไม่ทับผลที่มีอยู่แล้ว) =====
+const JK_NORM=s=>String(s).toLowerCase().replace(/[​-‏⁠️]/g,'').replace(/[^฀-๿a-z0-9]/g,'');
+const JK_ALIAS=(()=>{const A={};[...document.getElementById('lot').options].forEach(o=>A[JK_NORM(o.text)]=o.value);
+Object.entries({dj:'ดาวโจนส์',nk:'นิเคอิเช้า|นิคเคอิเช้า',cs:'จีนเช้า',hs:'ฮั่งเส็งเช้า',tw:'ไต้หวัน',np:'นิเคอิบ่าย|นิคเคอิบ่าย',kr:'เกาหลี',cp:'จีนบ่าย',hp:'ฮั่งเส็งบ่าย',sg:'สิงคโปร์',te:'ไทยปิดเย็น|ไทยเย็น',ind:'อินเดีย',my:'มาเลย์|มาเลเซีย',eg:'อียิปต์',uk:'อังกฤษ',de:'เยอรมัน',ru:'รัสเซีย',
+jv:'ดาวโจนส์vip',nv:'นิคเคอิvipเช้า|นิเคอิvipเช้า|นิเคอิเช้าvip',cn:'จีนvipเช้า|จีนเช้าvip',hv:'ฮั่งเส็งvipเช้า|ฮั่งเส็งเช้าvip',tv:'ไต้หวันvip',kv:'เกาหลีvip',nw:'นิบ่ายvip|นิเคอิบ่ายvip|นิคเคอิvipบ่าย',cv:'จีนบ่ายvip|จีนvipบ่าย',hw:'ฮั่งบ่ายvip|ฮั่งเส็งบ่ายvip|ฮั่งเส็งvipบ่าย',sv:'สิงคโปร์vip|สิงค์โปร์vip',uv:'อังกฤษvip',dv:'เยอรมันvip',rv:'รัสเซียvip',
+l01:'ลาวประตูชัย|ประตูชัย',l02:'ลาวสันติภาพ|สันติภาพ',l03:'ประชาชนลาว',l05:'ลาวเช้า',l04:'ลาวextra',h01:'ฮานอยเช้า',l06:'ลาวพัฒนาเช้า',h02:'ฮานอยอาเซียน|นอยอาเซียน',ls:'ลาวtv|ลาวทีวี',h03:'ฮานอยhd',l07:'ลาวพิเศษ',h04:'ฮานอยสตาร์',l08:'ลาวhd',h05:'ฮานอยtv|ฮานอยทีวี',l09:'ลาวสตาร์',h07:'ฮานอยเฉพาะกิจ',h06:'ฮานอยกาชาด',h09:'ฮานอยพิเศษ',h08:'ฮานอยสามัคคี',hm:'ฮานอยปกติ',h10:'เวียดนามปกติ',hn:'ฮานอยvip',hd:'ฮานอยพัฒนา',h11:'เวียดนามvip',lp:'ลาวพัฒนา',lk:'ลาวสามัคคี',l11:'ลาวอาเซียน',h12:'ฮานอย4d',l12:'ลาวสามัคคีvip',l13:'ลาวvip',l14:'ลาวสตาร์vip',h13:'ฮานอยextra',h14:'ฮานอยดึก',l15:'ลาวกาชาด',eu:'หวยยูโร|ยูโร',gsb:'ออมสิน',gov:'รัฐบาล|รัฐบาลไทย|หวยรัฐบาล',bk:'ธกส|ธ.ก.ส.'}).forEach(([k,v])=>v.split('|').forEach(n=>A[JK_NORM(n)]=k));return A})();
+const JK_PREV1=new Set(['dj','jv']);// สรุปผลวันที่ D: ดาวโจนส์/ดาวโจนส์ VIP คือผลของวันที่ D−1
+const JK_MON={'มค':1,'กพ':2,'มีค':3,'เมย':4,'พค':5,'มิย':6,'กค':7,'สค':8,'กย':9,'ตค':10,'พย':11,'ธค':12,'มกราคม':1,'กุมภาพันธ์':2,'มีนาคม':3,'เมษายน':4,'พฤษภาคม':5,'มิถุนายน':6,'กรกฎาคม':7,'สิงหาคม':8,'กันยายน':9,'ตุลาคม':10,'พฤศจิกายน':11,'ธันวาคม':12};
+function jkDate(line){const m=line.match(/(\d{1,2})\s*(ม\.?ค|ก\.?พ|มี\.?ค|เม\.?ย|พ\.?ค|มิ\.?ย|ก\.?ค|ส\.?ค|ก\.?ย|ต\.?ค|พ\.?ย|ธ\.?ค|มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\.?\s*(\d{2,4})/);if(!m)return null;const mo=JK_MON[m[2].replace(/\./g,'')];let y=+m[3];if(y<100)y+=2500;if(y>2400)y-=543;return y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0')}
+const jkShift=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+// เปิดในคอม (127.0.0.1) หรือบนเว็บออนไลน์
+const JK_LOCAL=/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
+// หลังบันทึก: ในคอมโหลดหน้าใหม่ทันที · บนเว็บรอให้ Cloudflare อัปเดตหน้า (ประมาณ 1–2 นาที) แล้วค่อยโหลดใหม่
+function jkDone(el,label,j){const n=(j.saved||[]).length;
+ if(!j.online){const warn=j.sync&&j.sync!=='pushed'&&j.sync!=='local'?'<div class="bad">'+j.sync+'</div>':'';el.innerHTML=label+n+' หวย'+(j.sync==='pushed'?' · ส่งขึ้นออนไลน์แล้ว':'')+' · กำลังโหลดหน้าใหม่…'+warn;setTimeout(()=>location.reload(),warn?4000:600);return}
+ if(!n){el.innerHTML='ไม่มีข้อมูลใหม่ให้บันทึก';return}
+ el.innerHTML=label+n+' หวย ✅ บันทึกออนไลน์แล้ว · รอหน้าเว็บอัปเดต (ประมาณ 1–2 นาที) <span id="jkWait">…</span>';
+ const t0=Date.now(),url=location.pathname+'?jk='+t0,tag=r=>r.headers.get('etag')||r.headers.get('last-modified')||'';
+ fetch(url,{method:'HEAD',cache:'no-store'}).then(r=>{const old=tag(r);const tick=()=>{const s=Math.round((Date.now()-t0)/1000),w=document.getElementById('jkWait');if(w)w.textContent=s+' วินาที';if(s>240){if(w)w.innerHTML='ยังไม่อัปเดต ลองกด F5 อีกครั้งในอีกสักครู่';return}fetch(location.pathname+'?jk='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r2=>{const t=tag(r2);if(old&&t&&t!==old)location.reload();else setTimeout(tick,10000)}).catch(()=>setTimeout(tick,10000))};setTimeout(tick,10000)}).catch(()=>{})}
+function jkParse(text){text=String(text).normalize("NFKC");const L=text.split(/\r?\n/),res=[],cl=[],unk=[];let date=null;const CLW=/^(.*?[\u0E00-\u0E7Fa-zA-Z])\s+((?:(?:บน|ล่าง)\s*)?\d{2}(?:[\s,]+(?:(?:บน|ล่าง)\s*)?\d{2})*)\s*$/;const closed=/::/.test(text)||(!/\d{3}\s*-\s*\d{2}\s*(=|\s+\S)/.test(text)&&L.some(x=>/(บน|ล่าง)\s*\d{2}/.test(x)&&CLW.test(x.trim())));
+for(const raw of L){const line=raw.trim();if(!line)continue;const d=jkDate(line);if(d&&!/::|=/.test(line)){date=d;continue}
+if(closed){let m=line.match(/^(.*?)::\s*([\dบล\s]+)$/);if(!m){m=line.match(CLW);if(m)m[2]=m[2].replace(/บน/g,"บ ").replace(/ล่าง/g,"ล ").replace(/[,\s]+/g," ")}if(!m)continue;const name=m[1].replace(/^[^฀-๿a-zA-Z0-9]+/,'').replace(/^[A-Za-z]{2}\s+(?=[฀-๿])/,'').trim(),k=JK_ALIAS[JK_NORM(name)];const v=m[2].trim().replace(/\s+/g,' ');if(!k||!LOT[k]){unk.push(name);continue}cl.push({k,name,v,date})}
+else{const m=line.match(/(\d{3})\s*-\s*(\d{2})\s*=\s*(.+)$/)||(()=>{const z=line.match(/^(\d{3})\s*-\s*(\d{2})\s+[^\u0E00-\u0E7Fa-zA-Z]*([\u0E00-\u0E7Fa-zA-Z].*)$/);return z})();if(!m){if(/งดออกผล/.test(line))unk.push(line.replace(/^[^฀-๿]+/,'')+'');continue}const name=m[3].trim(),k=JK_ALIAS[JK_NORM(name)];if(!k||!LOT[k]){unk.push(name);continue}if(!date)continue;res.push({k,name,t:m[1],l:m[2],date:JK_PREV1.has(k)?jkShift(date,-1):date})}}
+return{closed,res,cl,unk,date}}
+(function(){const btn=document.createElement('button');btn.type='button';btn.id='jkPaste';btn.textContent='📋 วางผล/เลขปิด';const a=document.getElementById('jkRefresh')||document.getElementById('dbClosed');if(a)a.after(btn);
+const P=document.getElementById('jkPanel'),B=document.getElementById('jkBody'),H=P.querySelector('h2'),esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const api=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json','x-jk':'1'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j});
+btn.onclick=()=>{H.textContent='📋 วางสรุปผลรายวัน หรือ แจ้งเลขปิดรับ';P.style.display='flex';
+B.innerHTML='<textarea id="jkText" rows="10" style="width:100%;font:inherit" placeholder="วางข้อความทั้งก้อนที่นี่ (สรุปผลรายวัน หรือ แจ้งเลขปิดรับ)"></textarea><div class="row" style="margin-top:8px"><button type="button" id="jkRead">🔍 อ่านข้อความ</button></div><div id="jkOut" style="margin-top:10px"></div>';
+document.getElementById('jkRead').onclick=()=>{const p=jkParse(document.getElementById('jkText').value),O=document.getElementById('jkOut');window._jkP=p;
+const unk=p.unk.length?`<div class="mu" style="margin-top:8px">ไม่มีในแอป (ข้าม) ${p.unk.length}: ${p.unk.map(esc).join(', ')}</div>`:'';
+if(p.closed){const d=p.date||new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);if(!p.date)p.cl.forEach(c=>c.date=d);const ex=(CLOSED[d]||{});const R=p.cl.map(c=>({...c,have:ex[c.k]||''}));const nw=R.filter(r=>!r.have);
+O.innerHTML=`<div>เลขปิดวันที่ <b>${d}</b> · ใหม่ ${nw.length} · มีแล้ว ${R.length-nw.length} (ไม่ทับของเดิม)</div><table style="width:100%">${R.map((r,i)=>`<tr><td>${r.have?'':'<input type="checkbox" data-c="'+i+'" checked>'}</td><td>${esc(nm2(r.k))}</td><td><b>${esc(r.v)}</b></td><td class="mu">${r.have?'มีแล้ว: '+esc(r.have):''}</td></tr>`).join('')}</table>${nw.length?'<button type="button" id="jkSaveC" style="margin-top:8px">💾 บันทึกเลขปิดที่เลือก</button>':''}${unk}`;
+const s=document.getElementById('jkSaveC');if(s)s.onclick=async()=>{const items={};O.querySelectorAll('input[data-c]:checked').forEach(c=>{const r=R[+c.dataset.c];items[r.k]=r.v});s.disabled=true;try{const j=await api('/api/saveClosed',{date:d,items});jkDone(O,'บันทึกเลขปิดแล้ว ',j)}catch(e){O.innerHTML+='<div class="bad">บันทึกไม่สำเร็จ: '+esc(e.message)+'</div>';s.disabled=false}}}
+else{if(!p.res.length){O.innerHTML='<span class="bad">ไม่พบผลในรูปแบบ 123-45 = ชื่อหวย</span>'+unk;return}
+const R=p.res.map(r=>{const y=rowsOf(r.k).find(x=>x.d===r.date);return{...r,st:!y?'new':(y.t===r.t&&y.l===r.l?'same':'diff'),old:y?y.t+'-'+y.l:''}}).sort((a,b)=>lotOrd(a.k)-lotOrd(b.k)||(a.date<b.date?-1:1));
+const n=s=>R.filter(r=>r.st===s).length;
+O.innerHTML=`<div>ใหม่ ${n('new')} · ตรงกับที่มีแล้ว ${n('same')} · <span class="bad">ไม่ตรงกับที่มีแล้ว ${n('diff')}</span> (ไม่ติ๊กให้ ถ้าจะแก้ให้ติ๊กเอง)</div><table style="width:100%">${R.filter(r=>r.st!=='same').map(r=>`<tr><td><input type="checkbox" data-r="${R.indexOf(r)}" ${r.st==='new'?'checked':''}></td><td>${esc(nm2(r.k))}</td><td>${r.date}</td><td><b>${r.t}-${r.l}</b></td><td>${r.st==='diff'?'<span class="bad">ในแอป: '+r.old+'</span>':''}</td></tr>`).join('')}</table>${R.some(r=>r.st!=='same')?'<button type="button" id="jkSaveR" style="margin-top:8px">💾 บันทึกที่เลือก</button>':''}${unk}`;
+const s=document.getElementById('jkSaveR');if(s)s.onclick=async()=>{const rows=[...O.querySelectorAll('input[data-r]:checked')].map(c=>R[+c.dataset.r]).map(r=>({code:r.k,date:r.date,t:r.t,l:r.l}));if(!rows.length)return;s.disabled=true;try{const j=await api('/api/save',{rows});jkDone(O,'บันทึกแล้ว ',j)}catch(e){O.innerHTML+='<div class="bad">บันทึกไม่สำเร็จ: '+esc(e.message)+'</div>';s.disabled=false}}}}};
+const nm2=k=>{const o=[...document.getElementById('lot').options].find(o=>o.value===k);return o?o.text:k};
+const rf=document.getElementById('jkRefresh');if(rf)rf.addEventListener('click',()=>H.textContent='🔄 ผลจาก exphuay.com',true)})();
+</script>
+</body></html>
