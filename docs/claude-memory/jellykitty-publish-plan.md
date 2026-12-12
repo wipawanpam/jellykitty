@@ -1,25 +1,31 @@
 ---
 name: jellykitty-publish-plan
-description: JellyKitty sharing plan (decided 2026-12-10) — local entry + publish to a private repo later; not until the formula settles
+description: "JellyKitty is in private GitHub repo wipawanpam/jellykitty (pushed 2026-12-12); hosting via Cloudflare Pages + Access, set up by the user"
 metadata:
   node_type: memory
   type: project
-  originSessionId: 6033d1b9-dd32-41b5-8931-4d708456e14a
-  modified: 2026-12-10T09:19:06.322Z
+  originSessionId: dd103948-3c2c-416d-881f-b5117ecbd695
+  modified: 2026-12-12T10:23:30.622Z
 ---
 
-On 2026-12-10 the user chose "option 2" for letting other people use JellyKitty.
+On 2026-12-12 the user asked to put JellyKitty online (mobile too, with result entry on mobile) and to move everything to their personal accounts.
 
-**The plan:**
-- Each morning the user opens JellyKitty locally and pastes the daily result summary and the daily closed numbers into an input box, or uses the 🔄 refresh button.
-- Later, one publish button pushes to the user's own **private** repo. It must never be the team repo.
-- Other people only view the site. Access must be locked separately; Cloudflare Pages + Access was suggested.
+**Done**
+- Private repo `wipawanpam/jellykitty` on the user's personal GitHub. gh is signed in as wipawanpam. Commits use the GitHub noreply email, never the real one.
+- Layout:
+  - `site/index.html` holds the app and data; this folder is the deploy output.
+  - `lib/store.mjs` has the shared save logic.
+  - `functions/api/[[path]].js` is the Cloudflare Pages Function that commits `site/index.html` through the GitHub API. It needs the `GITHUB_TOKEN` and `GITHUB_REPO` env vars and the Cloudflare Access header.
+  - `serve.js` is the local server. It serves `site/`, runs `git pull --ff-only` before saving and commits and pushes after.
+- `CLAUDE.md` and `docs/claude-memory/` are in the repo so the user's personal Claude account gets the same rules. Chat history can't move between accounts.
 
-**Why:** the user wants others to use it, but it must stay non-public. Static hosting can't run serve.js or Edge, so fetching and saving have to stay on the local machine.
+**Hosting choice:** the user wanted free GitHub. Free GitHub Pages can't serve a private repo, so the user chose GitHub private + Cloudflare Pages with Access locked to their email.
 
 **How to apply:**
-- Build the paste box first. The user will send a sample of their daily summary and closed-number text so the parser matches it.
-- Do NOT deploy or push anywhere until the user says the formula is stable and explicitly asks.
-- Confirm again before publishing.
+- Never make the repo public or put it in a team repo.
+- After editing `site/index.html` locally, commit and push only if the user wants it online. The app's own save buttons already push.
+- Edit paths now point at `site/index.html`, not `index.html`.
 
 Related: [[jellykitty-formula-updates]].
+
+**Update 2026-12-12 (later):** Cloudflare created a Worker, not Pages, so the repo now has `wrangler.jsonc` + `src/worker.js` (serves only `site/`). Live at https://jellykitty29.wipawan-wpb.workers.dev. The user found Cloudflare Access too hard and chose "share by link": viewing is open to anyone with the link, saving needs a save PIN (`SAVE_PIN` secret, stored per device in localStorage `jkPin`) plus a `GITHUB_TOKEN` secret. The user rejected Access, and a public GitHub repo was advised against (it would expose the notes and history).
