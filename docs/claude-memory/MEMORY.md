@@ -1,5 +1,5 @@
 - [Preview storage isolation](preview-storage-isolation.md) — never clear/reload the user's preview tab storage; test on 127.0.0.1 origin
-- [JellyKitty publish plan](jellykitty-publish-plan.md) — private repo wipawanpam/jellykitty; live Worker jellykitty29.wipawan-wpb.workers.dev, view by link, save with PIN
+- [JellyKitty publish plan](jellykitty-publish-plan.md) — private repo wipawanpam/jellykitty; live Worker jellykitty29.wipawan-wpb.workers.dev, view-only by link; results entered on the computer auto-push
 - [JellyKitty formula updates](jellykitty-formula-updates.md) — re-check formula after each missed result; change only on significant evidence
 - [JellyKitty hit rules](jellykitty-hit-rules.md) — win hit = 2-digit pair of distinct win digits only; rut on 2 digits only
 - [JellyKitty played lotteries](jellykitty-played-lotteries.md) — the 46 codes the user plays + price schemes A/B for profit what-ifs

@@ -29,3 +29,5 @@ On 2026-12-12 the user asked to put JellyKitty online (mobile too, with result e
 Related: [[jellykitty-formula-updates]].
 
 **Update 2026-12-12 (later):** Cloudflare created a Worker, not Pages, so the repo now has `wrangler.jsonc` + `src/worker.js` (serves only `site/`). Live at https://jellykitty29.wipawan-wpb.workers.dev. The user found Cloudflare Access too hard and chose "share by link": viewing is open to anyone with the link, saving needs a save PIN (`SAVE_PIN` secret, stored per device in localStorage `jkPin`) plus a `GITHUB_TOKEN` secret. The user rejected Access, and a public GitHub repo was advised against (it would expose the notes and history).
+
+**Update 2026-12-13:** the user found the Cloudflare secrets too hard and chose "enter results on the computer only". Online is view-only: the 📋 paste and 🔄 fetch buttons are hidden off 127.0.0.1. Local saves push to GitHub and the live site updates in about 1 minute. `SAVE_PIN` and `GITHUB_TOKEN` are not set; the PIN code stays in place for later if the user wants phone entry.

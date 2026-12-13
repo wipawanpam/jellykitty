@@ -3,7 +3,7 @@
 JellyKitty is a private lottery-statistics web app. It is one page, `site/index.html`, and all of its data lives inside that page.
 
 - **On the computer:** `node serve.js` runs it at http://127.0.0.1:5330.
-- **Online:** a Cloudflare Worker (`wrangler.jsonc`, `src/worker.js`) serves only `site/` at https://jellykitty29.wipawan-wpb.workers.dev. Anyone with the link can view it; saving needs the save PIN (`SAVE_PIN` secret) or Cloudflare Access.
+- **Online:** a Cloudflare Worker (`wrangler.jsonc`, `src/worker.js`) serves only `site/` at https://jellykitty29.wipawan-wpb.workers.dev. It is view-only by link (paste and fetch buttons are hidden online). Results are entered on the computer, and serve.js pushes them. Online saving code (needs `SAVE_PIN` + `GITHUB_TOKEN` secrets) exists but is not set up.
 - **Saving online:** `functions/api/[[path]].js` commits `site/index.html` to the private GitHub repo.
 
 Background notes from earlier sessions are in `docs/claude-memory/`. Read `MEMORY.md` there first.
