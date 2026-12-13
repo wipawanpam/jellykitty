@@ -2778,7 +2778,7 @@ for(const raw of L){const line=raw.trim();if(!line)continue;const d=jkDate(line)
 if(closed){let m=line.match(/^(.*?)::\s*([\dบล\s]+)$/);if(!m){m=line.match(CLW);if(m)m[2]=m[2].replace(/บน/g,"บ ").replace(/ล่าง/g,"ล ").replace(/[,\s]+/g," ")}if(!m)continue;const name=m[1].replace(/^[^฀-๿a-zA-Z0-9]+/,'').replace(/^[A-Za-z]{2}\s+(?=[฀-๿])/,'').trim(),k=JK_ALIAS[JK_NORM(name)];const v=m[2].trim().replace(/\s+/g,' ');if(!k||!LOT[k]){unk.push(name);continue}cl.push({k,name,v,date})}
 else{const m=line.match(/(\d{3})\s*-\s*(\d{2})\s*=\s*(.+)$/)||(()=>{const z=line.match(/^(\d{3})\s*-\s*(\d{2})\s+[^\u0E00-\u0E7Fa-zA-Z]*([\u0E00-\u0E7Fa-zA-Z].*)$/);return z})();if(!m){if(/งดออกผล/.test(line))unk.push(line.replace(/^[^฀-๿]+/,'')+'');continue}const name=m[3].trim(),k=JK_ALIAS[JK_NORM(name)];if(!k||!LOT[k]){unk.push(name);continue}if(!date)continue;res.push({k,name,t:m[1],l:m[2],date:JK_PREV1.has(k)?jkShift(date,-1):date})}}
 return{closed,res,cl,unk,date}}
-(function(){const btn=document.createElement('button');btn.type='button';btn.id='jkPaste';btn.textContent='📋 วางผล/เลขปิด';const a=document.getElementById('jkRefresh')||document.getElementById('dbClosed');if(a)a.after(btn);
+(function(){if(!JK_LOCAL)return;const btn=document.createElement('button');btn.type='button';btn.id='jkPaste';btn.textContent='📋 วางผล/เลขปิด';const a=document.getElementById('jkRefresh')||document.getElementById('dbClosed');if(a)a.after(btn);
 const P=document.getElementById('jkPanel'),B=document.getElementById('jkBody'),H=P.querySelector('h2'),esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 const api=(u,b)=>jkApi(u,b);
 btn.onclick=()=>{H.textContent='📋 วางสรุปผลรายวัน หรือ แจ้งเลขปิดรับ';P.style.display='flex';
