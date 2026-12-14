@@ -68,7 +68,7 @@ tr:hover td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
 <h1>Jelly<em>Kitty</em></h1>
 <div class="card" id="dash"><div class="row" style="gap:8px;flex-wrap:wrap"><b>หมวด:</b><button class="p" id="dbDay" type="button">📊 สรุปผลประจำวัน</button><button id="dbAna" type="button">🧮 การคำนวณ</button><button id="dbCalc" type="button">🎯 ทำนายเลขปิด</button><button id="dbClosed" type="button">🚫 เลขปิด</button><button id="dbDbl" type="button">👯 เบิ้ล</button><button id="dbPw" type="button">📅 กำลังวัน</button><button id="dbGo" type="button">🧭 วันนี้ไปไหนดี ?</button><span class="mu">วันที่</span><select id="dbDate"></select><select id="dbPer" title="ช่วงเวลาของสรุปเลขปิด"><option value="d">รายวัน</option><option value="w">รายสัปดาห์</option><option value="m">รายเดือน</option></select><button id="dbHide" type="button" title="ซ่อน/แสดง">▾</button></div><div id="dbOut" style="margin-top:10px"></div></div>
 <div id="anaWrap" hidden><div class="card"><div class="row">
-<b>หวย:</b><input id="lotq" type="search" size="12" placeholder="🔍 ค้นหาหวย…" autocomplete="off" aria-label="ค้นหาชื่อหวย"> <select id="lot"><option value="nk">หุ้นนิเคอิเช้า</option><option value="cn">หวยจีน VIP เช้า</option><option value="cs">หุ้นจีนเช้า</option><option value="hs">หุ้นฮั่งเส็งเช้า</option><option value="ls">ลาวทีวี</option><option value="hv">ฮั่งเส็ง VIP เช้า</option><option value="tw">หุ้นไต้หวัน</option><option value="kr">หุ้นเกาหลี</option><option value="np">หุ้นนิเคอิบ่าย</option><option value="cp">หุ้นจีนบ่าย</option><option value="hp">หุ้นฮั่งเส็งบ่าย</option><option value="cv">หวยจีน VIP บ่าย</option><option value="sg">หุ้นสิงคโปร์</option><option value="hw">ฮั่งเส็ง VIP บ่าย</option><option value="hn">ฮานอย VIP</option><option value="hd">ฮานอยพัฒนา</option><option value="hm">ฮานอยปกติ</option><option value="lp">ลาวพัฒนา</option><option value="lk">ลาวสามัคคี</option><option value="te">หุ้นไทยเย็น</option><option value="ind">หุ้นอินเดีย</option><option value="eg">หุ้นอียิปต์</option><option value="uk">หุ้นอังกฤษ</option><option value="de">หุ้นเยอรมัน</option><option value="ru">หุ้นรัสเซีย</option><option value="dj">หุ้นดาวโจนส์</option><option value="nv">นิเคอิ VIP เช้า</option><option value="tv">ไต้หวัน VIP</option><option value="kv">เกาหลี VIP</option><option value="nw">นิเคอิ VIP บ่าย</option><option value="sv">สิงคโปร์ VIP</option><option value="uv">อังกฤษ VIP</option><option value="dv">เยอรมัน VIP</option><option value="rv">รัสเซีย VIP</option><option value="xdj">ดาวโจนส์ VVIP</option><option value="xsp">S&P500 VVIP</option><option value="xnq">แนสแด็ก100 VVIP</option><option value="xnk">นิเคอิ VVIP เช้า</option><option value="xcn">จีน VVIP เช้า</option><option value="xhs">ฮั่งเส็ง VVIP เช้า</option><option value="xtw">ไต้หวัน VVIP เช้า</option><option value="xnp">นิเคอิ VVIP บ่าย</option><option value="xcp">จีน VVIP บ่าย</option><option value="xhp">ฮั่งเส็ง VVIP บ่าย</option><option value="xtp">ไต้หวัน VVIP บ่าย</option><option value="xuk">อังกฤษ VVIP</option><option value="xde">เยอรมัน VVIP</option><option value="xru">รัสเซีย VVIP</option><option value="wdj">ดาวโจนส์ VISA</option><option value="wsl">ลาวสาละวัน VISA</option><option value="wlb">ลาวหลวงพระบาง VISA</option><option value="wvt">ลาวเวียงจันทน์ VISA</option><option value="wlo">ลาว VISA</option><option value="wnk">นิเคอิ VISA เช้า</option><option value="wcn">จีน VISA เช้า</option><option value="whs">ฮั่งเส็ง VISA เช้า</option><option value="whk">ฮ่องกง VISA</option><option value="wnp">นิเคอิ VISA บ่าย</option><option value="wcp">จีน VISA บ่าย</option><option value="whp">ฮั่งเส็ง VISA บ่าย</option><option value="whn">ฮานอย VISA</option><option value="wuk">อังกฤษ VISA</option><option value="wde">เยอรมัน VISA</option><option value="wru">รัสเซีย VISA</option><option value="jv">ดาวโจนส์ VIP</option><option value="l01">ลาวประตูชัย</option><option value="l02">ลาวสันติภาพ</option><option value="l03">ประชาชนลาว</option><option value="lpk">ลาวปากเซ</option><option value="lps">ลาวประตูชัยพิเศษ</option><option value="lcp">ลาวจำปาศักดิ์ V</option><option value="lpg">ลาวพงสาลี</option><option value="lss">ลาวสันติภาพพิเศษ</option><option value="l04">ลาว Extra</option><option value="lsv">ลาวสะหวันนะเขต</option><option value="lsw">ลาวสะหวันนะเขต V</option><option value="lcs">ลาวไชยสมบูรณ์</option><option value="lvv">ลาว VVIP</option><option value="lpv">ลาวหลวงพระบาง V</option><option value="vtv">ลาวเวียงจันทร์ V</option><option value="lsa">ลาวเช้า V</option><option value="lnt">ลาวหลวงน้ำท่า</option><option value="l05">ลาวเช้า</option><option value="l06">ลาวพัฒนาเช้า</option><option value="l07">ลาวพิเศษ</option><option value="l08">ลาว HD</option><option value="l09">ลาวสตาร์</option><option value="l11">ลาวอาเซียน</option><option value="l12">ลาวสามัคคี VIP</option><option value="l13">ลาว VIP</option><option value="l14">ลาวสตาร์ VIP</option><option value="l15">ลาวกาชาด</option><option value="h01">ฮานอยเช้า</option><option value="h02">ฮานอยอาเซียน</option><option value="h03">ฮานอย HD</option><option value="h04">ฮานอยสตาร์</option><option value="h05">ฮานอยทีวี</option><option value="h06">ฮานอยกาชาด</option><option value="h07">ฮานอยเฉพาะกิจ</option><option value="h08">ฮานอยสามัคคี</option><option value="h09">ฮานอยพิเศษ</option><option value="h10">เวียดนามปกติ ออนไลน์</option><option value="h11">เวียดนาม VIP ออนไลน์</option><option value="h12">ฮานอย 4D</option><option value="h13">ฮานอย Extra</option><option value="h14">ฮานอยดึก</option><option value="dnv">ดานัง V</option><option value="hgv">ฮองอันห์ยาลาย V</option><option value="my">มาเลเซีย</option><option value="eu">ยูโร</option><option value="bk">ธ.ก.ส.</option><option value="gsb">ออมสิน</option><option value="gov">รัฐบาลไทย</option></select>
+<b>หวย:</b><input id="lotq" type="search" size="12" placeholder="🔍 ค้นหาหวย…" autocomplete="off" aria-label="ค้นหาชื่อหวย"> <select id="lot"><option value="nk">หุ้นนิเคอิเช้า</option><option value="cn">หวยจีน VIP เช้า</option><option value="cs">หุ้นจีนเช้า</option><option value="hs">หุ้นฮั่งเส็งเช้า</option><option value="ls">ลาวทีวี</option><option value="hv">ฮั่งเส็ง VIP เช้า</option><option value="tw">หุ้นไต้หวัน</option><option value="kr">หุ้นเกาหลี</option><option value="np">หุ้นนิเคอิบ่าย</option><option value="cp">หุ้นจีนบ่าย</option><option value="hp">หุ้นฮั่งเส็งบ่าย</option><option value="cv">หวยจีน VIP บ่าย</option><option value="sg">หุ้นสิงคโปร์</option><option value="hw">ฮั่งเส็ง VIP บ่าย</option><option value="hn">ฮานอย VIP</option><option value="hd">ฮานอยพัฒนา</option><option value="hm">ฮานอยปกติ</option><option value="lp">ลาวพัฒนา</option><option value="lk">ลาวสามัคคี</option><option value="te">หุ้นไทยเย็น</option><option value="ind">หุ้นอินเดีย</option><option value="eg">หุ้นอียิปต์</option><option value="uk">หุ้นอังกฤษ</option><option value="de">หุ้นเยอรมัน</option><option value="ru">หุ้นรัสเซีย</option><option value="dj">หุ้นดาวโจนส์</option><option value="nv">นิเคอิ VIP เช้า</option><option value="tv">ไต้หวัน VIP</option><option value="kv">เกาหลี VIP</option><option value="nw">นิเคอิ VIP บ่าย</option><option value="sv">สิงคโปร์ VIP</option><option value="uv">อังกฤษ VIP</option><option value="dv">เยอรมัน VIP</option><option value="rv">รัสเซีย VIP</option><option value="xdj">ดาวโจนส์ VVIP</option><option value="xsp">S&P500 VVIP</option><option value="xnq">แนสแด็ก100 VVIP</option><option value="xnk">นิเคอิ VVIP เช้า</option><option value="xcn">จีน VVIP เช้า</option><option value="xhs">ฮั่งเส็ง VVIP เช้า</option><option value="xtw">ไต้หวัน VVIP เช้า</option><option value="xnp">นิเคอิ VVIP บ่าย</option><option value="xcp">จีน VVIP บ่าย</option><option value="xhp">ฮั่งเส็ง VVIP บ่าย</option><option value="xtp">ไต้หวัน VVIP บ่าย</option><option value="xuk">อังกฤษ VVIP</option><option value="xde">เยอรมัน VVIP</option><option value="xru">รัสเซีย VVIP</option><option value="wdj">ดาวโจนส์ VISA</option><option value="wsl">ลาวสาละวัน VISA</option><option value="wlb">ลาวหลวงพระบาง VISA</option><option value="wvt">ลาวเวียงจันทน์ VISA</option><option value="wlo">ลาว VISA</option><option value="wnk">นิเคอิ VISA เช้า</option><option value="wcn">จีน VISA เช้า</option><option value="whs">ฮั่งเส็ง VISA เช้า</option><option value="whk">ฮ่องกง VISA</option><option value="wnp">นิเคอิ VISA บ่าย</option><option value="wcp">จีน VISA บ่าย</option><option value="whp">ฮั่งเส็ง VISA บ่าย</option><option value="whn">ฮานอย VISA</option><option value="wuk">อังกฤษ VISA</option><option value="wde">เยอรมัน VISA</option><option value="wru">รัสเซีย VISA</option><option value="jv">ดาวโจนส์ VIP</option><option value="djs">ดาวโจนส์สตาร์</option><option value="l01">ลาวประตูชัย</option><option value="l02">ลาวสันติภาพ</option><option value="l03">ประชาชนลาว</option><option value="lpk">ลาวปากเซ</option><option value="lps">ลาวประตูชัยพิเศษ</option><option value="lcp">ลาวจำปาศักดิ์ V</option><option value="lpg">ลาวพงสาลี</option><option value="lss">ลาวสันติภาพพิเศษ</option><option value="l04">ลาว Extra</option><option value="lsv">ลาวสะหวันนะเขต</option><option value="lsw">ลาวสะหวันนะเขต V</option><option value="lcs">ลาวไชยสมบูรณ์</option><option value="lvv">ลาว VVIP</option><option value="lpv">ลาวหลวงพระบาง V</option><option value="vtv">ลาวเวียงจันทร์ V</option><option value="lsa">ลาวเช้า V</option><option value="lnt">ลาวหลวงน้ำท่า</option><option value="l05">ลาวเช้า</option><option value="l06">ลาวพัฒนาเช้า</option><option value="l07">ลาวพิเศษ</option><option value="l08">ลาว HD</option><option value="l09">ลาวสตาร์</option><option value="l11">ลาวอาเซียน</option><option value="l12">ลาวสามัคคี VIP</option><option value="l13">ลาว VIP</option><option value="l14">ลาวสตาร์ VIP</option><option value="l15">ลาวกาชาด</option><option value="h01">ฮานอยเช้า</option><option value="h02">ฮานอยอาเซียน</option><option value="h03">ฮานอย HD</option><option value="h04">ฮานอยสตาร์</option><option value="h05">ฮานอยทีวี</option><option value="h06">ฮานอยกาชาด</option><option value="h07">ฮานอยเฉพาะกิจ</option><option value="h08">ฮานอยสามัคคี</option><option value="h09">ฮานอยพิเศษ</option><option value="h10">เวียดนามปกติ ออนไลน์</option><option value="h11">เวียดนาม VIP ออนไลน์</option><option value="h12">ฮานอย 4D</option><option value="h13">ฮานอย Extra</option><option value="h14">ฮานอยดึก</option><option value="dnv">ดานัง V</option><option value="hgv">ฮองอันห์ยาลาย V</option><option value="my">มาเลเซีย</option><option value="eu">ยูโร</option><option value="bk">ธ.ก.ส.</option><option value="gsb">ออมสิน</option><option value="gov">รัฐบาลไทย</option></select>
 <a id="lotLink" class="lotlink" target="_blank" rel="noopener noreferrer" hidden>🔗 ดูผล</a> <b>ย้อนหลัง:</b><select id="per"><option>30</option><option>60</option><option>90</option><option>120</option><option value="9999">ทั้งหมดที่มี</option></select>
 <input id="pre" type="hidden" value="ค่าเริ่มต้น 30/25/20/15/10">
 <b>เลขเปิด:</b><input id="o3" value="619" size="3" maxlength="3"> - <input id="o2" value="14" size="2" maxlength="2"> <b>หรือ Open:</b><input id="op" size="12" placeholder="59722.32 +367.33 / 619-14" title="ใส่ค่าดัชนี Open (มีทศนิยม) หรือเลขเปิด 3 ตัว-2 ตัว อย่างใดอย่างหนึ่ง"> <span class="mu">K (เว้นว่าง = คำนวณเอง)</span><span class="mu">Prev.Close</span><input id="pc" size="9" placeholder="10768.18"> <input id="kk" size="2" maxlength="2"> <select id="dir"><option value="dn">Change ลง</option><option value="up">Change ขึ้น</option></select> <button class="p" id="go">วิเคราะห์</button></div><div class="mu" id="opinfo" style="margin-top:6px"></div>
@@ -77,7 +77,7 @@ tr:hover td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
 <div id="out"></div></div>
 <footer class="mu" id="src" style="margin-top:28px;padding-top:14px;border-top:1px solid var(--bd)"></footer>
 <script>
-const LOT_GROUPS={"หุ้นปกติ": ["dj","nk","cs","hs","tw","np","kr","cp","hp","sg","te","ind","my","eg","uk","de","ru","gsb","gov","bk"], "หุ้น VIP": ["jv","nv","cn","hv","tv","kv","nw","cv","hw","sv","uv","dv","rv"], "หุ้น VVIP": ["xdj","xsp","xnq","xnk","xcn","xhs","xtw","xnp","xcp","xhp","xtp","xuk","xde","xru"], "หวย VISA": ["wdj","wsl","wlb","wvt","wlo","wnk","wcn","whs","whk","wnp","wcp","whp","whn","wuk","wde","wru"], "ลาว-ฮานอย": ["dnv","hgv","lpk","lps","lcp","lpg","l01","l02","l03","lss","vtv","lsv","lnt","lsw","lcs","lvv","lpv","lsa","l05","l04","h01","l06","h02","ls","h03","l07","h04","l08","h05","l09","h07","h06","h09","h08","hm","h10","hn","hd","h11","lp","lk","l11","h12","l12","l13","l14","h13","h14","l15","eu"]};
+const LOT_GROUPS={"หุ้นปกติ": ["dj","nk","cs","hs","tw","np","kr","cp","hp","sg","te","ind","my","eg","uk","de","ru","gsb","gov","bk"], "หุ้น VIP": ["jv","djs","nv","cn","hv","tv","kv","nw","cv","hw","sv","uv","dv","rv"], "หุ้น VVIP": ["xdj","xsp","xnq","xnk","xcn","xhs","xtw","xnp","xcp","xhp","xtp","xuk","xde","xru"], "หวย VISA": ["wdj","wsl","wlb","wvt","wlo","wnk","wcn","whs","whk","wnp","wcp","whp","whn","wuk","wde","wru"], "ลาว-ฮานอย": ["dnv","hgv","lpk","lps","lcp","lpg","l01","l02","l03","lss","vtv","lsv","lnt","lsw","lcs","lvv","lpv","lsa","l05","l04","h01","l06","h02","ls","h03","l07","h04","l08","h05","l09","h07","h06","h09","h08","hm","h10","hn","hd","h11","lp","lk","l11","h12","l12","l13","l14","h13","h14","l15","eu"]};
 // ผลจริงที่ถอดจากภาพหน้า ExpHuay ที่ผู้ใช้ส่งมา (ไม่รวมวัน งดออกผล: 2026-11-23, 2026-11-03)
 const RAW=`2026-12-11 812 92
 2026-12-10 677 78
@@ -778,7 +778,7 @@ const wdOf=d=>new Date(d+'T12:00:00Z').getUTCDay(),waxOf=d=>{const t=(new Date(d
 // อีโมจิหน้าชื่อหวยในสรุปพร้อมส่ง: ธงประเทศ + อีโมจิประจำหวย (ไม่ซ้ำกัน)
 const FOUR=["lp","hm","h09","hn","my"];
 const EMO={nk:"🇯🇵🌸",np:"🇯🇵🍡",nv:"🇯🇵🐱",nw:"🇯🇵🎏",cn:"🇨🇳🐼",cs:"🇨🇳🏮",cp:"🇨🇳🥟",cv:"🇨🇳🐉",hs:"🇭🇰🌃",hp:"🇭🇰🍵",hv:"🇭🇰🐲",hw:"🇭🇰🥮",tw:"🇹🇼🧋",tv:"🇹🇼🍍",kr:"🇰🇷🫰",kv:"🇰🇷🐯",sg:"🇸🇬🦁",sv:"🇸🇬🌺",te:"🇹🇭🐘",ind:"🇮🇳🪷",eg:"🇪🇬🐫",uk:"🇬🇧💂",uv:"🇬🇧☕",de:"🇩🇪🥨",ru:"🇷🇺🐻",dv:"🇩🇪🧸",dj:"🇺🇸🗽",jv:"🇺🇸🦅",rv:"🇷🇺🪆",
-ls:"🇱🇦📺",lp:"🇱🇦🌼",lk:"🇱🇦🤝",l01:"🇱🇦🏛️",l02:"🇱🇦🕊️",l03:"🇱🇦🫶",l04:"🇱🇦✨",lsv:"🇱🇦🌾",xdj:"🇺🇸💎",xsp:"🇺🇸📈",xnq:"🇺🇸💻",xnk:"🇯🇵💎",xcn:"🇨🇳💎",xhs:"🇭🇰💎",xtw:"🇹🇼💎",xnp:"🇯🇵🌙",xcp:"🇨🇳🌙",xhp:"🇭🇰🌙",xtp:"🇹🇼🌙",xuk:"🇬🇧💎",xde:"🇩🇪💎",xru:"🇷🇺💎",lpv:"🇱🇦🏯",vtv:"🇱🇦🏙️",lnt:"🇱🇦💙",wdj:"🇺🇸💳",wsl:"🇱🇦💳",wlb:"🇱🇦🏯",wvt:"🇱🇦🏙️",wlo:"🇱🇦💳",wnk:"🇯🇵💳",wcn:"🇨🇳💳",whs:"🇭🇰💳",whk:"🇭🇰🌃",wnp:"🇯🇵🌙",wcp:"🇨🇳🌙",whp:"🇭🇰🌙",whn:"🇻🇳💳",wuk:"🇬🇧💳",wde:"🇩🇪💳",wru:"🇷🇺💳",lpk:"🇱🇦🌉",lps:"🇱🇦🏛️✨",lcp:"🇱🇦🌺",lpg:"🇱🇦⛰️",lss:"🇱🇦🕊️✨",lsa:"🇱🇦☀️",dnv:"🇻🇳🏖️",hgv:"🇻🇳⚽",lsw:"🇱🇦💟",lcs:"🇱🇦🪷",lvv:"🇱🇦👑",l05:"🇱🇦🌅",l06:"🇱🇦🌻",l07:"🇱🇦🎀",l08:"🇱🇦💫",l09:"🇱🇦⭐",l11:"🇱🇦🌏",l12:"🇱🇦💖",l13:"🇱🇦👑",l14:"🇱🇦🌟",l15:"🇱🇦🩷",
+ls:"🇱🇦📺",lp:"🇱🇦🌼",lk:"🇱🇦🤝",l01:"🇱🇦🏛️",l02:"🇱🇦🕊️",l03:"🇱🇦🫶",l04:"🇱🇦✨",lsv:"🇱🇦🌾",xdj:"🇺🇸💎",xsp:"🇺🇸📈",xnq:"🇺🇸💻",xnk:"🇯🇵💎",xcn:"🇨🇳💎",xhs:"🇭🇰💎",xtw:"🇹🇼💎",xnp:"🇯🇵🌙",xcp:"🇨🇳🌙",xhp:"🇭🇰🌙",xtp:"🇹🇼🌙",xuk:"🇬🇧💎",xde:"🇩🇪💎",xru:"🇷🇺💎",lpv:"🇱🇦🏯",vtv:"🇱🇦🏙️",djs:"🇺🇸⭐",lnt:"🇱🇦💙",wdj:"🇺🇸💳",wsl:"🇱🇦💳",wlb:"🇱🇦🏯",wvt:"🇱🇦🏙️",wlo:"🇱🇦💳",wnk:"🇯🇵💳",wcn:"🇨🇳💳",whs:"🇭🇰💳",whk:"🇭🇰🌃",wnp:"🇯🇵🌙",wcp:"🇨🇳🌙",whp:"🇭🇰🌙",whn:"🇻🇳💳",wuk:"🇬🇧💳",wde:"🇩🇪💳",wru:"🇷🇺💳",lpk:"🇱🇦🌉",lps:"🇱🇦🏛️✨",lcp:"🇱🇦🌺",lpg:"🇱🇦⛰️",lss:"🇱🇦🕊️✨",lsa:"🇱🇦☀️",dnv:"🇻🇳🏖️",hgv:"🇻🇳⚽",lsw:"🇱🇦💟",lcs:"🇱🇦🪷",lvv:"🇱🇦👑",l05:"🇱🇦🌅",l06:"🇱🇦🌻",l07:"🇱🇦🎀",l08:"🇱🇦💫",l09:"🇱🇦⭐",l11:"🇱🇦🌏",l12:"🇱🇦💖",l13:"🇱🇦👑",l14:"🇱🇦🌟",l15:"🇱🇦🩷",
 hn:"🇻🇳💎",hd:"🇻🇳🌱",hm:"🇻🇳🍜",h01:"🇻🇳🌄",h02:"🇻🇳🐢",h03:"🇻🇳🎬",h04:"🇻🇳🌠",h05:"🇻🇳📡",h06:"🇻🇳🧡",h07:"🇻🇳🎯",h08:"🇻🇳🤗",h09:"🇻🇳🎁",h10:"🇻🇳🛵",h11:"🇻🇳🦋",h12:"🇻🇳🍀",h13:"🇻🇳🐣",h14:"🇻🇳🌙",my:"🇲🇾🐯",eu:"🇪🇺💶",bk:"🇹🇭🌾",gsb:"🇹🇭🐷",gov:"🇹🇭👑"};
 // ช่อง Open: รับได้ทั้งค่าดัชนี (34224.66) และเลขเปิด (619-14 / 619 14 / 61914)
 function applyOpen(){const v=$("op").value.trim().replace(/,/g,""),info=$("opinfo");if(!v){info.textContent="";return}
@@ -3714,7 +3714,399 @@ const LOT={nk:{raw:RAW,d:[]},cn:{raw:RAW2,d:[]},cs:{raw:RAW3,d:[]},hs:{raw:RAW4,
 2025-11-14 249 76 6249
 2025-11-13 751 43 3751
 2025-11-12 204 95 5204
-2025-11-11 470 73 3470`,d:[]},wdj:{raw:`2026-12-13 245 47
+2025-11-11 470 73 3470`,d:[]},djs:{raw:`2026-12-13 894 35
+2026-12-12 047 50
+2026-12-11 054 33
+2026-12-10 128 63
+2026-12-09 445 77
+2026-12-08 947 38
+2026-12-07 376 80
+2026-12-06 137 12
+2026-12-05 078 03
+2026-12-04 591 70
+2026-12-03 720 16
+2026-12-02 003 24
+2026-12-01 836 25
+2026-11-30 768 70
+2026-11-29 561 27
+2026-11-28 694 86
+2026-11-27 182 40
+2026-11-26 329 34
+2026-11-25 651 96
+2026-11-24 592 36
+2026-11-23 065 23
+2026-11-22 526 80
+2026-11-21 721 84
+2026-11-20 179 63
+2026-11-19 845 17
+2026-11-18 326 84
+2026-11-17 910 27
+2026-11-16 325 27
+2026-11-15 749 17
+2026-11-14 674 39
+2026-11-13 730 44
+2026-11-12 563 84
+2026-11-11 680 33
+2026-11-10 990 48
+2026-11-09 800 27
+2026-11-08 219 08
+2026-11-07 245 06
+2026-11-06 248 99
+2026-11-05 466 83
+2026-11-04 322 71
+2026-11-03 627 94
+2026-11-02 840 35
+2026-11-01 425 69
+2026-10-31 993 02
+2026-10-30 037 28
+2026-10-29 743 67
+2026-10-28 921 59
+2026-10-27 731 06
+2026-10-26 320 16
+2026-10-25 813 06
+2026-10-24 209 35
+2026-10-23 856 13
+2026-10-22 252 19
+2026-10-21 834 05
+2026-10-20 132 91
+2026-10-19 844 62
+2026-10-18 123 68
+2026-10-17 153 60
+2026-10-16 105 67
+2026-10-15 841 85
+2026-10-14 091 80
+2026-10-13 419 07
+2026-10-12 904 61
+2026-10-11 624 87
+2026-10-10 100 93
+2026-10-09 259 26
+2026-10-08 248 27
+2026-10-07 610 77
+2026-10-06 993 17
+2026-10-05 420 18
+2026-10-04 934 71
+2026-10-03 993 78
+2026-10-02 175 86
+2026-10-01 271 80
+2026-09-30 674 86
+2026-09-29 500 38
+2026-09-28 447 13
+2026-09-27 635 91
+2026-09-26 563 22
+2026-09-25 031 24
+2026-09-24 104 63
+2026-09-23 462 34
+2026-09-22 893 65
+2026-09-21 734 05
+2026-09-20 580 96
+2026-09-19 928 37
+2026-09-18 590 41
+2026-09-17 921 64
+2026-09-16 608 69
+2026-09-15 274 65
+2026-09-14 280 77
+2026-09-13 609 14
+2026-09-12 751 42
+2026-09-11 405 72
+2026-09-10 967 09
+2026-09-09 278 63
+2026-09-08 029 35
+2026-09-07 451 28
+2026-09-06 437 67
+2026-09-05 282 13
+2026-09-04 569 18
+2026-09-03 155 60
+2026-09-02 481 41
+2026-09-01 788 93
+2026-08-31 017 90
+2026-08-30 107 94
+2026-08-29 621 54
+2026-08-28 902 36
+2026-08-27 813 90
+2026-08-26 614 93
+2026-08-25 421 77
+2026-08-24 641 56
+2026-08-23 036 47
+2026-08-22 531 24
+2026-08-21 835 72
+2026-08-20 474 63
+2026-08-19 179 32
+2026-08-18 704 76
+2026-08-17 748 12
+2026-08-16 617 60
+2026-08-15 264 77
+2026-08-14 292 85
+2026-08-13 204 26
+2026-08-12 863 89
+2026-08-11 028 64
+2026-08-10 884 21
+2026-08-09 755 06
+2026-08-08 161 08
+2026-08-07 410 24
+2026-08-06 750 32
+2026-08-05 802 84
+2026-08-04 082 05
+2026-08-03 865 21
+2026-08-01 381 55
+2026-07-31 848 56
+2026-07-30 031 52
+2026-07-29 854 97
+2026-07-28 602 96
+2026-07-27 268 39
+2026-07-26 164 35
+2026-07-25 049 72
+2026-07-24 531 64
+2026-07-23 562 95
+2026-07-22 029 61
+2026-07-21 263 40
+2026-07-20 219 30
+2026-07-19 336 29
+2026-07-18 025 61
+2026-07-17 300 52
+2026-07-16 018 77
+2026-07-15 430 64
+2026-07-14 321 88
+2026-07-13 524 95
+2026-07-12 937 89
+2026-07-11 957 68
+2026-07-10 759 82
+2026-07-09 294 07
+2026-07-08 945 13
+2026-07-07 476 39
+2026-07-06 572 15
+2026-07-05 791 73
+2026-07-04 368 49
+2026-07-03 952 33
+2026-07-02 314 43
+2026-07-01 357 33
+2026-06-30 978 59
+2026-06-29 065 44
+2026-06-28 704 58
+2026-06-27 208 29
+2026-06-26 503 74
+2026-06-25 040 32
+2026-06-24 254 10
+2026-06-23 893 18
+2026-06-22 220 78
+2026-06-21 738 40
+2026-06-20 281 93
+2026-06-19 985 92
+2026-06-18 632 10
+2026-06-17 896 52
+2026-06-16 207 92
+2026-06-15 534 40
+2026-06-14 864 05
+2026-06-13 540 98
+2026-06-12 382 08
+2026-06-11 746 25
+2026-06-10 674 38
+2026-06-09 230 82
+2026-06-08 912 40
+2026-06-07 253 41
+2026-06-06 267 21
+2026-06-05 913 27
+2026-06-04 241 87
+2026-06-03 744 51
+2026-06-02 794 20
+2026-06-01 473 91
+2026-05-31 728 54
+2026-05-30 755 76
+2026-05-29 654 82
+2026-05-28 076 41
+2026-05-27 498 50
+2026-05-26 382 95
+2026-05-25 805 78
+2026-05-24 483 06
+2026-05-23 911 04
+2026-05-22 741 82
+2026-05-21 008 26
+2026-05-20 306 72
+2026-05-19 701 97
+2026-05-18 341 73
+2026-05-17 399 67
+2026-05-16 063 49
+2026-05-15 284 03
+2026-05-14 577 29
+2026-05-13 237 40
+2026-05-12 642 57
+2026-05-11 940 53
+2026-05-10 781 02
+2026-05-09 929 71
+2026-05-08 592 18
+2026-05-07 174 87
+2026-05-06 833 14
+2026-05-05 052 86
+2026-05-04 567 29
+2026-05-03 628 69
+2026-05-02 262 74
+2026-05-01 519 64
+2026-04-30 295 04
+2026-04-29 379 62
+2026-04-27 460 79
+2026-04-26 464 95
+2026-04-25 382 00
+2026-04-24 620 83
+2026-04-23 087 64
+2026-04-22 496 80
+2026-04-21 429 85
+2026-04-20 800 59
+2026-04-19 647 85
+2026-04-18 495 12
+2026-04-17 370 55
+2026-04-16 671 40
+2026-04-15 837 94
+2026-04-14 183 20
+2026-04-13 609 87
+2026-04-12 516 20
+2026-04-11 735 26
+2026-04-10 219 48
+2026-04-09 452 31
+2026-04-08 261 00
+2026-04-07 031 64
+2026-04-06 001 89
+2026-04-05 121 48
+2026-04-04 661 05
+2026-04-03 153 84
+2026-04-02 185 37
+2026-04-01 943 66
+2026-03-31 265 80
+2026-03-30 341 78
+2026-03-29 081 49
+2026-03-28 893 07
+2026-03-27 926 41
+2026-03-26 541 76
+2026-03-25 328 73
+2026-03-24 497 56
+2026-03-23 578 39
+2026-03-22 342 75
+2026-03-21 864 59
+2026-03-20 871 82
+2026-03-19 869 54
+2026-03-18 697 13
+2026-03-17 350 74
+2026-03-16 177 93
+2026-03-15 257 38
+2026-03-14 828 31
+2026-03-13 762 54
+2026-03-12 557 64
+2026-03-11 074 65
+2026-03-10 418 09
+2026-03-09 025 40
+2026-03-08 320 78
+2026-03-07 382 40
+2026-03-06 669 34
+2026-03-05 461 04
+2026-03-04 096 80
+2026-03-03 468 97
+2026-03-02 810 39
+2026-03-01 096 34
+2026-02-28 546 75
+2026-02-27 738 16
+2026-02-26 153 69
+2026-02-25 178 30
+2026-02-24 293 14
+2026-02-23 803 12
+2026-02-22 725 17
+2026-02-21 980 39
+2026-02-20 240 57
+2026-02-19 682 99
+2026-02-18 308 96
+2026-02-17 437 15
+2026-02-16 145 39
+2026-02-15 579 15
+2026-02-14 181 23
+2026-02-13 045 21
+2026-02-12 026 17
+2026-02-11 463 18
+2026-02-10 853 29
+2026-02-09 432 59
+2026-02-08 300 76
+2026-02-07 755 32
+2026-02-06 250 78
+2026-02-05 182 43
+2026-02-04 650 16
+2026-02-03 913 70
+2026-02-02 906 18
+2026-02-01 808 49
+2026-01-31 061 07
+2026-01-30 474 80
+2026-01-29 780 21
+2026-01-28 869 75
+2026-01-27 671 49
+2026-01-26 812 43
+2026-01-25 021 55
+2026-01-24 392 03
+2026-01-23 254 98
+2026-01-22 823 58
+2026-01-21 541 63
+2026-01-20 958 60
+2026-01-19 457 61
+2026-01-18 829 18
+2026-01-17 838 24
+2026-01-16 183 97
+2026-01-15 549 15
+2026-01-14 419 00
+2026-01-13 268 39
+2026-01-12 754 36
+2026-01-11 484 36
+2026-01-10 850 64
+2026-01-09 472 89
+2026-01-08 832 64
+2026-01-07 703 55
+2026-01-06 676 50
+2026-01-05 233 26
+2026-01-04 450 00
+2026-01-03 536 30
+2026-01-02 513 08
+2026-01-01 072 01
+2025-12-31 983 09
+2025-12-30 655 08
+2025-12-29 061 25
+2025-12-28 423 58
+2025-12-27 672 56
+2025-12-26 672 66
+2025-12-25 461 79
+2025-12-24 372 53
+2025-12-23 944 97
+2025-12-22 782 39
+2025-12-21 052 98
+2025-12-20 419 25
+2025-12-19 716 85
+2025-12-18 571 93
+2025-12-17 501 96
+2025-12-16 418 70
+2025-12-15 768 75
+2025-12-14 059 60
+2025-12-13 393 52
+2025-12-12 996 01
+2025-12-11 077 81
+2025-12-10 757 68
+2025-12-09 852 30
+2025-12-08 553 99
+2025-12-07 579 25
+2025-12-06 796 23
+2025-12-05 624 07
+2025-12-04 554 27
+2025-12-03 391 30
+2025-12-02 762 83
+2025-12-01 431 45
+2025-11-30 631 57
+2025-11-29 732 81
+2025-11-28 755 49
+2025-11-27 623 81
+2025-11-26 642 50
+2025-11-25 088 94
+2025-11-24 096 70
+2025-11-23 917 24
+2025-11-22 821 08
+2025-11-21 406 81
+2025-11-20 296 12
+2025-11-19 952 83
+2025-11-18 080 60
+2025-11-17 605 44
+2025-11-16 705 49
+2025-11-15 013 82
+2025-11-14 233 09`,d:[]},wdj:{raw:`2026-12-13 245 47
 2026-12-12 209 31
 2026-12-11 871 12
 2026-12-10 781 48
@@ -10032,7 +10424,7 @@ const LOT={nk:{raw:RAW,d:[]},cn:{raw:RAW2,d:[]},cs:{raw:RAW3,d:[]},hs:{raw:RAW4,
 2026-12-02 255 70 0255
 2026-12-01 648 72 2648
 2026-11-30 772 96 6772`,d:[]}};// ลิงก์ดูผลของแต่ละหวย (เว็บทางการ/เว็บต้นทาง)
-const JK_LINKS={"nk":"https://indexes.nikkei.co.jp/en/nkave/","np":"https://indexes.nikkei.co.jp/en/nkave/","cs":"http://www.szse.cn/English/","cp":"http://www.szse.cn/English/","hs":"https://www.hsi.com.hk/eng","hp":"https://www.hsi.com.hk/eng","tw":"https://www.twse.com.tw/en/","kr":"https://global.krx.co.kr/main/main.jsp","sg":"https://www.sgx.com/","te":"https://marketdata.set.or.th/mkt/marketsummary.do","ind":"https://www.bseindia.com/","eg":"https://m.th.investing.com/indices/egx30","ru":"https://m.investing.com/indices/rts-standard","uk":"https://www.bloomberg.com/quote/UKX:IND","de":"https://www.bloomberg.com/quote/DAX:IND","nv":"https://nikkeivipstock.com/","nw":"https://nikkeivipstock.com/","cn":"https://shenzhenindex.com/","cv":"https://shenzhenindex.com/","hv":"https://hsi-vip.com/","hw":"https://hsi-vip.com/","tv":"https://tsecvipindex.com/","kv":"https://ktopvipindex.com/","sv":"https://sgxvip.com/","uv":"https://lottosuperrich.com/","dv":"https://lottosuperrich.com/","rv":"https://lottosuperrich.com/","jv":"https://dowjonespowerball.com/","xnk":"https://nikvvip2.com/","xnp":"https://nikvvip2.com/","xcn":"https://chivvip2.com/","xcp":"https://chivvip2.com/","xhs":"https://hang-eng3.com/","xhp":"https://hang-eng3.com/","xtw":"https://thiwanvvip2.com/","xtp":"https://thiwanvvip2.com/","xuk":"https://englan355.com/","xde":"https://germanvvip2.com/","xru":"https://ru3vvip5.com/","xsp":"http://sps00.com/","xdj":"https://downjvvip6.com/","xnq":"https://nas657d-qaqivvip.com/","l01":"https://laopatuxay.com/","l02":"https://laosantipap.com/","l03":"https://laocitizen.com/","l04":"https://laoextra.com/","ls":"https://lao-tv.com/","l07":"https://laosspecial.com/","l08":"https://laoshd.com/","l09":"https://www.laostars.com/","lk":"https://www.laounion.com/","l11":"https://lotterylaosasean.com/","l12":"https://laounionvip.com/","l13":"https://www.laosviplot.com/","l14":"https://www.laostarsvip.com/","l15":"https://lao-redcross.com/","lsv":"https://lao-suvannakhet.com/","lsw":"https://savannakhet-v.com/","lcs":"https://laochaisomboon.com/","lvv":"https://laos-vvip.com/","lpv":"https://luangprabang-v.com/","vtv":"https://vientianev.com/","lnt":"https://laoluangnamtha.com/","my":"https://exphuay.com/backward/magnum4d","gsb":"https://exphuay.com/backward/gsb","gov":"https://exphuay.com/backward/goverment","bk":"https://exphuay.com/backward/baac","lp":"https://exphuay.com/backward/laosdevelops","wdj":"https://exphuay.com/backward/dowjones-visa","wsl":"https://exphuay.com/backward/salavan-visa","wlb":"https://exphuay.com/backward/luangprabang-visa","wvt":"https://exphuay.com/backward/vientiane-visa","wlo":"https://exphuay.com/backward/lao-visa","wnk":"https://exphuay.com/backward/nikkei-visa-morning","wcn":"https://exphuay.com/backward/szse-visa-morning","whs":"https://exphuay.com/backward/hangseng-visa-morning","whk":"https://exphuay.com/backward/hongkong-visa","wnp":"https://exphuay.com/backward/nikkei-visa-afternoon","wcp":"https://exphuay.com/backward/szse-visa-afternoon","whp":"https://exphuay.com/backward/hangseng-visa-afternoon","whn":"https://exphuay.com/backward/hanoi-visa","wuk":"https://exphuay.com/backward/ftse-visa","wde":"https://exphuay.com/backward/dax-visa","wru":"https://exphuay.com/backward/moexbluechip-visa","lss":"https://laosantipapspc.com/","lsa":"https://laosao-v.com/","lcp":"https://champasakv.com/","lps":"https://laopatuxayspc.com/","lpg":"https://lao-pongsalee.com/","lpk":"https://lao-pakkse.com/","dnv":"https://danang-v.com/","hgv":"https://haglv.com/","h01":"https://xsktvn.com/","h02":"https://hanoiasean.com/","h03":"https://xosohd.com/","h04":"https://minhngocstar.com/","h05":"https://minhngoctv.com/","h06":"https://xosoredcross.com/","h07":"https://xstachroi.com/","h09":"http://www.xsthm.com/","h08":"https://xosounion.com/","hm":"https://www.minhngoc.net.vn/xo-so-truc-tiep/mien-bac.html","h10":"https://xosokqx.com/","hn":"https://www.mlnhngoc.net/","h11":"https://xosokqx.com/","hd":"https://xosodevelop.com/","h12":"https://www.ketqua4d.org/","h13":"https://www.xosoextra.com/","h14":"https://xsdky.net/","eu":"https://www.euluckynumber.com/"};
+const JK_LINKS={"nk":"https://indexes.nikkei.co.jp/en/nkave/","np":"https://indexes.nikkei.co.jp/en/nkave/","cs":"http://www.szse.cn/English/","cp":"http://www.szse.cn/English/","hs":"https://www.hsi.com.hk/eng","hp":"https://www.hsi.com.hk/eng","tw":"https://www.twse.com.tw/en/","kr":"https://global.krx.co.kr/main/main.jsp","sg":"https://www.sgx.com/","te":"https://marketdata.set.or.th/mkt/marketsummary.do","ind":"https://www.bseindia.com/","eg":"https://m.th.investing.com/indices/egx30","ru":"https://m.investing.com/indices/rts-standard","uk":"https://www.bloomberg.com/quote/UKX:IND","de":"https://www.bloomberg.com/quote/DAX:IND","nv":"https://nikkeivipstock.com/","nw":"https://nikkeivipstock.com/","cn":"https://shenzhenindex.com/","cv":"https://shenzhenindex.com/","hv":"https://hsi-vip.com/","hw":"https://hsi-vip.com/","tv":"https://tsecvipindex.com/","kv":"https://ktopvipindex.com/","sv":"https://sgxvip.com/","uv":"https://lottosuperrich.com/","dv":"https://lottosuperrich.com/","rv":"https://lottosuperrich.com/","jv":"https://dowjonespowerball.com/","xnk":"https://nikvvip2.com/","xnp":"https://nikvvip2.com/","xcn":"https://chivvip2.com/","xcp":"https://chivvip2.com/","xhs":"https://hang-eng3.com/","xhp":"https://hang-eng3.com/","xtw":"https://thiwanvvip2.com/","xtp":"https://thiwanvvip2.com/","xuk":"https://englan355.com/","xde":"https://germanvvip2.com/","xru":"https://ru3vvip5.com/","xsp":"http://sps00.com/","xdj":"https://downjvvip6.com/","xnq":"https://nas657d-qaqivvip.com/","l01":"https://laopatuxay.com/","l02":"https://laosantipap.com/","l03":"https://laocitizen.com/","l04":"https://laoextra.com/","ls":"https://lao-tv.com/","l07":"https://laosspecial.com/","l08":"https://laoshd.com/","l09":"https://www.laostars.com/","lk":"https://www.laounion.com/","l11":"https://lotterylaosasean.com/","l12":"https://laounionvip.com/","l13":"https://www.laosviplot.com/","l14":"https://www.laostarsvip.com/","l15":"https://lao-redcross.com/","lsv":"https://lao-suvannakhet.com/","lsw":"https://savannakhet-v.com/","lcs":"https://laochaisomboon.com/","lvv":"https://laos-vvip.com/","lpv":"https://luangprabang-v.com/","vtv":"https://vientianev.com/","djs":"https://exphuay.com/backward/dowjonestar","lnt":"https://laoluangnamtha.com/","my":"https://exphuay.com/backward/magnum4d","gsb":"https://exphuay.com/backward/gsb","gov":"https://exphuay.com/backward/goverment","bk":"https://exphuay.com/backward/baac","lp":"https://exphuay.com/backward/laosdevelops","wdj":"https://exphuay.com/backward/dowjones-visa","wsl":"https://exphuay.com/backward/salavan-visa","wlb":"https://exphuay.com/backward/luangprabang-visa","wvt":"https://exphuay.com/backward/vientiane-visa","wlo":"https://exphuay.com/backward/lao-visa","wnk":"https://exphuay.com/backward/nikkei-visa-morning","wcn":"https://exphuay.com/backward/szse-visa-morning","whs":"https://exphuay.com/backward/hangseng-visa-morning","whk":"https://exphuay.com/backward/hongkong-visa","wnp":"https://exphuay.com/backward/nikkei-visa-afternoon","wcp":"https://exphuay.com/backward/szse-visa-afternoon","whp":"https://exphuay.com/backward/hangseng-visa-afternoon","whn":"https://exphuay.com/backward/hanoi-visa","wuk":"https://exphuay.com/backward/ftse-visa","wde":"https://exphuay.com/backward/dax-visa","wru":"https://exphuay.com/backward/moexbluechip-visa","lss":"https://laosantipapspc.com/","lsa":"https://laosao-v.com/","lcp":"https://champasakv.com/","lps":"https://laopatuxayspc.com/","lpg":"https://lao-pongsalee.com/","lpk":"https://lao-pakkse.com/","dnv":"https://danang-v.com/","hgv":"https://haglv.com/","h01":"https://xsktvn.com/","h02":"https://hanoiasean.com/","h03":"https://xosohd.com/","h04":"https://minhngocstar.com/","h05":"https://minhngoctv.com/","h06":"https://xosoredcross.com/","h07":"https://xstachroi.com/","h09":"http://www.xsthm.com/","h08":"https://xosounion.com/","hm":"https://www.minhngoc.net.vn/xo-so-truc-tiep/mien-bac.html","h10":"https://xosokqx.com/","hn":"https://www.mlnhngoc.net/","h11":"https://xosokqx.com/","hd":"https://xosodevelop.com/","h12":"https://www.ketqua4d.org/","h13":"https://www.xosoextra.com/","h14":"https://xsdky.net/","eu":"https://www.euluckynumber.com/"};
 function jkLink(k){const a=document.getElementById("lotLink");if(!a)return;const u=JK_LINKS[k];a.hidden=!u;if(u){a.href=u;a.title="เปิดหน้าผลของ "+(($("lot").selectedOptions[0]||{}).text||k)+" ("+u.replace(/^https?:\/\//,"").replace(/\/$/,"")+")"}}
 function sel(){const k=$("lot").value;jkLink(k);D=LOT[k].d;const OP={},q=OP[k]||["","",""];$("op").value="";$("opinfo").textContent="";$("dir").value="dn";$("o3").value=q[0];$("o2").value=q[1];$("pc").value=q[2];if(!D.length){parse(LOT[k].raw);LOT[k].d=D}$("src").textContent="แหล่งข้อมูล: ผลจริงจากหน้า ExpHuay (ถอดจากภาพที่ผู้ใช้ส่ง) · "+$("lot").selectedOptions[0].text+" · "+D.length+" งวด · ยังไม่ได้เชื่อม scraper อัตโนมัติ"+(["ls","hn","hd","hm","lp","lk","l01","l02","l03","l04","l08","l09","l11","l12","l13","l14","l15","h01","h02","h03","h04","h05","h06","h07","h08","h09","h10","h11","h12","eu","my","uv","dv","rv","jv","bk","gsb","gov","l05","l06","l07"].includes(k)?" · ⚠ ความถี่ 3 ตัวบนไม่ตรงตารางสถิติของเว็บ ใช้ผล 3 ตัวด้วยความระวัง":"")}(function(){const s=$('lot');if(!s.options||!s.options.length)return;const G=LOT_GROUPS,m={};Array.from(s.options).forEach(o=>m[o.value]=o);const cur=s.value;while(s.firstChild)s.removeChild(s.firstChild);for(const g in G){const og=document.createElement('optgroup');og.label=g;G[g].forEach(k=>{if(m[k])og.appendChild(m[k])});s.appendChild(og)}s.value=cur})();sel();$("lot").onchange=()=>{sel();run()};{const _run=run;run=function(){_run.apply(this,arguments);try{addPred()}catch(e){console.error(e)};try{addClosed()}catch(e){console.error(e)}}}
 function rowsOf(k){if(!LOT[k].d.length){const keep=D;D=[];parse(LOT[k].raw);LOT[k].d=D;D=keep}const a=LOT[k].d;for(const y of a)if(y.k!==k)y.k=k;return a}
@@ -10047,7 +10439,7 @@ function cHit(c,y){const r=[];if(c.s!=="t"&&c.n===y.l)r.push("ล่าง "+c.n
 function cCross(c,y){const r=[];if(c.s==="t"&&c.n===y.l)r.push("ปิดบน "+c.n+" ออกล่าง");if(c.s==="l"&&c.n===y.t.slice(1))r.push("ปิดล่าง "+c.n+" ออกบน");return r}
 function cRev(c,y){const v=c.n[1]+c.n[0],r=[];if(v===c.n)return r;const t2=y.t.slice(1),L=c.s==="t"?"ปิดบน":c.s==="l"?"ปิดล่าง":"ปิด";if(v===y.l)r.push(L+" "+c.n+" ออกกลับล่าง "+v+(c.s==="t"?" (สลับฝั่ง)":""));if(v===t2)r.push(L+" "+c.n+" ออกกลับบน "+v+(c.s==="l"?" (สลับฝั่ง)":""));return r}
 function cLab(c){return (c.s==="t"?"บ":c.s==="l"?"ล":"")+c.n}
-const CLOSED={"2026-12-01":{"l01":"25 77 41 07 01","l02":"61 93","l03":"04 69","l04":"30 33 05","h02":"89 53 40 29","ls":"05 11","h03":"75 39","h04":"00 34","l08":"29 13","h05":"30 23","l09":"10 18","h06":"66 59","h08":"20 48","hd":"12 60 23 58","lk":"27 42","l11":"02 17","l12":"16 99","l14":"74 44","h13":"81 33","l15":"70 04","nv":"20 77 94","cn":"98 99 40 83 96","hv":"54 74 36 93","tv":"45 00 41","kv":"21 44 61 84","nw":"57 38","cv":"09 44","hw":"89 97","sv":"21 08 49","uv":"40 11 84 96","dv":"18 38 44 79","rv":"56 67 72 80","jv":"74 56"},"2026-12-02":{"l01":"77 66 28 53 98","l02":"58","l03":"21 80","l04":"45 33 09","h02":"45 50 86 41 49","ls":"62 03","h03":"01 39","h04":"56 36","l08":"85 17","h05":"06 30","l09":"62 99","h06":"65 82","h08":"93 88","hd":"65 33 25","lk":"86 14","l11":"42 34","l12":"71 35","l14":"78 99","h13":"47 58","l15":"57 00","nv":"76 52 39","cn":"09 33","hv":"87 66 48 84","tv":"56 77 03","kv":"56 33 69 17","nw":"87 69 80","cv":"23 55 81","hw":"90 88","sv":"43 08 29 96 70","uv":"43 32 51 93","dv":"75 21 51 79","rv":"92 95 66 94","jv":"84 41"},"2026-12-03":{"l01":"29 46 74 19 71","l02":"82","l03":"78 00","l04":"78 88 29","h02":"43 22 08 27","ls":"76 17","h03":"21 01","h04":"14 22","l08":"82 00","h05":"43 32","l09":"63 67","h06":"45 50","h08":"97 35","hd":"37 66 10","lk":"07 33","l11":"78 34","l12":"58 46","l14":"73 99","h13":"03 14","l15":"39 31","nv":"78 88 37","cn":"32 48 08 47","hv":"78 31 96 85","tv":"21 11 48 57 53","kv":"43 56","nw":"01 80","cv":"76 64","hw":"87 99","sv":"78 53 82","uv":"15 45 20 69","dv":"16 34 80 49","rv":"32 71 34 70","jv":"12 31"},"2026-12-04":{"l01":"17 53 29","l02":"58","l03":"31 05","l04":"29 08 39","h02":"67 08 31 84 30","ls":"43 17","h03":"07 84","h04":"87 77","l08":"55 33","h05":"82 71","l09":"40 11","h06":"40 26","h08":"95 18","hd":"34 44 70","lk":"04 37","l11":"49 11","l12":"81 23","l14":"46 99","h13":"90 84","l15":"73 71","nv":"67 11 86 03","cn":"90 99","hv":"32 31 60","tv":"90 77","kv":"01 22 31 39 97","nw":"90 02 53","cv":"24 41","hw":"98 44","sv":"09 22","uv":"04 79 88 90","dv":"89 06 22 42","rv":"25 32 47 73","jv":"01 88"},"2026-12-05":{"l01":"บ 98 04 ล 60","l02":"ล 28","l03":"บ 12 ล 00","l04":"บ 89 ล 22","h02":"บ 98 82 ล 50 19 52","ls":"บ 62 ล 33","h03":"บ 27 ล 65","h04":"บ 76 ล 35","l08":"บ 04 ล 77","h05":"บ 02 ล 72","l09":"บ 32 ล 41","h06":"บ 16 ล 66","h08":"บ 78 ล 85","hd":"บ 65 14 ล 66","lk":"บ 83 ล 55","l11":"บ 17 ล 99","l12":"บ 15 ล 99","h13":"บ 66 ล 61","l14":"บ 10 ล 55","l15":"บ 03 ล 73","nv":"บ 14 ล 77","cn":"บ 12 ล 86","hv":"บ 46 ล 44 41 82 28","tv":"บ 76 64 ล 70","kv":"บ 87 ล 00","nw":"บ 80 ล 53","cv":"บ 37 ล 91","hw":"บ 89 92 ล 95","sv":"บ 08 40 ล 57","uv":"บ 31 89 92 ล 83","dv":"บ 10 91 ล 33 67","rv":"บ 21 43 70 ล 81","jv":"บ 63 ล 81"},"2026-12-06":{"l01":"59 99 06 71 89","l02":"81 57 89 54 05","l03":"58 99","l04":"47 99","h02":"76 00 23 53 64","ls":"74 93","h03":"29 70","h04":"96 59","l08":"10 55","h05":"32 91","l09":"60 48","h06":"25 55","h08":"06 78","hd":"27 77 74","lk":"65 88","l11":"01 17","l12":"09 91","l14":"54 66","h13":"27 81","l15":"75 86","nv":"87 03","cn":"01 44 05 71","hv":"85 81 96","tv":"89 88","kv":"32 37","nw":"97 33","cv":"14 11","hw":"21 00","sv":"86 22 82 31 47","uv":"18 27 82 38","dv":"14 35 85 67","rv":"03 53 76 90","jv":"91 78"},"2026-12-07":{"l01":"94 97 80 64 68","l02":"11","l03":"60 35","l04":"08 11 59","h02":"78 11 72","ls":"64 00","h03":"71 70","h04":"90 73","l08":"86 12","h05":"90 44","l09":"42 00","h06":"11 65","h08":"10 35","hd":"62 94 17","lk":"06 48","l11":"18 22","l12":"20 16","l14":"95 98","h13":"64 86","l15":"50 84","nv":"83 15","cn":"98 00 81 18","hv":"72 22 15 05 02","tv":"28 44","kv":"67 66","nw":"54 35","cv":"36 44 91 82 74","hw":"09 99","sv":"60 00","uv":"09 25 47 69","dv":"12 60 17 69","rv":"14 19 74 29","jv":"92 66"},"2026-12-08":{"l01":"61 60 12 87 72","l02":"99 71","l03":"16 00","l04":"23 95 07 63","h02":"34 50 48","ls":"72 66","h03":"22 82","h04":"35 32","l08":"28 80","h05":"24 20","l09":"12 00","h06":"84 60","h08":"04 37","hd":"27 11 60","lk":"22 42","l11":"71 00","l12":"81 95","l14":"56 52","h13":"81 25","l15":"18 64","nv":"98 60","cn":"87 49","hv":"89 16 47","tv":"43 15 67","kv":"78 55 16 73 43","nw":"92 71","cv":"56 91","hw":"96 22","sv":"72 55 54 71 86","uv":"79 87 62 88","dv":"03 22 58 64","rv":"04 60 61 99","jv":"10 00"},"2026-12-09":{"l01":"87 68 07 20 56","l02":"77 93 17 02 36","l03":"36 11","l04":"89 14 93","h02":"56 34 38 57","ls":"63 92","h03":"14 02","h04":"51 60","l08":"98 34","h05":"96 45","l09":"08 41","h06":"05 84","h08":"23 68","hd":"54 62 97","lk":"02 89","l11":"89 56","l12":"05 44","l14":"31 99","h13":"49 21","l15":"97 20","nv":"75 89 53","cn":"40 00","hv":"43 31 17 69 03","tv":"83 44","kv":"23 43","nw":"35 71","cv":"86 91","hw":"68 77","sv":"94 07","uv":"03 05 68 88","dv":"56 23 38 57","rv":"31 65 87 75","jv":"95 33"},"2026-12-10":{"l01":"89 04 19 17 03","l02":"00","l03":"52 64","l04":"บ 48 ล 33","h02":"13 05 บ 89 ล 34","ls":"บ 16 ล 94","h03":"บ 08 ล 26","h04":"บ 75 ล 99 96","l08":"บ 10 ล 99","h05":"บ 66 ล 82","l09":"บ 74 ล 21","h06":"บ 89 ล 65","h08":"บ 05 ล 33","hd":"บ 12 ล 18 62","lk":"บ 33 ล 89","l11":"บ 59 ล 88","l12":"บ 40 ล 77","l14":"บ 45 ล 77","h13":"บ 14 ล 83","l15":"บ 76 ล 97","nv":"30 68 บ 64 ล 50","cn":"บ 02 ล 38","hv":"20 บ 56 ล 71","tv":"บ 10 ล 88","kv":"บ 76 ล 83","nw":"15 79 40 บ 32 ล 18","cv":"บ 98 ล 25","hw":"บ 05 ล 00","sv":"27 63 บ 21 ล 55","uv":"บ 21 39 79 ล 68","dv":"บ 25 30 43 ล 21","rv":"บ 02 69 90 ล 65","jv":"บ 25 ล 95"},"2026-12-11":{"l01":"43 58 74 บ 84 ล 99","l02":"ล 99","l03":"บ 27 ล 36","l04":"บ 76 85 ล 02","h02":"45 22 73 28","ls":"43 37","h03":"07 37","h04":"50 22","l08":"16 33","h05":"44 82","l09":"43 88","h06":"83 95","h08":"01 36","hd":"98 53 68","lk":"57 77","l11":"56 53","l12":"73 40","l13":"31 99","l14":"24 00","h13":"34 60","l15":"90 26","nv":"65 77","cn":"18 95 39 54","hv":"69 33 91","tv":"95 81 79 34","kv":"10 46","nw":"78 00","cv":"21 66","hw":"53 05","sv":"32 42 80","uv":"13 47 63 77","dv":"17 26 94 11","rv":"10 24 56 75","jv":"06 59"},"2026-12-12":{"l01":"61 20","l02":"33","l03":"87 66","l04":"67 00","h02":"54 45 06","ls":"09 28","h03":"26 39","h04":"87 22","l08":"53 22","h05":"86 29","l09":"67 28","h06":"82 44","h08":"87 55","hd":"10 99","lk":"68 26","l11":"68 33","l12":"38 55","l13":"95 25","l14":"54 81","h13":"53 60","l15":"69 66","nv":"67 11","cn":"58 06","hv":"53 42","tv":"57 11","kv":"60 88 13 45","nw":"98 47","cv":"70 51","hw":"07 22","sv":"19 21","uv":"91 94 00 78","dv":"96 17 65 98","rv":"34 67 70 79","jv":"10 29"},"2026-12-13":{"l01":"42 55","l02":"66","l03":"76 66","l04":"83 77","h02":"76 52","ls":"26 55","h03":"23 48","h04":"71 99","l08":"80 99","h05":"11 86","l09":"55 47","h06":"00 44","h08":"51 99","hd":"96 03","lk":"79 27","l11":"87 94","l12":"53 38","l13":"79 18","l14":"58 81","h13":"49 66","l15":"46 11","nv":"87 33","cn":"43 14","hv":"62 88","tv":"97 33","kv":"78 66","nw":"65 23","cv":"25 85","hw":"29 39","sv":"15 55","uv":"27 64 72 99","dv":"73 20 71 77","rv":"50 65 14 81","jv":"96 78"},"2026-12-14":{"h02":"บ 23 62 51 ล 22","l01":"29 05 98","l02":"70","l03":"26 66","l04":"65 55 38","ls":"35 88","h03":"95 88","h04":"82 86","l08":"52 00","h05":"05 66","l09":"97 66","h06":"75 12","h08":"84 99","hd":"56 22","lk":"56 52","l11":"27 11","l12":"48 77","l14":"70 88","h13":"95 41","l15":"12 84","nv":"68 29 06","cn":"56 41","hv":"58 62 46 57 18","tv":"76 00","kv":"65 55","nw":"54 00","cv":"54 62","hw":"78 29 64","l13":"75 77","sv":"76 44","uv":"47 39 72 95","dv":"26 63 83 55","rv":"82 23 39 40","jv":"01 30"}};
+const CLOSED={"2026-12-01":{"l01":"25 77 41 07 01","l02":"61 93","l03":"04 69","l04":"30 33 05","h02":"89 53 40 29","ls":"05 11","h03":"75 39","h04":"00 34","l08":"29 13","h05":"30 23","l09":"10 18","h06":"66 59","h08":"20 48","hd":"12 60 23 58","lk":"27 42","l11":"02 17","l12":"16 99","l14":"74 44","h13":"81 33","l15":"70 04","nv":"20 77 94","cn":"98 99 40 83 96","hv":"54 74 36 93","tv":"45 00 41","kv":"21 44 61 84","nw":"57 38","cv":"09 44","hw":"89 97","sv":"21 08 49","uv":"40 11 84 96","dv":"18 38 44 79","rv":"56 67 72 80","jv":"74 56"},"2026-12-02":{"l01":"77 66 28 53 98","l02":"58","l03":"21 80","l04":"45 33 09","h02":"45 50 86 41 49","ls":"62 03","h03":"01 39","h04":"56 36","l08":"85 17","h05":"06 30","l09":"62 99","h06":"65 82","h08":"93 88","hd":"65 33 25","lk":"86 14","l11":"42 34","l12":"71 35","l14":"78 99","h13":"47 58","l15":"57 00","nv":"76 52 39","cn":"09 33","hv":"87 66 48 84","tv":"56 77 03","kv":"56 33 69 17","nw":"87 69 80","cv":"23 55 81","hw":"90 88","sv":"43 08 29 96 70","uv":"43 32 51 93","dv":"75 21 51 79","rv":"92 95 66 94","jv":"84 41"},"2026-12-03":{"l01":"29 46 74 19 71","l02":"82","l03":"78 00","l04":"78 88 29","h02":"43 22 08 27","ls":"76 17","h03":"21 01","h04":"14 22","l08":"82 00","h05":"43 32","l09":"63 67","h06":"45 50","h08":"97 35","hd":"37 66 10","lk":"07 33","l11":"78 34","l12":"58 46","l14":"73 99","h13":"03 14","l15":"39 31","nv":"78 88 37","cn":"32 48 08 47","hv":"78 31 96 85","tv":"21 11 48 57 53","kv":"43 56","nw":"01 80","cv":"76 64","hw":"87 99","sv":"78 53 82","uv":"15 45 20 69","dv":"16 34 80 49","rv":"32 71 34 70","jv":"12 31"},"2026-12-04":{"l01":"17 53 29","l02":"58","l03":"31 05","l04":"29 08 39","h02":"67 08 31 84 30","ls":"43 17","h03":"07 84","h04":"87 77","l08":"55 33","h05":"82 71","l09":"40 11","h06":"40 26","h08":"95 18","hd":"34 44 70","lk":"04 37","l11":"49 11","l12":"81 23","l14":"46 99","h13":"90 84","l15":"73 71","nv":"67 11 86 03","cn":"90 99","hv":"32 31 60","tv":"90 77","kv":"01 22 31 39 97","nw":"90 02 53","cv":"24 41","hw":"98 44","sv":"09 22","uv":"04 79 88 90","dv":"89 06 22 42","rv":"25 32 47 73","jv":"01 88"},"2026-12-05":{"l01":"บ 98 04 ล 60","l02":"ล 28","l03":"บ 12 ล 00","l04":"บ 89 ล 22","h02":"บ 98 82 ล 50 19 52","ls":"บ 62 ล 33","h03":"บ 27 ล 65","h04":"บ 76 ล 35","l08":"บ 04 ล 77","h05":"บ 02 ล 72","l09":"บ 32 ล 41","h06":"บ 16 ล 66","h08":"บ 78 ล 85","hd":"บ 65 14 ล 66","lk":"บ 83 ล 55","l11":"บ 17 ล 99","l12":"บ 15 ล 99","h13":"บ 66 ล 61","l14":"บ 10 ล 55","l15":"บ 03 ล 73","nv":"บ 14 ล 77","cn":"บ 12 ล 86","hv":"บ 46 ล 44 41 82 28","tv":"บ 76 64 ล 70","kv":"บ 87 ล 00","nw":"บ 80 ล 53","cv":"บ 37 ล 91","hw":"บ 89 92 ล 95","sv":"บ 08 40 ล 57","uv":"บ 31 89 92 ล 83","dv":"บ 10 91 ล 33 67","rv":"บ 21 43 70 ล 81","jv":"บ 63 ล 81"},"2026-12-06":{"l01":"59 99 06 71 89","l02":"81 57 89 54 05","l03":"58 99","l04":"47 99","h02":"76 00 23 53 64","ls":"74 93","h03":"29 70","h04":"96 59","l08":"10 55","h05":"32 91","l09":"60 48","h06":"25 55","h08":"06 78","hd":"27 77 74","lk":"65 88","l11":"01 17","l12":"09 91","l14":"54 66","h13":"27 81","l15":"75 86","nv":"87 03","cn":"01 44 05 71","hv":"85 81 96","tv":"89 88","kv":"32 37","nw":"97 33","cv":"14 11","hw":"21 00","sv":"86 22 82 31 47","uv":"18 27 82 38","dv":"14 35 85 67","rv":"03 53 76 90","jv":"91 78"},"2026-12-07":{"l01":"94 97 80 64 68","l02":"11","l03":"60 35","l04":"08 11 59","h02":"78 11 72","ls":"64 00","h03":"71 70","h04":"90 73","l08":"86 12","h05":"90 44","l09":"42 00","h06":"11 65","h08":"10 35","hd":"62 94 17","lk":"06 48","l11":"18 22","l12":"20 16","l14":"95 98","h13":"64 86","l15":"50 84","nv":"83 15","cn":"98 00 81 18","hv":"72 22 15 05 02","tv":"28 44","kv":"67 66","nw":"54 35","cv":"36 44 91 82 74","hw":"09 99","sv":"60 00","uv":"09 25 47 69","dv":"12 60 17 69","rv":"14 19 74 29","jv":"92 66"},"2026-12-08":{"l01":"61 60 12 87 72","l02":"99 71","l03":"16 00","l04":"23 95 07 63","h02":"34 50 48","ls":"72 66","h03":"22 82","h04":"35 32","l08":"28 80","h05":"24 20","l09":"12 00","h06":"84 60","h08":"04 37","hd":"27 11 60","lk":"22 42","l11":"71 00","l12":"81 95","l14":"56 52","h13":"81 25","l15":"18 64","nv":"98 60","cn":"87 49","hv":"89 16 47","tv":"43 15 67","kv":"78 55 16 73 43","nw":"92 71","cv":"56 91","hw":"96 22","sv":"72 55 54 71 86","uv":"79 87 62 88","dv":"03 22 58 64","rv":"04 60 61 99","jv":"10 00"},"2026-12-09":{"l01":"87 68 07 20 56","l02":"77 93 17 02 36","l03":"36 11","l04":"89 14 93","h02":"56 34 38 57","ls":"63 92","h03":"14 02","h04":"51 60","l08":"98 34","h05":"96 45","l09":"08 41","h06":"05 84","h08":"23 68","hd":"54 62 97","lk":"02 89","l11":"89 56","l12":"05 44","l14":"31 99","h13":"49 21","l15":"97 20","nv":"75 89 53","cn":"40 00","hv":"43 31 17 69 03","tv":"83 44","kv":"23 43","nw":"35 71","cv":"86 91","hw":"68 77","sv":"94 07","uv":"03 05 68 88","dv":"56 23 38 57","rv":"31 65 87 75","jv":"95 33"},"2026-12-10":{"l01":"89 04 19 17 03","l02":"00","l03":"52 64","l04":"บ 48 ล 33","h02":"13 05 บ 89 ล 34","ls":"บ 16 ล 94","h03":"บ 08 ล 26","h04":"บ 75 ล 99 96","l08":"บ 10 ล 99","h05":"บ 66 ล 82","l09":"บ 74 ล 21","h06":"บ 89 ล 65","h08":"บ 05 ล 33","hd":"บ 12 ล 18 62","lk":"บ 33 ล 89","l11":"บ 59 ล 88","l12":"บ 40 ล 77","l14":"บ 45 ล 77","h13":"บ 14 ล 83","l15":"บ 76 ล 97","nv":"30 68 บ 64 ล 50","cn":"บ 02 ล 38","hv":"20 บ 56 ล 71","tv":"บ 10 ล 88","kv":"บ 76 ล 83","nw":"15 79 40 บ 32 ล 18","cv":"บ 98 ล 25","hw":"บ 05 ล 00","sv":"27 63 บ 21 ล 55","uv":"บ 21 39 79 ล 68","dv":"บ 25 30 43 ล 21","rv":"บ 02 69 90 ล 65","jv":"บ 25 ล 95"},"2026-12-11":{"l01":"43 58 74 บ 84 ล 99","l02":"ล 99","l03":"บ 27 ล 36","l04":"บ 76 85 ล 02","h02":"45 22 73 28","ls":"43 37","h03":"07 37","h04":"50 22","l08":"16 33","h05":"44 82","l09":"43 88","h06":"83 95","h08":"01 36","hd":"98 53 68","lk":"57 77","l11":"56 53","l12":"73 40","l13":"31 99","l14":"24 00","h13":"34 60","l15":"90 26","nv":"65 77","cn":"18 95 39 54","hv":"69 33 91","tv":"95 81 79 34","kv":"10 46","nw":"78 00","cv":"21 66","hw":"53 05","sv":"32 42 80","uv":"13 47 63 77","dv":"17 26 94 11","rv":"10 24 56 75","jv":"06 59"},"2026-12-12":{"l01":"61 20","l02":"33","l03":"87 66","l04":"67 00","h02":"54 45 06","ls":"09 28","h03":"26 39","h04":"87 22","l08":"53 22","h05":"86 29","l09":"67 28","h06":"82 44","h08":"87 55","hd":"10 99","lk":"68 26","l11":"68 33","l12":"38 55","l13":"95 25","l14":"54 81","h13":"53 60","l15":"69 66","nv":"67 11","cn":"58 06","hv":"53 42","tv":"57 11","kv":"60 88 13 45","nw":"98 47","cv":"70 51","hw":"07 22","sv":"19 21","uv":"91 94 00 78","dv":"96 17 65 98","rv":"34 67 70 79","jv":"10 29"},"2026-12-13":{"l01":"42 55","l02":"66","l03":"76 66","l04":"83 77","h02":"76 52","ls":"26 55","h03":"23 48","h04":"71 99","l08":"80 99","h05":"11 86","l09":"55 47","h06":"00 44","h08":"51 99","hd":"96 03","lk":"79 27","l11":"87 94","l12":"53 38","l13":"79 18","l14":"58 81","h13":"49 66","l15":"46 11","nv":"87 33","cn":"43 14","hv":"62 88","tv":"97 33","kv":"78 66","nw":"65 23","cv":"25 85","hw":"29 39","sv":"15 55","uv":"27 64 72 99","dv":"73 20 71 77","rv":"50 65 14 81","jv":"96 78"},"2026-12-14":{"h02":"บ 23 62 51 ล 22","l01":"29 05 98","l02":"70","l03":"26 66","l04":"65 55 38","ls":"35 88","h03":"95 88","h04":"82 86","l08":"52 00","h05":"05 66","l09":"97 66","h06":"75 12","h08":"84 99","hd":"56 22","lk":"56 52","l11":"27 11","l12":"48 77","l14":"70 88","h13":"95 41","l15":"12 84","nv":"68 29 06","cn":"56 41","hv":"58 62 46 57 18","tv":"76 00","kv":"65 55","nw":"54 00","cv":"54 62","hw":"78 29 64","l13":"75 77","sv":"76 44","uv":"47 39 72 95","dv":"26 63 83 55","rv":"82 23 39 40","jv":"01 30","djs":"08 50"}};
 function closedStats(){let n=0,hl=0,ht=0,lot=0;const hits=[];for(const d in CLOSED)for(const k in CLOSED[d]){if(!LOT[k])continue;const r=rowsOf(k).find(x=>x.d===d);if(!r)continue;lot++;const c=cParse(CLOSED[d][k]);n+=c.length;c.forEach(x=>cHit(x,r).forEach(h=>{h.startsWith("ล่าง")?hl++:ht++;hits.push(k+" "+h)}))}return{n,hl,ht,lot,hits}}
 function addClosed(){document.getElementById("closedcard")?.remove();const k=$("lot").value,days=Object.keys(CLOSED).sort(),d=days.at(-1),list=CLOSED[d]?.[k];const pc=document.getElementById("predcard")||document.getElementById("tplbtn")?.closest(".card");if(!pc)return;
 const c=document.createElement("div");c.className="card";c.id="closedcard";const st=closedStats(),nm=k=>[...$("lot").options].find(o=>o.value===k)?.textContent||k;
@@ -10185,7 +10577,7 @@ return "<style>.czw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.czt{f
 "<tr><td><b>รวม</b></td><td class=czn><b class=okc>"+T.hl+"</b></td><td class=czn><b class=okc>"+T.ht+"</b></td><td class=czn><b class=swc>"+T.x+"</b></td><td class=czn><b class=rvc>"+T.r+"</b></td><td></td></tr></table>"+
 (top?"<div style='margin-top:10px'><b>หวยที่เลขปิดออกตรงบ่อย</b><div>"+top+"</div></div>":"")+
 "<div class=mu style='margin-top:8px'>✅ ตรง = ออกเลขเดียวกันฝั่งเดียวกัน · 🔄 สลับฝั่ง = เลขเดียวกันแต่ออกอีกฝั่ง · 🔁 กลับ = ออกเป็นตัวกลับ · การตัดสินว่าสูงกว่าปกติใช้เฉพาะ ✅ ตรง (z ≥ 2.58)</div></div>"}
-(()=>{const st=document.createElement("style");st.textContent=".czbox{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card);box-shadow:var(--sh)}.czbox h3{margin:0 0 2px;font-size:1.05em}.czbox table{margin-top:8px}.czsub{font-size:.72em;font-weight:400;color:var(--mu);opacity:.65}.czn{text-align:center}.cz{display:inline-block;border-radius:999px;padding:2px 10px;margin:2px;font-size:.88em;white-space:nowrap;border:1px solid transparent}.cz.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}tr.czhit td{background:color-mix(in srgb,var(--ok) 5%,transparent)}.czhl{border:2px solid var(--sw)}.czstars{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.czsc{flex:1 1 120px;border:1px solid color-mix(in srgb,var(--sw) 50%,transparent);background:color-mix(in srgb,var(--sw) 10%,transparent);border-radius:12px;padding:8px 10px;text-align:center}.czsc.won{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.czbig{font-size:1.9em;font-weight:800;line-height:1.2}.czgrp{flex:0 1 auto;min-width:150px}.czgname{font-weight:700;font-size:.9em;margin-bottom:4px}.czrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.czn1{padding:4px 8px;border-radius:10px;min-width:56px}.czn1.hit{background:color-mix(in srgb,var(--ok) 22%,transparent);outline:2px solid var(--ok)}.czn1.swh{background:color-mix(in srgb,var(--sw) 20%,transparent);outline:2px solid var(--sw)}.czres{margin-top:6px;font-size:.85em;color:var(--mu)}.okc{color:var(--ok);font-weight:700;font-size:.8em}.swc{color:var(--sw);font-weight:700;font-size:.8em}.czsc.czgrp.won{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:var(--ok)}.czn1.hit{background:color-mix(in srgb,var(--ok) 18%,var(--card));outline:2px solid var(--ok)}.czn1.hit .okc,.czsc.won .okc{color:var(--ok)}.czn1.rvh{background:color-mix(in srgb,var(--rv) 16%,var(--card));outline:2px solid var(--rv)}.rvc{color:var(--rv);font-weight:700;font-size:.8em}.czgrp{min-width:0;padding:5px 8px;border-radius:10px}.czhl .czstars{gap:6px}.czgrp .czbig{font-size:1.3em;line-height:1.15}.czgrp .czn1{padding:2px 5px;min-width:38px}.czgrp .czrow{gap:2px}.czgrp .czgname{font-size:.8em;margin-bottom:1px}.czgrp .czsub{font-size:.66em}.czgrp .czres{margin-top:2px;font-size:.75em}.czgrp .czwin{font-size:.66em;padding:0 6px}.czgrp .okc,.czgrp .swc,.czgrp .rvc{font-size:.7em}.czhl .czstars{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));grid-auto-rows:1fr;gap:6px}.czhl .czgrp .czrow{flex-wrap:nowrap}.czhl .czgrp{display:flex;flex-direction:column;justify-content:space-between;min-height:96px}.czhl .czgrp .czrow{flex:1;align-items:center}.czhl .czgrp .czrow{align-items:flex-start}.czfire{font-size:.45em;margin-left:1px;vertical-align:super}.czfoot{margin-top:6px;font-size:.72em;color:var(--mu);line-height:1.5}.czfoot b{font-weight:600}.czhl .dbc{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:.92em}.dbc.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.dbc.up{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold-hi)}.dbc.rv{background:color-mix(in srgb,var(--rv) 16%,transparent);color:var(--ivory)}.dbc small{font-weight:400;opacity:.8}.wfb{display:inline-block;font-size:.85em;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--mu) 12%,transparent);color:var(--mu)}.wfb.hi{background:color-mix(in srgb,var(--sw) 16%,transparent);color:var(--gold-hi);font-weight:600}.wfb.lo{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal-tx)}.czsc.czgrp.rvp{background:color-mix(in srgb,var(--rv) 10%,var(--card));border-color:var(--rv)}.czsc.czgrp.lost{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:var(--bad)}.dsum tr:not(.grph)>:nth-child(8){background:color-mix(in srgb,#F1DFA6 32%,var(--navy-2));border-left:1px solid color-mix(in srgb,var(--gold-hi) 55%,transparent);border-right:1px solid color-mix(in srgb,var(--gold-hi) 55%,transparent);font-weight:700}.dsum tr:first-child>th:nth-child(8){background:#F1DFA6;color:var(--navy);border-radius:8px 8px 0 0}.grph td{background:color-mix(in srgb,var(--ac) 14%,transparent);font-weight:700;font-size:.85em;padding:4px 8px}.czwin{display:inline-block;margin:2px 0;padding:0 8px;border-radius:999px;font-size:.78em;font-weight:700;color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.czsc.swp{border-color:var(--sw);background:color-mix(in srgb,var(--sw) 14%,transparent)}.cz.sw{background:color-mix(in srgb,var(--sw) 14%,transparent);border-color:color-mix(in srgb,var(--sw) 40%,transparent)}.cz.czstar{background:color-mix(in srgb,var(--sw) 18%,transparent);border-color:var(--sw)}";document.head.appendChild(st)})();
+(()=>{const st=document.createElement("style");st.textContent=".czbox{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card);box-shadow:var(--sh)}.czbox h3{margin:0 0 2px;font-size:1.05em}.czbox table{margin-top:8px}.czsub{font-size:.72em;font-weight:400;color:var(--mu);opacity:.65}.czn{text-align:center}.cz{display:inline-block;border-radius:999px;padding:2px 10px;margin:2px;font-size:.88em;white-space:nowrap;border:1px solid transparent}.cz.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}tr.czhit td{background:color-mix(in srgb,var(--ok) 5%,transparent)}.czhl{border:2px solid var(--sw)}.czstars{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.czsc{flex:1 1 120px;border:1px solid color-mix(in srgb,var(--sw) 50%,transparent);background:color-mix(in srgb,var(--sw) 10%,transparent);border-radius:12px;padding:8px 10px;text-align:center}.czsc.won{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.czbig{font-size:1.9em;font-weight:800;line-height:1.2}.czgrp{flex:0 1 auto;min-width:150px}.czgname{font-weight:700;font-size:.9em;margin-bottom:4px}.czrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.czn1{padding:4px 8px;border-radius:10px;min-width:56px}.czn1.hit{background:color-mix(in srgb,var(--ok) 22%,transparent);outline:2px solid var(--ok)}.czn1.swh{background:color-mix(in srgb,var(--sw) 20%,transparent);outline:2px solid var(--sw)}.czres{margin-top:6px;font-size:.85em;color:var(--mu)}.okc{color:var(--ok);font-weight:700;font-size:.8em}.swc{color:var(--sw);font-weight:700;font-size:.8em}.czsc.czgrp.won{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:var(--ok)}.czn1.hit{background:color-mix(in srgb,var(--ok) 18%,var(--card));outline:2px solid var(--ok)}.czn1.hit .okc,.czsc.won .okc{color:var(--ok)}.czn1.rvh{background:color-mix(in srgb,var(--rv) 16%,var(--card));outline:2px solid var(--rv)}.rvc{color:var(--rv);font-weight:700;font-size:.8em}.czgrp{min-width:0;padding:5px 8px;border-radius:10px}.czhl .czstars{gap:6px}.czgrp .czbig{font-size:1.3em;line-height:1.15}.czgrp .czn1{padding:2px 5px;min-width:38px}.czgrp .czrow{gap:2px}.czgrp .czgname{font-size:.8em;margin-bottom:1px}.czgrp .czsub{font-size:.66em}.czgrp .czres{margin-top:2px;font-size:.75em}.czgrp .czwin{font-size:.66em;padding:0 6px}.czgrp .okc,.czgrp .swc,.czgrp .rvc{font-size:.7em}.czhl .czstars{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));grid-auto-rows:1fr;gap:6px}.czhl .czgrp .czrow{flex-wrap:nowrap}.czhl .czgrp{display:flex;flex-direction:column;justify-content:space-between;min-height:96px}.czhl .czgrp .czrow{flex:1;align-items:center}.czhl .czgrp .czrow{align-items:flex-start}.czfire{font-size:.45em;margin-left:1px;vertical-align:super}.czfoot{margin-top:6px;font-size:.72em;color:var(--mu);line-height:1.5}.czfoot b{font-weight:600}.czhl .dbc{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:.92em}.dbc.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.dbc.up{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold-hi)}.dbc.rv{background:color-mix(in srgb,var(--rv) 16%,transparent);color:var(--ivory)}.dbc small{font-weight:400;opacity:.8}.wfb{display:inline-block;font-size:.85em;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--mu) 12%,transparent);color:var(--mu)}.wfb.hi{background:color-mix(in srgb,var(--sw) 16%,transparent);color:var(--gold-hi);font-weight:600}.wfb.lo{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal-tx)}.czsc.czgrp.rvp{background:color-mix(in srgb,var(--rv) 10%,var(--card));border-color:var(--rv)}.czsc.czgrp.lost{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:var(--bad)}.dsum tr:not(.grph)>:nth-child(8){background:color-mix(in srgb,#E8C25E 42%,var(--navy-2));color:#FFF6D8;border-left:1px solid color-mix(in srgb,var(--gold-hi) 55%,transparent);border-right:1px solid color-mix(in srgb,var(--gold-hi) 55%,transparent);font-weight:700}.dsum tr:first-child>th:nth-child(8){background:#F1DFA6;color:var(--navy);border-radius:8px 8px 0 0}.grph td{background:color-mix(in srgb,var(--ac) 14%,transparent);font-weight:700;font-size:.85em;padding:4px 8px}.czwin{display:inline-block;margin:2px 0;padding:0 8px;border-radius:999px;font-size:.78em;font-weight:700;color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.czsc.swp{border-color:var(--sw);background:color-mix(in srgb,var(--sw) 14%,transparent)}.cz.sw{background:color-mix(in srgb,var(--sw) 14%,transparent);border-color:color-mix(in srgb,var(--sw) 40%,transparent)}.cz.czstar{background:color-mix(in srgb,var(--sw) 18%,transparent);border-color:var(--sw)}";document.head.appendChild(st)})();
 function lotOrd(k){let i=0;for(const g in LOT_GROUPS){const j=LOT_GROUPS[g].indexOf(k);if(j>=0)return i+j;i+=100}return 9999}
 function lotGrp(k){for(const g in LOT_GROUPS)if(LOT_GROUPS[g].includes(k))return g;return "อื่น ๆ"}
 function lotKeys(o){return Object.keys(o||{}).sort((a,b)=>lotOrd(a)-lotOrd(b))}
@@ -10281,7 +10673,7 @@ $("go").onclick=run;$("add").onclick=()=>{parse($("imp").value);LOT[$("lot").val
 </script></main><div id="jkPanel" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:999;align-items:center;justify-content:center"><div style="background:var(--card,#fff);border-radius:14px;padding:16px 18px;max-width:560px;width:92%;max-height:82vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🔄 ผลจาก exphuay.com</h2><button type="button" id="jkClose">ปิด</button></div><div id="jkBody" class="mu" style="margin-top:8px"></div></div></div>
 <script>
 // ===== ดึงผลวันนี้จาก exphuay.com (ผ่าน serve.js ในเครื่อง) — ยืนยันก่อนบันทึกทุกครั้ง =====
-const JK_SLUG={luangnamtha:"lnt",baac:"bk",gsb:"gsb",goverment:"gov",magnum4d:"my",laosdevelops:"lp",sgx:"sg",set:"te",bsesn:"ind",egx30:"eg",gdaxi:"de",ftse100:"uk","dowjones-visa":"wdj","salavan-visa":"wsl","luangprabang-visa":"wlb","vientiane-visa":"wvt","lao-visa":"wlo","nikkei-visa-morning":"wnk","szse-visa-morning":"wcn","hangseng-visa-morning":"whs","hongkong-visa":"whk","nikkei-visa-afternoon":"wnp","szse-visa-afternoon":"wcp","hangseng-visa-afternoon":"whp","hanoi-visa":"whn","ftse-visa":"wuk","dax-visa":"wde","moexbluechip-visa":"wru",luangprabangv:"lpv",vientiane:"vtv",laosaov:"lsa",champasak:"lcp",pongsali:"lpg",laopakses:"lpk",patuxayspc:"lps",santipapspc:"lss",danangv:"dnv",haglv:"hgv",vv_xdj:"xdj",vv_xsp:"xsp",vv_xnq:"xnq",vv_xnk:"xnk",vv_xcn:"xcn",vv_xhs:"xhs",vv_xtw:"xtw",vv_xnp:"xnp",vv_xcp:"xcp",vv_xhp:"xhp",vv_xtp:"xtp",vv_xuk:"xuk",vv_xde:"xde",vv_xru:"xru",savannakhet:"lsv",savannakhetv:"lsw",vvip:"lvv",chaisomboon:"lcs",dji:"dj","nikkei-morning":"nk","szse-morning":"cs","hsi-morning":"hs",twse:"tw","nikkei-afternoon":"np",ktop30:"kr","szse-afternoon":"cp","hsi-afternoon":"hp",moexbc:"ru",
+const JK_SLUG={dowjonestar:"djs",luangnamtha:"lnt",baac:"bk",gsb:"gsb",goverment:"gov",magnum4d:"my",laosdevelops:"lp",sgx:"sg",set:"te",bsesn:"ind",egx30:"eg",gdaxi:"de",ftse100:"uk","dowjones-visa":"wdj","salavan-visa":"wsl","luangprabang-visa":"wlb","vientiane-visa":"wvt","lao-visa":"wlo","nikkei-visa-morning":"wnk","szse-visa-morning":"wcn","hangseng-visa-morning":"whs","hongkong-visa":"whk","nikkei-visa-afternoon":"wnp","szse-visa-afternoon":"wcp","hangseng-visa-afternoon":"whp","hanoi-visa":"whn","ftse-visa":"wuk","dax-visa":"wde","moexbluechip-visa":"wru",luangprabangv:"lpv",vientiane:"vtv",laosaov:"lsa",champasak:"lcp",pongsali:"lpg",laopakses:"lpk",patuxayspc:"lps",santipapspc:"lss",danangv:"dnv",haglv:"hgv",vv_xdj:"xdj",vv_xsp:"xsp",vv_xnq:"xnq",vv_xnk:"xnk",vv_xcn:"xcn",vv_xhs:"xhs",vv_xtw:"xtw",vv_xnp:"xnp",vv_xcp:"xcp",vv_xhp:"xhp",vv_xtp:"xtp",vv_xuk:"xuk",vv_xde:"xde",vv_xru:"xru",savannakhet:"lsv",savannakhetv:"lsw",vvip:"lvv",chaisomboon:"lcs",dji:"dj","nikkei-morning":"nk","szse-morning":"cs","hsi-morning":"hs",twse:"tw","nikkei-afternoon":"np",ktop30:"kr","szse-afternoon":"cp","hsi-afternoon":"hp",moexbc:"ru",
 xsktvn:"h01",hanoiasean:"h02",xosohd:"h03",minhngocstar:"h04",minhngoctv:"h05",xosoredcross:"h06",xstachroi:"h07",xsthm:"h09",xosounion:"h08",xosokqx:"h10",minhngoc:"hm",xosokqxvip:"h11",mlnhngo:"hn",xosodevelop:"hd",ketqua4d:"h12",xsdky:"h14",xosoextra:"h13",
 laopatuxay:"l01",laosantipap:"l02",laocitizen:"l03",laoextra:"l04",laochowlottery:"l05","laopattana-morning":"l06",laotv:"ls",laosspecial:"l07",laoshd:"l08",laostars:"l09",laounion:"lk",laosasean:"l11",laounionvip:"l12",laosvip:"l13",laostarsvip:"l14",laoredcross:"l15",
 "dowjones-vip":"jv","nikkei-vip-morning":"nv","szse-vip-morning":"cn","hsi-vip-morning":"hv","twse-vip":"tv","ktop30-vip":"kv","nikkei-vip-afternoon":"nw","szse-vip-afternoon":"cv","hsi-vip-afternoon":"hw","sgx-vip":"sv","england-vip":"uv","germany-vip":"dv","russia-vip":"rv",euluckynumber:"eu"};
@@ -10309,7 +10701,7 @@ const JK_NORM=s=>String(s).toLowerCase().replace(/[​-‏⁠️]/g,'').replace(
 const JK_ALIAS=(()=>{const A={};[...document.getElementById('lot').options].forEach(o=>A[JK_NORM(o.text)]=o.value);
 Object.entries({dj:'ดาวโจนส์',nk:'นิเคอิเช้า|นิคเคอิเช้า',cs:'จีนเช้า',hs:'ฮั่งเส็งเช้า',tw:'ไต้หวัน',np:'นิเคอิบ่าย|นิคเคอิบ่าย',kr:'เกาหลี',cp:'จีนบ่าย',hp:'ฮั่งเส็งบ่าย',sg:'สิงคโปร์',te:'ไทยปิดเย็น|ไทยเย็น',ind:'อินเดีย',my:'มาเลย์|มาเลเซีย',eg:'อียิปต์',uk:'อังกฤษ',de:'เยอรมัน',ru:'รัสเซีย',
 jv:'ดาวโจนส์vip',nv:'นิคเคอิvipเช้า|นิเคอิvipเช้า|นิเคอิเช้าvip',cn:'จีนvipเช้า|จีนเช้าvip',hv:'ฮั่งเส็งvipเช้า|ฮั่งเส็งเช้าvip',tv:'ไต้หวันvip',kv:'เกาหลีvip',nw:'นิบ่ายvip|นิเคอิบ่ายvip|นิคเคอิvipบ่าย',cv:'จีนบ่ายvip|จีนvipบ่าย',hw:'ฮั่งบ่ายvip|ฮั่งเส็งบ่ายvip|ฮั่งเส็งvipบ่าย',sv:'สิงคโปร์vip|สิงค์โปร์vip',uv:'อังกฤษvip',dv:'เยอรมันvip',rv:'รัสเซียvip',
-l01:'ลาวประตูชัย|ประตูชัย',l02:'ลาวสันติภาพ|สันติภาพ',l03:'ประชาชนลาว',xdj:'ดาวโจนส์ VVIP|ดาวโจนส์VVIP',xsp:'S&P500 VVIP|S&P 500 VVIP|SP500 VVIP|เอสแอนด์พี VVIP',xnq:'แนสแด็ก100 VVIP|แนสแด็ก 100 VVIP|Nasdaq100 VVIP|Nasdaq 100 VVIP',xnk:'นิเคอิ VVIP เช้า|นิเคอิเช้า VVIP|นิเคอิVVIPเช้า|นิคเคอิ VVIP เช้า',xcn:'จีน VVIP เช้า|จีนเช้า VVIP|จีนVVIPเช้า',xhs:'ฮั่งเส็ง VVIP เช้า|ฮั่งเส็งเช้า VVIP|ฮั่งเส็งVVIPเช้า',xtw:'ไต้หวัน VVIP เช้า|ใต้หวัน VVIP เช้า|ไต้หวันเช้า VVIP|ใต้หวันเช้า VVIP',xnp:'นิเคอิ VVIP บ่าย|นิเคอิบ่าย VVIP|นิเคอิVVIPบ่าย|นิคเคอิ VVIP บ่าย',xcp:'จีน VVIP บ่าย|จีนบ่าย VVIP|จีนVVIPบ่าย',xhp:'ฮั่งเส็ง VVIP บ่าย|ฮั่งเส็งบ่าย VVIP|ฮั่งเส็งVVIPบ่าย',xtp:'ไต้หวัน VVIP บ่าย|ใต้หวัน VVIP บ่าย|ไต้หวันบ่าย VVIP|ใต้หวันบ่าย VVIP',xuk:'อังกฤษ VVIP|อังกฤษVVIP',xde:'เยอรมัน VVIP|เยอรมันVVIP',xru:'รัสเซีย VVIP|รัสเซียVVIP',wdj:'ดาวโจนส์ VISA|ดาวโจนส์VISA|ดาวโจนส์ วีซ่า',wsl:'ลาวสาละวัน VISA|สาละวัน VISA|สาละวันVISA|สาละวัน วีซ่า',wlb:'ลาวหลวงพระบาง VISA|หลวงพระบาง VISA|หลวงพระบางVISA|หลวงพระบาง วีซ่า',wvt:'ลาวเวียงจันทน์ VISA|เวียงจันทน์ VISA|เวียงจันทร์ VISA|เวียงจันทน์VISA|เวียงจันทร์VISA|เวียงจันทน์ วีซ่า',wlo:'ลาว VISA|ลาวVISA|ลาววีซ่า|ลาว วีซ่า',wnk:'นิเคอิ VISA เช้า|นิเคอิเช้า VISA|นิเคอิVISAเช้า|นิคเคอิ VISA เช้า',wcn:'จีน VISA เช้า|จีนเช้า VISA|จีนVISAเช้า',whs:'ฮั่งเส็ง VISA เช้า|ฮั่งเส็งเช้า VISA|ฮั่งเส็งVISAเช้า',whk:'ฮ่องกง VISA|ฮ่องกงVISA|ฮ่องกง วีซ่า',wnp:'นิเคอิ VISA บ่าย|นิเคอิบ่าย VISA|นิเคอิVISAบ่าย|นิคเคอิ VISA บ่าย',wcp:'จีน VISA บ่าย|จีนบ่าย VISA|จีนVISAบ่าย',whp:'ฮั่งเส็ง VISA บ่าย|ฮั่งเส็งบ่าย VISA|ฮั่งเส็งVISAบ่าย',whn:'ฮานอย VISA|ฮานอยVISA|ฮานอย วีซ่า',wuk:'อังกฤษ VISA|อังกฤษVISA',wde:'เยอรมัน VISA|เยอรมันVISA',wru:'รัสเซีย VISA|รัสเซียVISA',lnt:'ลาวหลวงน้ำท่า|หลวงน้ำท่า|หวยลาวหลวงน้ำท่า|ลาวหลวงน้ำทา',lps:'ลาวประตูชัยพิเศษ|ประตูชัยพิเศษ|ลาวประตูชัย พิเศษ|ประตูชัย พิเศษ',lss:'ลาวสันติภาพพิเศษ|สันติภาพพิเศษ|ลาวสันติภาพ พิเศษ|สันติภาพ พิเศษ',lsa:'ลาวเช้า V|ลาวเช้าV|ลาวเช้า วี',lcp:'ลาวจำปาศักดิ์ V|จำปาศักดิ์ V|จำปาศักดิ์V|ลาวจำปาศักดิ์V|จำปาสัก V|จำปาศักดิ์ v',lpg:'ลาวพงสาลี|พงสาลี|ลาวผ้งสาลี',lpk:'ลาวปากเซ|ปากเซ|ลาวปากเซ่',vtv:'ลาวเวียงจันทร์ V|ลาวเวียงจันทร์V|เวียงจันทร์ V|เวียงจันทร์V|ลาวเวียงจันทน์ V|เวียงจันทน์ V|เวียงจันทน์V|เวียงจัน V',dnv:'ดานัง V|ดานังV|ฮานอยดานัง V|ดานัง',hgv:'ฮองอันห์ยาลาย V|ฮองอันห์ยาลายV|ฮองอันห์ V|ฮองอันห์|ยาลาย V|ฮวงอันห์ยาลาย V',lpv:'ลาวหลวงพระบาง V|หลวงพระบาง V|หลวงพระบางV|ลาวหลวงพระบางV',lsw:'ลาวสะหวันนะเขต V|ลาวสะหวันนะเขตV|สะหวันนะเขต V|สะหวันนะเขตV|ลาวสะหวัน V|ลาวสุวรรณเขต V|ลาวสุวรณเขต V',lcs:'ลาวไชยสมบูรณ์|หวยลาวไชยสมบูรณ์|ไชยสมบูรณ์|ลาวไชสมบูน|ไชสมบูน|ลาวไชยสมบูรณ',lvv:'ลาว VVIP|ลาวVVIP|ลาววีวีไอพี|LAOVIP|ลาว วีวีไอพี',lsv:'ลาวสะหวันนะเขต|ลาวสะหวัน|สะหวันนะเขต|ลาวสุวรรณเขต|ลาวสุวรณเขต|สุวรรณเขต|ลาวสะหวันนะเขด',l05:'ลาวเช้า',l04:'ลาวextra',h01:'ฮานอยเช้า',l06:'ลาวพัฒนาเช้า',h02:'ฮานอยอาเซียน|นอยอาเซียน',ls:'ลาวtv|ลาวทีวี',h03:'ฮานอยhd',l07:'ลาวพิเศษ',h04:'ฮานอยสตาร์',l08:'ลาวhd',h05:'ฮานอยtv|ฮานอยทีวี',l09:'ลาวสตาร์',h07:'ฮานอยเฉพาะกิจ',h06:'ฮานอยกาชาด',h09:'ฮานอยพิเศษ',h08:'ฮานอยสามัคคี',hm:'ฮานอยปกติ',h10:'เวียดนามปกติ',hn:'ฮานอยvip',hd:'ฮานอยพัฒนา',h11:'เวียดนามvip',lp:'ลาวพัฒนา',lk:'ลาวสามัคคี',l11:'ลาวอาเซียน',h12:'ฮานอย4d',l12:'ลาวสามัคคีvip',l13:'ลาวvip',l14:'ลาวสตาร์vip',h13:'ฮานอยextra',h14:'ฮานอยดึก',l15:'ลาวกาชาด',eu:'หวยยูโร|ยูโร',gsb:'ออมสิน',gov:'รัฐบาล|รัฐบาลไทย|หวยรัฐบาล',bk:'ธกส|ธ.ก.ส.'}).forEach(([k,v])=>v.split('|').forEach(n=>A[JK_NORM(n)]=k));return A})();
+l01:'ลาวประตูชัย|ประตูชัย',l02:'ลาวสันติภาพ|สันติภาพ',l03:'ประชาชนลาว',xdj:'ดาวโจนส์ VVIP|ดาวโจนส์VVIP',xsp:'S&P500 VVIP|S&P 500 VVIP|SP500 VVIP|เอสแอนด์พี VVIP',xnq:'แนสแด็ก100 VVIP|แนสแด็ก 100 VVIP|Nasdaq100 VVIP|Nasdaq 100 VVIP',xnk:'นิเคอิ VVIP เช้า|นิเคอิเช้า VVIP|นิเคอิVVIPเช้า|นิคเคอิ VVIP เช้า',xcn:'จีน VVIP เช้า|จีนเช้า VVIP|จีนVVIPเช้า',xhs:'ฮั่งเส็ง VVIP เช้า|ฮั่งเส็งเช้า VVIP|ฮั่งเส็งVVIPเช้า',xtw:'ไต้หวัน VVIP เช้า|ใต้หวัน VVIP เช้า|ไต้หวันเช้า VVIP|ใต้หวันเช้า VVIP',xnp:'นิเคอิ VVIP บ่าย|นิเคอิบ่าย VVIP|นิเคอิVVIPบ่าย|นิคเคอิ VVIP บ่าย',xcp:'จีน VVIP บ่าย|จีนบ่าย VVIP|จีนVVIPบ่าย',xhp:'ฮั่งเส็ง VVIP บ่าย|ฮั่งเส็งบ่าย VVIP|ฮั่งเส็งVVIPบ่าย',xtp:'ไต้หวัน VVIP บ่าย|ใต้หวัน VVIP บ่าย|ไต้หวันบ่าย VVIP|ใต้หวันบ่าย VVIP',xuk:'อังกฤษ VVIP|อังกฤษVVIP',xde:'เยอรมัน VVIP|เยอรมันVVIP',xru:'รัสเซีย VVIP|รัสเซียVVIP',wdj:'ดาวโจนส์ VISA|ดาวโจนส์VISA|ดาวโจนส์ วีซ่า',wsl:'ลาวสาละวัน VISA|สาละวัน VISA|สาละวันVISA|สาละวัน วีซ่า',wlb:'ลาวหลวงพระบาง VISA|หลวงพระบาง VISA|หลวงพระบางVISA|หลวงพระบาง วีซ่า',wvt:'ลาวเวียงจันทน์ VISA|เวียงจันทน์ VISA|เวียงจันทร์ VISA|เวียงจันทน์VISA|เวียงจันทร์VISA|เวียงจันทน์ วีซ่า',wlo:'ลาว VISA|ลาวVISA|ลาววีซ่า|ลาว วีซ่า',wnk:'นิเคอิ VISA เช้า|นิเคอิเช้า VISA|นิเคอิVISAเช้า|นิคเคอิ VISA เช้า',wcn:'จีน VISA เช้า|จีนเช้า VISA|จีนVISAเช้า',whs:'ฮั่งเส็ง VISA เช้า|ฮั่งเส็งเช้า VISA|ฮั่งเส็งVISAเช้า',whk:'ฮ่องกง VISA|ฮ่องกงVISA|ฮ่องกง วีซ่า',wnp:'นิเคอิ VISA บ่าย|นิเคอิบ่าย VISA|นิเคอิVISAบ่าย|นิคเคอิ VISA บ่าย',wcp:'จีน VISA บ่าย|จีนบ่าย VISA|จีนVISAบ่าย',whp:'ฮั่งเส็ง VISA บ่าย|ฮั่งเส็งบ่าย VISA|ฮั่งเส็งVISAบ่าย',whn:'ฮานอย VISA|ฮานอยVISA|ฮานอย วีซ่า',wuk:'อังกฤษ VISA|อังกฤษVISA',wde:'เยอรมัน VISA|เยอรมันVISA',wru:'รัสเซีย VISA|รัสเซียVISA',djs:'ดาวโจนส์สตาร์|ดาวโจนส์ Star|ดาวโจนส์star|ดาวโจนส์ สตาร์|Dowjones Star',lnt:'ลาวหลวงน้ำท่า|หลวงน้ำท่า|หวยลาวหลวงน้ำท่า|ลาวหลวงน้ำทา',lps:'ลาวประตูชัยพิเศษ|ประตูชัยพิเศษ|ลาวประตูชัย พิเศษ|ประตูชัย พิเศษ',lss:'ลาวสันติภาพพิเศษ|สันติภาพพิเศษ|ลาวสันติภาพ พิเศษ|สันติภาพ พิเศษ',lsa:'ลาวเช้า V|ลาวเช้าV|ลาวเช้า วี',lcp:'ลาวจำปาศักดิ์ V|จำปาศักดิ์ V|จำปาศักดิ์V|ลาวจำปาศักดิ์V|จำปาสัก V|จำปาศักดิ์ v',lpg:'ลาวพงสาลี|พงสาลี|ลาวผ้งสาลี',lpk:'ลาวปากเซ|ปากเซ|ลาวปากเซ่',vtv:'ลาวเวียงจันทร์ V|ลาวเวียงจันทร์V|เวียงจันทร์ V|เวียงจันทร์V|ลาวเวียงจันทน์ V|เวียงจันทน์ V|เวียงจันทน์V|เวียงจัน V',dnv:'ดานัง V|ดานังV|ฮานอยดานัง V|ดานัง',hgv:'ฮองอันห์ยาลาย V|ฮองอันห์ยาลายV|ฮองอันห์ V|ฮองอันห์|ยาลาย V|ฮวงอันห์ยาลาย V',lpv:'ลาวหลวงพระบาง V|หลวงพระบาง V|หลวงพระบางV|ลาวหลวงพระบางV',lsw:'ลาวสะหวันนะเขต V|ลาวสะหวันนะเขตV|สะหวันนะเขต V|สะหวันนะเขตV|ลาวสะหวัน V|ลาวสุวรรณเขต V|ลาวสุวรณเขต V',lcs:'ลาวไชยสมบูรณ์|หวยลาวไชยสมบูรณ์|ไชยสมบูรณ์|ลาวไชสมบูน|ไชสมบูน|ลาวไชยสมบูรณ',lvv:'ลาว VVIP|ลาวVVIP|ลาววีวีไอพี|LAOVIP|ลาว วีวีไอพี',lsv:'ลาวสะหวันนะเขต|ลาวสะหวัน|สะหวันนะเขต|ลาวสุวรรณเขต|ลาวสุวรณเขต|สุวรรณเขต|ลาวสะหวันนะเขด',l05:'ลาวเช้า',l04:'ลาวextra',h01:'ฮานอยเช้า',l06:'ลาวพัฒนาเช้า',h02:'ฮานอยอาเซียน|นอยอาเซียน',ls:'ลาวtv|ลาวทีวี',h03:'ฮานอยhd',l07:'ลาวพิเศษ',h04:'ฮานอยสตาร์',l08:'ลาวhd',h05:'ฮานอยtv|ฮานอยทีวี',l09:'ลาวสตาร์',h07:'ฮานอยเฉพาะกิจ',h06:'ฮานอยกาชาด',h09:'ฮานอยพิเศษ',h08:'ฮานอยสามัคคี',hm:'ฮานอยปกติ',h10:'เวียดนามปกติ',hn:'ฮานอยvip',hd:'ฮานอยพัฒนา',h11:'เวียดนามvip',lp:'ลาวพัฒนา',lk:'ลาวสามัคคี',l11:'ลาวอาเซียน',h12:'ฮานอย4d',l12:'ลาวสามัคคีvip',l13:'ลาวvip',l14:'ลาวสตาร์vip',h13:'ฮานอยextra',h14:'ฮานอยดึก',l15:'ลาวกาชาด',eu:'หวยยูโร|ยูโร',gsb:'ออมสิน',gov:'รัฐบาล|รัฐบาลไทย|หวยรัฐบาล',bk:'ธกส|ธ.ก.ส.'}).forEach(([k,v])=>v.split('|').forEach(n=>A[JK_NORM(n)]=k));return A})();
 const JK_PREV1=new Set(['dj','jv']);// สรุปผลวันที่ D: ดาวโจนส์/ดาวโจนส์ VIP คือผลของวันที่ D−1
 const JK_MON={'มค':1,'กพ':2,'มีค':3,'เมย':4,'พค':5,'มิย':6,'กค':7,'สค':8,'กย':9,'ตค':10,'พย':11,'ธค':12,'มกราคม':1,'กุมภาพันธ์':2,'มีนาคม':3,'เมษายน':4,'พฤษภาคม':5,'มิถุนายน':6,'กรกฎาคม':7,'สิงหาคม':8,'กันยายน':9,'ตุลาคม':10,'พฤศจิกายน':11,'ธันวาคม':12};
 function jkDate(line){const m=line.match(/(\d{1,2})\s*(ม\.?ค|ก\.?พ|มี\.?ค|เม\.?ย|พ\.?ค|มิ\.?ย|ก\.?ค|ส\.?ค|ก\.?ย|ต\.?ค|พ\.?ย|ธ\.?ค|มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\.?\s*(\d{2,4})/);if(!m)return null;const mo=JK_MON[m[2].replace(/\./g,'')];let y=+m[3];if(y<100)y+=2500;if(y>2400)y-=543;return y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0')}
