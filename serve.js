@@ -12,7 +12,83 @@ const sameOrigin=q=>{const o=q.headers.origin||'';return q.headers['x-jk']==='1'
 
 // ===== ดึงผลจาก exphuay.com ด้วย Edge แบบซ่อน (อ่านจากหน้าจอที่แสดงผลแล้ว) =====
 let busy=false;
+// หวยลาวที่อ่านผลจากแหล่งข้อมูลของเว็บต้นทางโดยตรง (เลข 5 หลัก: 3 ตัวบน = 3 ตัวท้าย, 2 ตัวล่าง = 2 ตัวหน้า)
+const FEEDS={
+  savannakhet:{name:'ลาวสะหวันนะเขต',url:'https://supercore-node.net/lotto-history?code=savannakhet&openTime=07:30',ref:'https://lao-suvannakhet.com/'},
+  savannakhetv:{name:'ลาวสะหวันนะเขต V',url:'https://synapse-hub.net/lotto-history?code=savannakhetv&openTime=8:00',ref:'https://savannakhet-v.com/'},
+  luangprabangv:{name:'ลาวหลวงพระบาง V',url:'https://synapse-hub.net/lotto-history?code=luangprabangv&openTime=08:50',ref:'https://luangprabang-v.com/'},
+  vientiane:{name:'ลาวเวียงจันทร์ V',url:'https://synapse-hub.net/lotto-history?code=vientiane&openTime=7:00',ref:'https://vientianev.com/'},
+  laosaov:{name:'ลาวเช้า V',url:'https://synapse-hub.net/lotto-history?code=laosaov&openTime=09:05',ref:'https://laosao-v.com/'},
+  champasak:{name:'ลาวจำปาศักดิ์ V',url:'https://synapse-hub.net/lotto-history?code=champasak&openTime=6:00',ref:'https://champasakv.com/'},
+  pongsali:{name:'ลาวพงสาลี',url:'https://supercore-node.net/lotto-history?code=pongsali&openTime=06:30',ref:'https://lao-pongsalee.com/'},
+  laopakses:{name:'ลาวปากเซ',url:'https://supercore-node.net/lotto-history?code=laopakses&openTime=05:30',ref:'https://lao-pakkse.com/'},
+  vvip:{name:'ลาว VVIP',url:'https://supercore-node.net/lotto-history?code=vvip&openTime=08:30',ref:'https://laos-vvip.com/'},
+};
+// ฮานอยแบบ V (ดานัง V, ฮองอันห์ยาลาย V): 3 ตัวบน = 3 ตัวท้ายรางวัลพิเศษ, 2 ตัวล่าง = 2 ตัวท้ายรางวัลที่ 1
+const HANOI_V={danangv:{name:'ดานัง V',site:'https://danang-v.com/'},haglv:{name:'ฮองอันห์ยาลาย V',site:'https://haglv.com/'}};
+async function fetchHanoiV(date,known){
+  const out=[];
+  for(const [slug,F] of Object.entries(HANOI_V)){if(!(slug in known))continue;const it={slug,name:F.name};
+    try{const r=await fetch(F.site+'hanoi-bridge.php?action=history&date='+date,{headers:{referer:F.site}}),j=await r.json();
+      if(j.status!=='OK'||!/^\d{5}$/.test(String(j.db))||!/^\d{5}$/.test(String(j.g1))){out.push({...it,status:'wait'});continue}
+      const top=j.db.slice(2),low=j.g1.slice(3);out.push({...it,top,low,full:j.db,status:known[slug]===top+'-'+low?'old':'new'});
+    }catch(e){out.push({...it,status:'wait'})}}
+  return out;
+}
+// ลาวพิเศษ (ประตูชัยพิเศษ, สันติภาพพิเศษ): ฐานข้อมูล Firebase ของเว็บ, เลข 5 หลักแบบเดียวกับลาวอื่น
+const FB_LAO={patuxayspc:{name:'ลาวประตูชัยพิเศษ',id:37},santipapspc:{name:'ลาวสันติภาพพิเศษ',id:38}};
+async function fetchFbLao(date,known){
+  const out=[];
+  for(const [slug,F] of Object.entries(FB_LAO)){if(!(slug in known))continue;const it={slug,name:F.name};
+    try{const o=await (await fetch('https://lotto-landingpage2-default-rtdb.asia-southeast1.firebasedatabase.app/huay/'+F.id+'.json?orderBy=%22datetime%22&limitToLast=5')).json();
+      const x=Object.values(o||{}).find(e=>String(e.datetime).slice(0,10)===date&&/^\d{5}$/.test(e.five));
+      if(!x){out.push({...it,status:'wait'});continue}
+      const p=x.five,top=p.slice(2),low=p.slice(0,2);out.push({...it,top,low,full:p,status:known[slug]===top+'-'+low?'old':'new'});
+    }catch(e){out.push({...it,status:'wait'})}}
+  return out;
+}
+async function fetchFeeds(date,known){
+  const out=[];
+  for(const [slug,F] of Object.entries(FEEDS)){if(!(slug in known))continue;const it={slug,name:F.name};
+    try{const r=await fetch(F.url+'&t='+Date.now(),{headers:{referer:F.ref}}),L=await r.json(),x=(Array.isArray(L)?L:[]).find(e=>e.date===date);
+      if(!x||!/^\d{5}$/.test(String(x.prize5))){out.push({...it,status:'wait'});continue}
+      const p=String(x.prize5),top=p.slice(2),low=p.slice(0,2);out.push({...it,top,low,full:p,status:known[slug]===top+'-'+low?'old':'new'});
+    }catch(e){out.push({...it,status:'wait'})}}
+  return out;
+}
+// หุ้น VVIP: อ่านตารางผลย้อนหลังจากหน้าเว็บ (เว็บเช้า/บ่ายอยู่หน้าเดียวกัน)
+const VVIP_SITES=[
+  {url:'https://nikvvip2.com/',am:'vv_xnk',pm:'vv_xnp'},{url:'https://chivvip2.com/',am:'vv_xcn',pm:'vv_xcp'},
+  {url:'https://hang-eng3.com/',am:'vv_xhs',pm:'vv_xhp'},{url:'https://thiwanvvip2.com/',am:'vv_xtw',pm:'vv_xtp'},
+  {url:'https://englan355.com/',one:'vv_xuk'},{url:'https://germanvvip2.com/',one:'vv_xde'},{url:'https://ru3vvip5.com/',one:'vv_xru'},
+  {url:'http://sps00.com/',one:'vv_xsp'},{url:'https://downjvvip6.com/',one:'vv_xdj'},{url:'https://nas657d-qaqivvip.com/',one:'vv_xnq'},
+];
+const VVIP_NAME={vv_xnk:'นิเคอิ VVIP เช้า',vv_xnp:'นิเคอิ VVIP บ่าย',vv_xcn:'จีน VVIP เช้า',vv_xcp:'จีน VVIP บ่าย',vv_xhs:'ฮั่งเส็ง VVIP เช้า',vv_xhp:'ฮั่งเส็ง VVIP บ่าย',vv_xtw:'ไต้หวัน VVIP เช้า',vv_xtp:'ไต้หวัน VVIP บ่าย',vv_xuk:'อังกฤษ VVIP',vv_xde:'เยอรมัน VVIP',vv_xru:'รัสเซีย VVIP',vv_xsp:'S&P500 VVIP',vv_xdj:'ดาวโจนส์ VVIP',vv_xnq:'แนสแด็ก100 VVIP'};
+async function fetchVVIP(pg,date,known){
+  const out=[],mk=(slug,top,low)=>{const it={slug,name:VVIP_NAME[slug]};if(!top)return {...it,status:'wait'};return {...it,top,low,status:known[slug]===top+'-'+low?'old':'new'}};
+  for(const S of VVIP_SITES){const want=[S.am,S.pm,S.one].filter(x=>x&&(x in known));if(!want.length)continue;
+    let txt='';try{await pg.goto(S.url,{waitUntil:'networkidle2'});await new Promise(z=>setTimeout(z,3000));txt=await pg.evaluate(()=>document.body.innerText)}catch(e){}
+    const D=date.replace(/-/g,'/');
+    if(S.one){const m=txt.match(new RegExp(date+'\\s+(\\d{3})\\s+(\\d{2})(?!\\d)'));if(S.one in known)out.push(mk(S.one,m&&m[1],m&&m[2]))}
+    else{const m=txt.match(new RegExp(D+'\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})'));
+      if(S.am in known)out.push(mk(S.am,m&&m[1],m&&m[2]));if(S.pm in known)out.push(mk(S.pm,m&&m[3],m&&m[4]))}}
+  return out;
+}
+// ลาวไชยสมบูรณ์: อ่านตารางผลจากหน้าเว็บ laochaisomboon.com (3 ตัวบน = 3 ตัวท้าย, 2 ตัวล่าง = "เลข 2 พิเศษ")
+const LAO_MON=['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
+async function fetchChaisomboon(pg,date,known){
+  const it={slug:'chaisomboon',name:'ลาวไชยสมบูรณ์'};
+  try{await pg.goto('https://laochaisomboon.com/',{waitUntil:'networkidle2'});await pg.waitForFunction(()=>document.querySelectorAll('table tr').length>3,{timeout:20000});
+    const rows=await pg.$$eval('table tr',T=>T.map(r=>[...r.cells].map(c=>c.innerText.trim())));
+    for(const c of rows){const m=(c[0]||'').match(/^(\d{1,2})\s+(\S+)\s+(\d{4})$/);if(!m)continue;const mi=LAO_MON.indexOf(m[2]);if(mi<0)continue;
+      const d=m[3]+'-'+String(mi+1).padStart(2,'0')+'-'+m[1].padStart(2,'0');if(d!==date)continue;
+      const p=c[1],l=c[6];if(!/^\d{5}$/.test(p)||!/^\d{2}$/.test(l))break;const top=p.slice(2);
+      return {...it,top,low:l,full:p,status:known.chaisomboon===top+'-'+l?'old':'new'}}
+    return {...it,status:'wait'};
+  }catch(e){return {...it,status:'wait'}}
+}
 async function fetchResults(date,known){
+  const extra=(await fetchFeeds(date,known)).concat(await fetchHanoiV(date,known),await fetchFbLao(date,known));
   if(!EDGE)throw new Error('ไม่พบ Microsoft Edge ในเครื่อง');
   const puppeteer=require('puppeteer-core');
   // Edge 158 ปิดตัวเองทันทีเมื่อ puppeteer.launch เปิดให้ จึงเปิด Edge เองแล้วค่อยเชื่อมต่อ
@@ -40,7 +116,9 @@ async function fetchResults(date,known){
       if(!m){out.push({...it,status:'nodate'});continue}
       out.push({...it,top:m[2],low:m[3],full:m[1],status:(m[2]+'-'+m[3])===known[it.slug]?'old':'new'});
     }
-    return out;
+    if('chaisomboon' in known)extra.push(await fetchChaisomboon(pg,date,known));
+    extra.push(...await fetchVVIP(pg,date,known));
+    return out.concat(extra);
   }finally{try{await br.close()}catch(e){}stop()}
 }
 
