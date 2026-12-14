@@ -36,7 +36,7 @@ async function fetchHanoiV(date,known){
   return out;
 }
 // ลาวพิเศษ (ประตูชัยพิเศษ, สันติภาพพิเศษ): ฐานข้อมูล Firebase ของเว็บ, เลข 5 หลักแบบเดียวกับลาวอื่น
-const FB_LAO={patuxayspc:{name:'ลาวประตูชัยพิเศษ',id:37},santipapspc:{name:'ลาวสันติภาพพิเศษ',id:38}};
+const FB_LAO={patuxayspc:{name:'ลาวประตูชัยพิเศษ',id:37},santipapspc:{name:'ลาวสันติภาพพิเศษ',id:38},luangnamtha:{name:'ลาวหลวงน้ำท่า',id:2}};
 async function fetchFbLao(date,known){
   const out=[];
   for(const [slug,F] of Object.entries(FB_LAO)){if(!(slug in known))continue;const it={slug,name:F.name};
