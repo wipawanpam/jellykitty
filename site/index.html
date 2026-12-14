@@ -10584,21 +10584,28 @@ return "<table class=dsum><tr><th>หวย</th><th>ผล</th><th>วิน</th
 /* จัดอันดับเลขปิดของวัน ตามอันดับคะแนนสูตร (1 = คะแนนสูงสุดจาก 100) + สถิติย้อนหลังแยกช่วงอันดับ */
 function crRanks(d,k){const per=+$("per").value,pk=$("pre").value,key=d+"|"+k+"|"+per+"|"+pk,C=window._crC||(window._crC={});if(key in C)return C[key];
   const R=rowsOf(k),data=R.filter(x=>x.d<d);let v=null;if(data.length>=10){const tr=per>=data.length?data:data.slice(-per),o=predict(tr,PRE[pk]),rank={};o.all.forEach((p,i)=>rank[p.n]=i+1);v={tr,rank,w:o.win.map(x=>""+x.d),sets:o.pairs.map(p=>p.n)}}return C[key]=v}
+function crOrd(a,b){return a.r-b.r||a.t-b.t||a.c-b.c}
+function crDay(d){const C=CLOSED[d],L=[];if(!C)return L;for(const k of lotKeys(C)){if(!LOT[k])continue;const P=crRanks(d,k);if(!P)continue;const y=rowsOf(k).find(z=>z.d===d);
+  for(const c of cParse(C[k])){const x=c.n,inw=x[0]!==x[1]&&P.w.includes(x[0])&&P.w.includes(x[1]);L.push({k,cc:c,y,r:P.rank[x]||101,t:(P.sets.includes(x)?0:2)+(inw?0:1),cnt:P.tr.filter(z=>z.l===x).length+P.tr.filter(z=>z.t.slice(1)===x).length})}}
+  L.forEach(o=>o.c=-o.cnt);return L.sort(crOrd)}
+function crTop5(d){let n=0,h=0,e=0,rows="";for(const dd of Object.keys(CLOSED).sort()){if(dd>d)continue;const top=crDay(dd).slice(0,5),done=top.filter(o=>o.y);let hh=0;const hit=[];
+  for(const o of done){n++;e+=o.cc.s==="l"||o.cc.s==="t"?.01:.02;const q=cHit(o.cc,o.y);if(q.length){hh++;hit.push(lotName(o.k)+" "+cLab(o.cc)+" ("+q.join(", ")+")")}}h+=hh;
+  rows+="<tr><td>"+dd+"</td><td>"+done.length+(top.length>done.length?" <span class=mu>(+"+(top.length-done.length)+" รอผล)</span>":"")+"</td><td>"+(hh?"<b style='color:var(--ok)'>"+hh+"</b>":"0")+"</td><td>"+hit.join(" · ")+"</td></tr>"}
+  return {n,h,e,rows}}
 function dashClosedRank(d){const C=CLOSED[d];if(!C)return "";const rows=[];
   for(const k of lotKeys(C)){if(!LOT[k])continue;const P=crRanks(d,k);if(!P)continue;const y=rowsOf(k).find(x=>x.d===d);
     for(const c of cParse(C[k])){const x=c.n,inw=x[0]!==x[1]&&P.w.includes(x[0])&&P.w.includes(x[1]);
       const res=!y?"<span class=mu>⏳ รอผล</span>":cHit(c,y).length?"<b style='color:var(--ok)'>✅ ตรง "+cHit(c,y).join(", ")+"</b>":cCross(c,y).length?"<b style='color:var(--sw)'>🔄 สลับ "+cCross(c,y).join(", ")+"</b>":cRev(c,y).length?"<b style='color:var(--rv)'>🔁 กลับ "+cRev(c,y).join(", ")+"</b>":"<span class=mu>❌</span>";
-      rows.push({r:P.rank[x]||101,h:"<td><b>"+(P.rank[x]||"–")+"</b></td><td>"+lotName(k)+"</td><td><b>"+cLab(c)+"</b></td><td>"+(inw?"✅":"–")+"</td><td>"+(P.sets.includes(x)?"✅":"–")+"</td><td>"+P.tr.filter(z=>z.l===x).length+" / "+P.tr.filter(z=>z.t.slice(1)===x).length+"</td><td>"+(y?y.t+"-"+y.l:"–")+"</td><td>"+res+"</td>"})}}
-  if(!rows.length)return "";rows.sort((a,b)=>a.r-b.r);
+      rows.push({r:P.rank[x]||101,t:(P.sets.includes(x)?0:2)+(inw?0:1),c:-(P.tr.filter(z=>z.l===x).length+P.tr.filter(z=>z.t.slice(1)===x).length),h:"<td>"+lotName(k)+"</td><td><b>"+cLab(c)+"</b></td><td>"+(inw?"✅":"–")+"</td><td>"+(P.sets.includes(x)?"✅":"–")+"</td><td>"+P.tr.filter(z=>z.l===x).length+" / "+P.tr.filter(z=>z.t.slice(1)===x).length+"</td><td>"+(y?y.t+"-"+y.l:"–")+"</td><td>"+res+"</td>"})}}
+  if(!rows.length)return "";rows.sort(crOrd);
   /* สถิติย้อนหลังทุกวันจนถึงวันที่เลือก: เลขปิดออกตรงฝั่งกี่ % แยกตามช่วงอันดับ เทียบค่าสุ่ม */
   const B=[[1,5],[6,15],[16,30],[31,60],[61,100]].map(b=>({b,n:0,h:0,e:0})),days=new Set();
   for(const dd in CLOSED){if(dd>d)continue;for(const k in CLOSED[dd]){if(!LOT[k])continue;const y=rowsOf(k).find(x=>x.d===dd);if(!y)continue;const P=crRanks(dd,k);if(!P)continue;days.add(dd);
     for(const c of cParse(CLOSED[dd][k])){const g=B.find(q=>(P.rank[c.n]||101)>=q.b[0]&&(P.rank[c.n]||101)<=q.b[1]);if(!g)continue;g.n++;g.e+=c.s==="l"||c.s==="t"?.01:.02;if(cHit(c,y).length)g.h++}}}
-  const st=B.map(g=>"<tr><td>อันดับ "+g.b[0]+"–"+g.b[1]+"</td><td>"+g.n+"</td><td>"+g.h+"</td><td><b>"+(g.n?(100*g.h/g.n).toFixed(1):"0")+"%</b></td><td class=mu>"+(g.n?(100*g.e/g.n).toFixed(1):"0")+"%</td></tr>").join("");
-  return "<h2 style='margin-top:18px'>🏅 จัดอันดับเลขปิดตามคะแนนสูตร <span class=mu>· "+d+" · "+rows.length+" ตัว · อันดับ 1 = สูตรให้คะแนนสูงสุด (จาก 100)</span></h2>"
-   +"<div style='overflow-x:auto'><table class=crk><tr><th>อันดับ</th><th>หวย</th><th>เลขปิด</th><th>ในวิน</th><th>ใน 6 ชุด</th><th title='จำนวนครั้งที่ออก ล่าง / 2 ตัวบน ในช่วงที่วิเคราะห์'>เคยออก ล่าง/บน</th><th>ผล</th><th>เลขปิดออกไหม</th></tr>"+rows.map(r=>"<tr>"+r.h+"</tr>").join("")+"</table></div>"
-   +"<h3 style='margin-top:14px'>📈 ย้อนหลัง "+days.size+" วัน: เลขปิดออกตรงฝั่งกี่ % แยกตามอันดับ</h3><table><tr><th>ช่วงอันดับ</th><th>เลขปิด</th><th>ออก</th><th>%</th><th>ค่าสุ่ม</th></tr>"+st+"</table>"
-   +"<div class=mu style='margin-top:6px'>ค่าสุ่ม = โอกาสที่เลข 2 ตัวหนึ่งตัวจะออกฝั่งที่ปิดไว้ (ปิดฝั่งเดียว 1% · ปิดทั้งบนและล่าง 2%) · ข้อมูลยังน้อย ตัวเลขแกว่งได้มาก ไม่ใช่สัญญาณให้เล่น</div>"}
+  const T5=crTop5(d);const st=B.map(g=>"<tr><td>อันดับ "+g.b[0]+"–"+g.b[1]+"</td><td>"+g.n+"</td><td>"+g.h+"</td><td><b>"+(g.n?(100*g.h/g.n).toFixed(1):"0")+"%</b></td><td class=mu>"+(g.n?(100*g.e/g.n).toFixed(1):"0")+"%</td></tr>").join("");
+  return "<h2 style='margin-top:18px'>🏅 จัดอันดับเลขปิดตามคะแนนสูตร <span class=mu>· "+d+" · "+rows.length+" ตัว · ลำดับ 1 = สูตรให้คะแนนสูงสุด</span></h2>"
+   +"<style>.crk td:nth-child(2),.crk th:nth-child(2){text-align:left}.crk td:last-child{white-space:nowrap}</style><div style='overflow-x:auto'><table class=crk><tr><th title='ลำดับของวันนี้ (เรียงจากคะแนนสูตรสูงสุด)'>ลำดับ</th><th>หวย</th><th>เลขปิด</th><th>ในวิน</th><th>ใน 6 ชุด</th><th title='จำนวนครั้งที่ออก ล่าง / 2 ตัวบน ในช่วงที่วิเคราะห์'>เคยออก ล่าง/บน</th><th>ผล</th><th>เลขปิดออกไหม</th></tr>"+rows.map((r,i)=>"<tr><td><b>"+(i+1)+"</b></td>"+r.h+"</tr>").join("")+"</table></div>"
+   +"<h3 style='margin-top:14px'>🥇 ลำดับ 1–5 ของแต่ละวัน ออกตรงฝั่งกี่ครั้ง</h3><table><tr><th>วันที่</th><th>ลำดับ 1–5 ที่ผลออกแล้ว</th><th>ออกตรง</th><th>ตัวที่ออก</th></tr>"+T5.rows+"<tr><td><b>รวม</b></td><td><b>"+T5.n+"</b></td><td><b>"+T5.h+" ("+(T5.n?(100*T5.h/T5.n).toFixed(1):0)+"%)</b></td><td class=mu>ค่าสุ่มคาดว่าออก ≈ "+T5.e.toFixed(1)+" ครั้ง</td></tr></table>"+"<div class=mu style='margin-top:6px'>ค่าสุ่ม = โอกาสที่เลข 2 ตัวหนึ่งตัวจะออกฝั่งที่ปิดไว้ (ปิดฝั่งเดียว 1% · ปิดทั้งบนและล่าง 2%) · ข้อมูลยังน้อย ตัวเลขแกว่งได้มาก ไม่ใช่สัญญาณให้เล่น</div>"}
 function dashClosedPeriod(d,per){const TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],fd=x=>+x.slice(8)+" "+TM[+x.slice(5,7)-1],dt=new Date(d+"T00:00:00Z");let from,to,label;
 if(per==="w"){const wd=(dt.getUTCDay()+6)%7,a=new Date(dt);a.setUTCDate(a.getUTCDate()-wd);const b=new Date(a);b.setUTCDate(b.getUTCDate()+6);from=a.toISOString().slice(0,10);to=b.toISOString().slice(0,10);label="สัปดาห์ "+fd(from)+" – "+fd(to)}else{from=d.slice(0,8)+"01";to=d.slice(0,8)+"31";label="เดือน "+TM[+d.slice(5,7)-1]+" "+(+d.slice(0,4)+543)}
 const days=Object.keys(CLOSED).filter(x=>x>=from&&x<=to).sort();if(!days.length)return "<div class=mu>ยังไม่มีเลขปิดรับใน"+label+"</div>";
