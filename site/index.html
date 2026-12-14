@@ -21,7 +21,10 @@
 --fb:"Anuphan","Leelawadee UI",system-ui,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--tx);font-family:var(--fb);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,color-mix(in srgb,var(--navy-3) 55%,var(--bg)) 0,var(--bg) 420px) fixed,var(--bg)}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:var(--fb);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--bg)}
+/* ===== Falling Fortune: พื้นหลัง + เลเยอร์อนิเมชัน (อยู่หลังเนื้อหาทั้งหมด ไม่รับคลิก) ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(16,28,53,.30),rgba(16,28,53,.50)),url(bg.webp) center/cover no-repeat,var(--bg)}
+#fortune{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 main{max-width:1000px;margin:auto;padding:36px 18px 56px}
 .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}
 h1{font-family:var(--fs);font-size:46px;font-weight:400;letter-spacing:-.6px;line-height:1.05;margin:0 0 10px;color:var(--ivory)}
@@ -10753,5 +10756,65 @@ O.innerHTML=`<div>ใหม่ ${n('new')} · ตรงกับที่มี�
 const s=document.getElementById('jkSaveR');if(s)s.onclick=async()=>{const rows=[...O.querySelectorAll('input[data-r]:checked')].map(c=>R[+c.dataset.r]).map(r=>({code:r.k,date:r.date,t:r.t,l:r.l}));if(!rows.length)return;s.disabled=true;try{const j=await api('/api/save',{rows});jkDone(O,'บันทึกแล้ว ',j)}catch(e){O.innerHTML+='<div class="bad">บันทึกไม่สำเร็จ: '+esc(e.message)+'</div>';s.disabled=false}}}}};
 const nm2=k=>{const o=[...document.getElementById('lot').options].find(o=>o.value===k);return o?o.text:k};
 const rf=document.getElementById('jkRefresh');if(rf)rf.addEventListener('click',()=>H.textContent='🔄 ผลจาก exphuay.com',true)})();
+</script>
+<canvas id="fortune" aria-hidden="true"></canvas>
+<script>
+/* ===== Falling Fortune — ปรับค่าได้ที่ CFG ===== */
+(()=>{
+const CFG={
+  density:1/17000, min:28, max:100,          // จำนวนอนุภาคต่อพื้นที่จอ (ขั้นต่ำ/สูงสุด)
+  speed:[12,34], drift:12, fps:30,           // ความเร็วตก px/วินาที · การลอยซ้ายขวา px · เฟรมเรตสูงสุด
+  mix:{dust:.80,star:.15,coin:.05},          // สัดส่วน ผงทอง / ดาว / เหรียญ
+  opacity:{dust:[.25,.75],star:[.4,.85],coin:[.3,.55]},
+  size:{dust:[.6,2.1],star:[3,5.5],coin:[4,6]},
+  colors:{gold:"#D4AF57",ivory:"#F2E9D8",teal:"#176B70"},
+  ivoryShare:.18, tealShare:.05              // สัดส่วนสีรองของผงทอง
+};
+const cv=document.getElementById("fortune");if(!cv||!cv.getContext)return;
+const cx=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion: reduce)");
+const R=(a,b)=>a+Math.random()*(b-a),TAU=Math.PI*2;
+let W=0,H=0,P=[],raf=0,last=0;
+const sprite=c=>{const s=document.createElement("canvas");s.width=s.height=32;const g=s.getContext("2d"),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,c);gr.addColorStop(.22,c+"bb");gr.addColorStop(1,c+"00");g.fillStyle=gr;g.fillRect(0,0,32,32);return s};
+const SP={gold:sprite(CFG.colors.gold),ivory:sprite(CFG.colors.ivory),teal:sprite(CFG.colors.teal)};
+function spawn(p,fromTop){
+  const r=Math.random(),k=r<CFG.mix.dust?"dust":r<CFG.mix.dust+CFG.mix.star?"star":"coin",z=Math.random();
+  const c=Math.random();
+  Object.assign(p,{k,z,s:R(...CFG.size[k])*(.6+.6*z),x:R(0,W),y:fromTop?R(-40,-8):R(0,H),
+    vy:R(...CFG.speed)*(.5+.7*z)*(k==="coin"?.75:1),ph:R(0,TAU),dr:R(.15,.5),am:CFG.drift*(.4+z),
+    a:R(...CFG.opacity[k]),rot:R(0,TAU),vr:R(-.12,.12),tw:R(.5,1.4),life:0,
+    c:k!=="dust"?"gold":c<CFG.tealShare?"teal":c<CFG.tealShare+CFG.ivoryShare?"ivory":"gold"});
+  return p}
+function resize(){
+  const d=Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;
+  cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);
+  const n=Math.max(CFG.min,Math.min(CFG.max,Math.round(W*H*CFG.density)));
+  while(P.length<n)P.push(spawn({},false));P.length=n}
+function star(x,y,s,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.beginPath();const t=s*.16;
+  for(let i=0;i<4;i++){const a=i*Math.PI/2;cx.lineTo(Math.cos(a)*s,Math.sin(a)*s);cx.lineTo(Math.cos(a+Math.PI/4)*t,Math.sin(a+Math.PI/4)*t)}
+  cx.closePath();cx.fill();cx.restore()}
+function coin(x,y,s,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.lineWidth=.9;cx.beginPath();cx.arc(0,0,s,0,TAU);cx.stroke();
+  const q=s*.36;cx.strokeRect(-q,-q,q*2,q*2);cx.restore()}
+function draw(t,dt){
+  cx.clearRect(0,0,W,H);cx.fillStyle=cx.strokeStyle=CFG.colors.gold;const fb=H*.85;
+  for(const p of P){
+    if(dt){p.y+=p.vy*dt;p.life+=dt;p.rot+=p.vr*dt;if(p.y>H+20)spawn(p,true)}
+    const x=p.x+Math.sin(t*p.dr+p.ph)*p.am;
+    let a=p.a*Math.min(1,p.life/2.5);                       // ค่อยๆ ปรากฏ
+    if(p.y>fb)a*=Math.max(0,1-(p.y-fb)/(H-fb+20));          // ค่อยๆ จางก่อนถึงขอบล่าง
+    if(p.k==="star")a*=.6+.4*Math.sin(t*p.tw+p.ph);          // ดาวกะพริบเบาๆ
+    if(a<=.01)continue;cx.globalAlpha=a;
+    if(p.k==="dust"){const d=p.s*4;cx.drawImage(SP[p.c],x-d/2,p.y-d/2,d,d)}
+    else if(p.k==="star")star(x,p.y,p.s,p.rot);else coin(x,p.y,p.s,p.rot)}
+  cx.globalAlpha=1}
+function loop(now){raf=requestAnimationFrame(loop);if(last&&now-last<1000/CFG.fps-1)return;
+  const dt=last?Math.min(.1,(now-last)/1000):0;last=now;draw(now/1000,dt)}
+function start(){cancelAnimationFrame(raf);last=0;
+  if(rm.matches){P.forEach(p=>p.life=9);draw(0,0);return}       // ลดการเคลื่อนไหว: แสดงภาพนิ่งบางๆ
+  raf=requestAnimationFrame(loop)}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{resize();if(rm.matches)draw(0,0)},150)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else start()});
+if(rm.addEventListener)rm.addEventListener("change",start);
+resize();start();
+})();
 </script>
 </body></html>
