@@ -134,7 +134,7 @@ function write(s){fs.mkdirSync(BACKUP,{recursive:true});fs.copyFileSync(INDEX,pa
 function saveRows(rows){pull();const [s,done]=store.applyRows(fs.readFileSync(INDEX,'utf8'),rows);if(!done.length)return {saved:done};write(s);return {saved:done,sync:push('บันทึกผล '+done.join(' '))}}
 function saveClosed(date,items){pull();const [s,done]=store.applyClosed(fs.readFileSync(INDEX,'utf8'),date,items);if(!done.length)return {saved:done};write(s);return {saved:done,sync:push('บันทึกเลขปิด '+date+' ('+done.length+' หวย)')}}
 
-// ===== ดึงผลอัตโนมัติทุก 30 นาที (:00 และ :30) — บันทึกเฉพาะหวยที่ยังไม่มีผลของวันนั้น ไม่ทับผลเดิม · ปิดได้ด้วย JK_AUTO=0 =====
+// ===== ดึงผลอัตโนมัติทุก JK_EVERY นาที (ค่าเริ่มต้น 3) — บันทึกเฉพาะหวยที่ยังไม่มีผลของวันนั้น ไม่ทับผลเดิม · ปิดได้ด้วย JK_AUTO=0 =====
 function blockOf(s,code){const m=s.match(new RegExp('[{,]'+code+':\\{raw:(`|RAW\\d*)'));if(!m)return null;let at;
   if(m[1]==='`')at=m.index+m[0].length;else{const d='const '+m[1]+'=`',i=s.indexOf(d);if(i<0)return null;at=i+d.length}return s.slice(at,s.indexOf('`',at))}
 function autoPlan(s,date){const SL=Function('return '+s.match(/const JK_SLUG=(\{[^}]*\})/)[1])(),F4=new Set(Function('return '+s.match(/const JK_F4=new Set\((\[[^\]]*\])\)/)[1])());
@@ -144,14 +144,16 @@ function autoPlan(s,date){const SL=Function('return '+s.match(/const JK_SLUG=(\{
 const bkkDate=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}),stamp=()=>new Date().toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour12:false});
 async function autoFetch(){if(busy){console.log('['+stamp()+'] ดึงอัตโนมัติ: มีการดึงอยู่แล้ว ข้ามรอบนี้');return}busy=true;
   try{const date=bkkDate();pull();const {SL,F4,known,has}=autoPlan(fs.readFileSync(INDEX,'utf8'),date);
-    const items=await fetchResults(date,known),seen=new Set();
+    const want=Object.fromEntries(Object.entries(known).filter(([sl])=>!has[SL[sl]]));const t0=Date.now();
+    const items=Object.keys(want).length?await fetchResults(date,want):[],seen=new Set();
     const rows=items.filter(x=>x.status==='new'&&SL[x.slug]&&!has[SL[x.slug]]&&/^\d{3}$/.test(x.top)&&/^\d{2}$/.test(x.low)).map(x=>{const k=SL[x.slug];return {code:k,date,t:x.top,l:x.low,f:F4.has(k)&&x.full&&String(x.full).length>=4?String(x.full).slice(-4):undefined}}).filter(r=>!seen.has(r.code)&&seen.add(r.code));
     if(!rows.length){let dirty='';try{dirty=hasRemote()?git('status','--porcelain','site/index.html').trim():''}catch(e){}if(dirty){console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่ · ส่งการแก้ไขที่ค้างอยู่ (ตัวเปิด ฯลฯ) · '+push('อัปเดตตัวเปิด/หน้าเว็บ'))}else console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่');return}
-    const j=saveRows(rows);console.log('['+stamp()+'] ดึงอัตโนมัติ: บันทึก '+j.saved.length+' หวย ('+j.saved.join(' ')+') · '+(j.sync||''))}
+    const j=saveRows(rows);console.log('['+stamp()+'] ดึงอัตโนมัติ: บันทึก '+j.saved.length+' หวย ('+j.saved.join(' ')+') · '+(j.sync||'')+' · '+Math.round((Date.now()-t0)/1000)+' วิ')}
   catch(e){console.log('['+stamp()+'] ดึงอัตโนมัติไม่สำเร็จ: '+String(e.message||e).slice(0,200))}
   finally{busy=false}}
-function scheduleAuto(){const n=new Date(),ms=(30-n.getMinutes()%30)*60000-n.getSeconds()*1000-n.getMilliseconds()+5000;setTimeout(()=>{autoFetch().finally(scheduleAuto)},ms)}
-if(process.env.JK_AUTO!=='0'){scheduleAuto();console.log('ดึงผลอัตโนมัติ: เปิดอยู่ (ทุก :00 และ :30)')}
+const EVERY=Math.max(1,Math.min(60,parseInt(process.env.JK_EVERY,10)||3)); // ดึงทุกกี่นาที (ตั้งได้ด้วย JK_EVERY) · ข้ามหวยที่มีผลวันนี้แล้ว
+function scheduleAuto(){const n=new Date(),ms=(EVERY-n.getMinutes()%EVERY)*60000-n.getSeconds()*1000-n.getMilliseconds()+5000;setTimeout(()=>{autoFetch().finally(scheduleAuto)},ms)}
+if(process.env.JK_AUTO!=='0'){scheduleAuto();console.log('ดึงผลอัตโนมัติ: เปิดอยู่ (ทุก '+EVERY+' นาที เฉพาะหวยที่ยังไม่มีผลวันนี้)')}
 if(process.argv.includes('--auto-once'))setTimeout(autoFetch,1500);
 
 http.createServer(async(q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);
