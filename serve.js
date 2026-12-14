@@ -146,7 +146,7 @@ async function autoFetch(){if(busy){console.log('['+stamp()+'] ดึงอั�
   try{const date=bkkDate();pull();const {SL,F4,known,has}=autoPlan(fs.readFileSync(INDEX,'utf8'),date);
     const items=await fetchResults(date,known),seen=new Set();
     const rows=items.filter(x=>x.status==='new'&&SL[x.slug]&&!has[SL[x.slug]]&&/^\d{3}$/.test(x.top)&&/^\d{2}$/.test(x.low)).map(x=>{const k=SL[x.slug];return {code:k,date,t:x.top,l:x.low,f:F4.has(k)&&x.full&&String(x.full).length>=4?String(x.full).slice(-4):undefined}}).filter(r=>!seen.has(r.code)&&seen.add(r.code));
-    if(!rows.length){console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่');return}
+    if(!rows.length){let dirty='';try{dirty=hasRemote()?git('status','--porcelain','site/index.html').trim():''}catch(e){}if(dirty){console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่ · ส่งการแก้ไขที่ค้างอยู่ (ตัวเปิด ฯลฯ) · '+push('อัปเดตตัวเปิด/หน้าเว็บ'))}else console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่');return}
     const j=saveRows(rows);console.log('['+stamp()+'] ดึงอัตโนมัติ: บันทึก '+j.saved.length+' หวย ('+j.saved.join(' ')+') · '+(j.sync||''))}
   catch(e){console.log('['+stamp()+'] ดึงอัตโนมัติไม่สำเร็จ: '+String(e.message||e).slice(0,200))}
   finally{busy=false}}
