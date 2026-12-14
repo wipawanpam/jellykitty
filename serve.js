@@ -70,7 +70,7 @@ async function fetchVVIP(pg,date,known){
     let txt='';try{await pg.goto(S.url,{waitUntil:'networkidle2'});await new Promise(z=>setTimeout(z,3000));txt=await pg.evaluate(()=>document.body.innerText)}catch(e){}
     const D=date.replace(/-/g,'/');
     if(S.one){const m=txt.match(new RegExp(date+'\\s+(\\d{3})\\s+(\\d{2})(?!\\d)'));if(S.one in known)out.push(mk(S.one,m&&m[1],m&&m[2]))}
-    else{const m=txt.match(new RegExp(D+'\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})'));
+    else{const m=txt.match(new RegExp(D+'\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})(?!\\d)(?:\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})(?!\\d))?'));
       if(S.am in known)out.push(mk(S.am,m&&m[1],m&&m[2]));if(S.pm in known)out.push(mk(S.pm,m&&m[3],m&&m[4]))}}
   return out;
 }
