@@ -142,25 +142,33 @@ function autoPlan(s,date){const SL=Function('return '+s.match(/const JK_SLUG=(\{
     const L=b.split('\n').map(x=>x.trim().split(/\s+/)).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x[0])).sort((a,b)=>a[0]<b[0]?-1:1),y=L[L.length-1];
     known[slug]=y?y[1]+'-'+y[2]:'';has[k]=L.some(x=>x[0]===date)}return {SL,F4,known,has}}
 const bkkDate=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}),stamp=()=>new Date().toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour12:false});
-// หวยที่ออกดึก (ยูโร 23:30): ถ้าเครื่องปิดตอนผลออก ผลวันนั้นจะหลุด → ย้อนเก็บจากหน้า "ผลย้อนหลัง" ของ exphuay (7 วันล่าสุด ไม่ทับผลเดิม)
-const LATE=['euluckynumber'],TH_MON={'ม.ค.':1,'ก.พ.':2,'มี.ค.':3,'เม.ย.':4,'พ.ค.':5,'มิ.ย.':6,'ก.ค.':7,'ส.ค.':8,'ก.ย.':9,'ต.ค.':10,'พ.ย.':11,'ธ.ค.':12};
-async function backfillLate(s,SL,today){const out=[],from=new Date(Date.parse(today)-7*864e5).toISOString().slice(0,10);
-  for(const slug of LATE){const k=SL[slug],b=k&&blockOf(s,k);if(b==null)continue;
-    const have=new Set(b.split('\n').map(x=>x.trim().split(/\s+/)[0]));
-    const gap=[...Array(7)].some((_,i)=>!have.has(new Date(Date.parse(today)-(i+1)*864e5).toISOString().slice(0,10)));if(!gap)continue;
-    try{const r=await fetch('https://exphuay.com/backward/'+slug,{headers:{'user-agent':'Mozilla/5.0'}});if(!r.ok)continue;
-      const t=(await r.text()).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-      for(const m of t.matchAll(/\| (\d{1,2}) (\S+) (\d{2}) (\d{3}) (\d{2})(?!\d)/g)){const mo=TH_MON[m[2]];if(!mo)continue;
-        const d=(2000+ +m[3]-43)+'-'+String(mo).padStart(2,'0')+'-'+m[1].padStart(2,'0');
-        if(d>=from&&d<today&&!have.has(d)&&!out.some(x=>x.code===k&&x.date===d))out.push({code:k,date:d,t:m[4],l:m[5]})}
-    }catch(e){}}
+// ย้อนเก็บผลที่หลุด (เครื่องปิดตอนผลออก ฯลฯ) ของทุกหวย จากหน้า "ผลย้อนหลัง" ของ exphuay: 7 วันล่าสุด ไม่ทับผลเดิม
+// ทำตอนเปิดเซิร์ฟเวอร์ แล้วทุก 1 ชั่วโมง · ข้ามถ้าผลเดียวกันอยู่ในวันใกล้ๆ แล้ว (กันวันที่เหลื่อม เช่นหุ้นไทยวันหยุด)
+const TH_MON={'ม.ค.':1,'ก.พ.':2,'มี.ค.':3,'เม.ย.':4,'พ.ค.':5,'มิ.ย.':6,'ก.ค.':7,'ส.ค.':8,'ก.ย.':9,'ต.ค.':10,'พ.ย.':11,'ธ.ค.':12};
+const BF_EVERY=60*60000,noBackward=new Set();let lastBackfill=0;
+const dayAdd=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+async function backfillAll(s,SL,today,force){if(!force&&Date.now()-lastBackfill<BF_EVERY)return [];lastBackfill=Date.now();
+  const out=[],from=dayAdd(today,-7),done=new Set();
+  for(const [slug,k] of Object.entries(SL)){if(done.has(k)||noBackward.has(slug))continue;const b=blockOf(s,k);if(b==null)continue;
+    const have=new Map(b.split('\n').map(x=>x.trim().split(/\s+/)).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x[0])).map(x=>[x[0],x[1]+'-'+x[2]]));
+    try{const r=await fetch('https://exphuay.com/backward/'+slug,{headers:{'user-agent':'Mozilla/5.0'}});if(!r.ok){noBackward.add(slug);continue}
+      const t=(await r.text()).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');let n=0;
+      for(const m of t.matchAll(/\| (\d{1,2}) (\S+) (\d{2}) (\d{3}) (\d{2})(?!\d)/g)){const mo=TH_MON[m[2]];if(!mo)continue;n++;
+        const d=(2000+ +m[3]-43)+'-'+String(mo).padStart(2,'0')+'-'+m[1].padStart(2,'0'),v=m[4]+'-'+m[5];
+        if(d<from||d>=today||have.has(d)||out.some(x=>x.code===k&&x.date===d))continue;
+        if([-3,-2,-1,1,2,3].some(i=>have.get(dayAdd(d,i))===v)){console.log('['+stamp()+'] ย้อนเก็บ: ข้าม '+k+' '+d+' '+v+' (มีผลนี้ในวันใกล้ๆ แล้ว)');continue}
+        out.push({code:k,date:d,t:m[4],l:m[5]})}
+      if(n){done.add(k)}else noBackward.add(slug);
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,200))}
+  if(out.length)console.log('['+stamp()+'] ย้อนเก็บผลที่หลุด: '+out.map(x=>x.code+' '+x.date).join(', '));
   return out}
 async function autoFetch(){if(busy){console.log('['+stamp()+'] ดึงอัตโนมัติ: มีการดึงอยู่แล้ว ข้ามรอบนี้');return}busy=true;
   try{const date=bkkDate();pull();const {SL,F4,known,has}=autoPlan(fs.readFileSync(INDEX,'utf8'),date);
     const want=Object.fromEntries(Object.entries(known).filter(([sl])=>!has[SL[sl]]));const t0=Date.now();
     const items=Object.keys(want).length?await fetchResults(date,want):[],seen=new Set();
     const rows=items.filter(x=>x.status==='new'&&SL[x.slug]&&!has[SL[x.slug]]&&/^\d{3}$/.test(x.top)&&/^\d{2}$/.test(x.low)).map(x=>{const k=SL[x.slug];return {code:k,date,t:x.top,l:x.low,f:F4.has(k)&&x.full&&String(x.full).length>=4?String(x.full).slice(-4):undefined}}).filter(r=>!seen.has(r.code)&&seen.add(r.code));
-    rows.push(...await backfillLate(fs.readFileSync(INDEX,'utf8'),SL,date));
+    rows.push(...await backfillAll(fs.readFileSync(INDEX,'utf8'),SL,date));
     if(!rows.length){let dirty='';try{dirty=hasRemote()?git('status','--porcelain','site/index.html').trim():''}catch(e){}if(dirty){console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่ · ส่งการแก้ไขที่ค้างอยู่ (ตัวเปิด ฯลฯ) · '+push('อัปเดตตัวเปิด/หน้าเว็บ'))}else console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่');return}
     const j=saveRows(rows);console.log('['+stamp()+'] ดึงอัตโนมัติ: บันทึก '+j.saved.length+' หวย ('+j.saved.join(' ')+') · '+(j.sync||'')+' · '+Math.round((Date.now()-t0)/1000)+' วิ')}
   catch(e){console.log('['+stamp()+'] ดึงอัตโนมัติไม่สำเร็จ: '+String(e.message||e).slice(0,200))}
