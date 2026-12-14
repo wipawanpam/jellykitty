@@ -60,7 +60,7 @@ th{font-weight:600;font-size:11.5px;letter-spacing:.4px;color:var(--gold);backgr
 th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}
 tr:hover td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
 ::selection{background:color-mix(in srgb,var(--gold) 40%,transparent);color:var(--ivory)}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--gold) 50%,var(--line))}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--gold) 50%,var(--line))}.lotlink{display:inline-block;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--gold);text-decoration:none;margin-right:6px;vertical-align:middle}.lotlink:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 </style>
 </head>
 <body><main>
@@ -68,8 +68,8 @@ tr:hover td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
 <h1>Jelly<em>Kitty</em></h1>
 <div class="card" id="dash"><div class="row" style="gap:8px;flex-wrap:wrap"><b>หมวด:</b><button class="p" id="dbDay" type="button">📊 สรุปผลประจำวัน</button><button id="dbAna" type="button">🧮 การคำนวณ</button><button id="dbCalc" type="button">🎯 ทำนายเลขปิด</button><button id="dbClosed" type="button">🚫 เลขปิด</button><button id="dbDbl" type="button">👯 เบิ้ล</button><button id="dbPw" type="button">📅 กำลังวัน</button><button id="dbGo" type="button">🧭 วันนี้ไปไหนดี ?</button><span class="mu">วันที่</span><select id="dbDate"></select><select id="dbPer" title="ช่วงเวลาของสรุปเลขปิด"><option value="d">รายวัน</option><option value="w">รายสัปดาห์</option><option value="m">รายเดือน</option></select><button id="dbHide" type="button" title="ซ่อน/แสดง">▾</button></div><div id="dbOut" style="margin-top:10px"></div></div>
 <div id="anaWrap" hidden><div class="card"><div class="row">
-<b>หวย:</b><input id="lotq" type="search" size="12" placeholder="🔍 ค้นหาหวย…" autocomplete="off" aria-label="ค้นหาชื่อหวย"> <select id="lot"><option value="nk">หุ้นนิเคอิเช้า</option><option value="cn">หวยจีน VIP เช้า</option><option value="cs">หุ้นจีนเช้า</option><option value="hs">หุ้นฮั่งเส็งเช้า</option><option value="ls">ลาวทีวี</option><option value="hv">ฮั่งเส็ง VIP เช้า</option><option value="tw">หุ้นไต้หวัน</option><option value="kr">หุ้นเกาหลี</option><option value="np">หุ้นนิเคอิบ่าย</option><option value="cp">หุ้นจีนบ่าย</option><option value="hp">หุ้นฮั่งเส็งบ่าย</option><option value="cv">หวยจีน VIP บ่าย</option><option value="sg">หุ้นสิงคโปร์</option><option value="hw">ฮั่งเส็ง VIP บ่าย</option><option value="hn">ฮานอย VIP</option><option value="hd">ฮานอยพัฒนา</option><option value="hm">ฮานอยปกติ</option><option value="lp">ลาวพัฒนา</option><option value="lk">ลาวสามัคคี</option><option value="te">หุ้นไทยเย็น</option><option value="ind">หุ้นอินเดีย</option><option value="eg">หุ้นอียิปต์</option><option value="uk">หุ้นอังกฤษ</option><option value="de">หุ้นเยอรมัน</option><option value="ru">หุ้นรัสเซีย</option><option value="dj">หุ้นดาวโจนส์</option><option value="nv">นิเคอิ VIP เช้า</option><option value="tv">ไต้หวัน VIP</option><option value="kv">เกาหลี VIP</option><option value="nw">นิเคอิ VIP บ่าย</option><option value="sv">สิงคโปร์ VIP</option><option value="uv">อังกฤษ VIP</option><option value="dv">เยอรมัน VIP</option><option value="rv">รัสเซีย VIP</option><option value="jv">ดาวโจนส์ VIP</option><option value="l01">ลาวประตูชัย</option><option value="l02">ลาวสันติภาพ</option><option value="l03">ประชาชนลาว</option><option value="l04">ลาว Extra</option><option value="l05">ลาวเช้า</option><option value="l06">ลาวพัฒนาเช้า</option><option value="l07">ลาวพิเศษ</option><option value="l08">ลาว HD</option><option value="l09">ลาวสตาร์</option><option value="l11">ลาวอาเซียน</option><option value="l12">ลาวสามัคคี VIP</option><option value="l13">ลาว VIP</option><option value="l14">ลาวสตาร์ VIP</option><option value="l15">ลาวกาชาด</option><option value="h01">ฮานอยเช้า</option><option value="h02">ฮานอยอาเซียน</option><option value="h03">ฮานอย HD</option><option value="h04">ฮานอยสตาร์</option><option value="h05">ฮานอยทีวี</option><option value="h06">ฮานอยกาชาด</option><option value="h07">ฮานอยเฉพาะกิจ</option><option value="h08">ฮานอยสามัคคี</option><option value="h09">ฮานอยพิเศษ</option><option value="h10">เวียดนามปกติ ออนไลน์</option><option value="h11">เวียดนาม VIP ออนไลน์</option><option value="h12">ฮานอย 4D</option><option value="h13">ฮานอย Extra</option><option value="h14">ฮานอยดึก</option><option value="my">มาเลเซีย</option><option value="eu">ยูโร</option><option value="bk">ธ.ก.ส.</option><option value="gsb">ออมสิน</option><option value="gov">รัฐบาลไทย</option></select>
-<b>ย้อนหลัง:</b><select id="per"><option>30</option><option>60</option><option>90</option><option>120</option><option value="9999">ทั้งหมดที่มี</option></select>
+<b>หวย:</b><input id="lotq" type="search" size="12" placeholder="🔍 ค้นหาหวย…" autocomplete="off" aria-label="ค้นหาชื่อหวย"> <select id="lot"><option value="nk">หุ้นนิเคอิเช้า</option><option value="cn">หวยจีน VIP เช้า</option><option value="cs">หุ้นจีนเช้า</option><option value="hs">หุ้นฮั่งเส็งเช้า</option><option value="ls">ลาวทีวี</option><option value="hv">ฮั่งเส็ง VIP เช้า</option><option value="tw">หุ้นไต้หวัน</option><option value="kr">หุ้นเกาหลี</option><option value="np">หุ้นนิเคอิบ่าย</option><option value="cp">หุ้นจีนบ่าย</option><option value="hp">หุ้นฮั่งเส็งบ่าย</option><option value="cv">หวยจีน VIP บ่าย</option><option value="sg">หุ้นสิงคโปร์</option><option value="hw">ฮั่งเส็ง VIP บ่าย</option><option value="hn">ฮานอย VIP</option><option value="hd">ฮานอยพัฒนา</option><option value="hm">ฮานอยปกติ</option><option value="lp">ลาวพัฒนา</option><option value="lk">ลาวสามัคคี</option><option value="te">หุ้นไทยเย็น</option><option value="ind">หุ้นอินเดีย</option><option value="eg">หุ้นอียิปต์</option><option value="uk">หุ้นอังกฤษ</option><option value="de">หุ้นเยอรมัน</option><option value="ru">หุ้นรัสเซีย</option><option value="dj">หุ้นดาวโจนส์</option><option value="nv">นิเคอิ VIP เช้า</option><option value="tv">ไต้หวัน VIP</option><option value="kv">เกาหลี VIP</option><option value="nw">นิเคอิ VIP บ่าย</option><option value="sv">สิงคโปร์ VIP</option><option value="uv">อังกฤษ VIP</option><option value="dv">เยอรมัน VIP</option><option value="rv">รัสเซีย VIP</option><option value="xdj">ดาวโจนส์ VVIP</option><option value="xsp">S&P500 VVIP</option><option value="xnq">แนสแด็ก100 VVIP</option><option value="xnk">นิเคอิ VVIP เช้า</option><option value="xcn">จีน VVIP เช้า</option><option value="xhs">ฮั่งเส็ง VVIP เช้า</option><option value="xtw">ไต้หวัน VVIP เช้า</option><option value="xnp">นิเคอิ VVIP บ่าย</option><option value="xcp">จีน VVIP บ่าย</option><option value="xhp">ฮั่งเส็ง VVIP บ่าย</option><option value="xtp">ไต้หวัน VVIP บ่าย</option><option value="xuk">อังกฤษ VVIP</option><option value="xde">เยอรมัน VVIP</option><option value="xru">รัสเซีย VVIP</option><option value="jv">ดาวโจนส์ VIP</option><option value="l01">ลาวประตูชัย</option><option value="l02">ลาวสันติภาพ</option><option value="l03">ประชาชนลาว</option><option value="l04">ลาว Extra</option><option value="lsv">ลาวสะหวันนะเขต</option><option value="lsw">ลาวสะหวันนะเขต V</option><option value="lcs">ลาวไชยสมบูรณ์</option><option value="lvv">ลาว VVIP</option><option value="lpv">ลาวหลวงพระบาง V</option><option value="l05">ลาวเช้า</option><option value="l06">ลาวพัฒนาเช้า</option><option value="l07">ลาวพิเศษ</option><option value="l08">ลาว HD</option><option value="l09">ลาวสตาร์</option><option value="l11">ลาวอาเซียน</option><option value="l12">ลาวสามัคคี VIP</option><option value="l13">ลาว VIP</option><option value="l14">ลาวสตาร์ VIP</option><option value="l15">ลาวกาชาด</option><option value="h01">ฮานอยเช้า</option><option value="h02">ฮานอยอาเซียน</option><option value="h03">ฮานอย HD</option><option value="h04">ฮานอยสตาร์</option><option value="h05">ฮานอยทีวี</option><option value="h06">ฮานอยกาชาด</option><option value="h07">ฮานอยเฉพาะกิจ</option><option value="h08">ฮานอยสามัคคี</option><option value="h09">ฮานอยพิเศษ</option><option value="h10">เวียดนามปกติ ออนไลน์</option><option value="h11">เวียดนาม VIP ออนไลน์</option><option value="h12">ฮานอย 4D</option><option value="h13">ฮานอย Extra</option><option value="h14">ฮานอยดึก</option><option value="my">มาเลเซีย</option><option value="eu">ยูโร</option><option value="bk">ธ.ก.ส.</option><option value="gsb">ออมสิน</option><option value="gov">รัฐบาลไทย</option></select>
+<a id="lotLink" class="lotlink" target="_blank" rel="noopener noreferrer" hidden>🔗 ดูผล</a> <b>ย้อนหลัง:</b><select id="per"><option>30</option><option>60</option><option>90</option><option>120</option><option value="9999">ทั้งหมดที่มี</option></select>
 <input id="pre" type="hidden" value="ค่าเริ่มต้น 30/25/20/15/10">
 <b>เลขเปิด:</b><input id="o3" value="619" size="3" maxlength="3"> - <input id="o2" value="14" size="2" maxlength="2"> <b>หรือ Open:</b><input id="op" size="12" placeholder="59722.32 +367.33 / 619-14" title="ใส่ค่าดัชนี Open (มีทศนิยม) หรือเลขเปิด 3 ตัว-2 ตัว อย่างใดอย่างหนึ่ง"> <span class="mu">K (เว้นว่าง = คำนวณเอง)</span><span class="mu">Prev.Close</span><input id="pc" size="9" placeholder="10768.18"> <input id="kk" size="2" maxlength="2"> <select id="dir"><option value="dn">Change ลง</option><option value="up">Change ขึ้น</option></select> <button class="p" id="go">วิเคราะห์</button></div><div class="mu" id="opinfo" style="margin-top:6px"></div>
 <details style="margin-top:8px"><summary>นำเข้าผลจริงเพิ่ม (รูปแบบ: <code>2026-12-08 721 15</code> · หวยที่มีเลข 4 ตัว ใส่ต่อท้ายได้ เช่น <code>2026-12-09 223 92 9223</code> บรรทัดละงวด)</summary>
@@ -77,7 +77,7 @@ tr:hover td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
 <div id="out"></div></div>
 <footer class="mu" id="src" style="margin-top:28px;padding-top:14px;border-top:1px solid var(--bd)"></footer>
 <script>
-const LOT_GROUPS={"หุ้นปกติ": ["dj","nk","cs","hs","tw","np","kr","cp","hp","sg","te","ind","my","eg","uk","de","ru","gsb","gov","bk"], "หุ้น VIP": ["jv","nv","cn","hv","tv","kv","nw","cv","hw","sv","uv","dv","rv"], "ลาว-ฮานอย": ["l01","l02","l03","l05","l04","h01","l06","h02","ls","h03","l07","h04","l08","h05","l09","h07","h06","h09","h08","hm","h10","hn","hd","h11","lp","lk","l11","h12","l12","l13","l14","h13","h14","l15","eu"]};
+const LOT_GROUPS={"หุ้นปกติ": ["dj","nk","cs","hs","tw","np","kr","cp","hp","sg","te","ind","my","eg","uk","de","ru","gsb","gov","bk"], "หุ้น VIP": ["jv","nv","cn","hv","tv","kv","nw","cv","hw","sv","uv","dv","rv"], "หุ้น VVIP": ["xdj","xsp","xnq","xnk","xcn","xhs","xtw","xnp","xcp","xhp","xtp","xuk","xde","xru"], "ลาว-ฮานอย": ["l01","l02","l03","lsv","lsw","lcs","lvv","lpv","l05","l04","h01","l06","h02","ls","h03","l07","h04","l08","h05","l09","h07","h06","h09","h08","hm","h10","hn","hd","h11","lp","lk","l11","h12","l12","l13","l14","h13","h14","l15","eu"]};
 // ผลจริงที่ถอดจากภาพหน้า ExpHuay ที่ผู้ใช้ส่งมา (ไม่รวมวัน งดออกผล: 2026-11-23, 2026-11-03)
 const RAW=`2026-12-11 812 92
 2026-12-10 677 78
@@ -778,7 +778,7 @@ const wdOf=d=>new Date(d+'T12:00:00Z').getUTCDay(),waxOf=d=>{const t=(new Date(d
 // อีโมจิหน้าชื่อหวยในสรุปพร้อมส่ง: ธงประเทศ + อีโมจิประจำหวย (ไม่ซ้ำกัน)
 const FOUR=["lp","hm","h09","hn","my"];
 const EMO={nk:"🇯🇵🌸",np:"🇯🇵🍡",nv:"🇯🇵🐱",nw:"🇯🇵🎏",cn:"🇨🇳🐼",cs:"🇨🇳🏮",cp:"🇨🇳🥟",cv:"🇨🇳🐉",hs:"🇭🇰🌃",hp:"🇭🇰🍵",hv:"🇭🇰🐲",hw:"🇭🇰🥮",tw:"🇹🇼🧋",tv:"🇹🇼🍍",kr:"🇰🇷🫰",kv:"🇰🇷🐯",sg:"🇸🇬🦁",sv:"🇸🇬🌺",te:"🇹🇭🐘",ind:"🇮🇳🪷",eg:"🇪🇬🐫",uk:"🇬🇧💂",uv:"🇬🇧☕",de:"🇩🇪🥨",ru:"🇷🇺🐻",dv:"🇩🇪🧸",dj:"🇺🇸🗽",jv:"🇺🇸🦅",rv:"🇷🇺🪆",
-ls:"🇱🇦📺",lp:"🇱🇦🌼",lk:"🇱🇦🤝",l01:"🇱🇦🏛️",l02:"🇱🇦🕊️",l03:"🇱🇦🫶",l04:"🇱🇦✨",l05:"🇱🇦🌅",l06:"🇱🇦🌻",l07:"🇱🇦🎀",l08:"🇱🇦💫",l09:"🇱🇦⭐",l11:"🇱🇦🌏",l12:"🇱🇦💖",l13:"🇱🇦👑",l14:"🇱🇦🌟",l15:"🇱🇦🩷",
+ls:"🇱🇦📺",lp:"🇱🇦🌼",lk:"🇱🇦🤝",l01:"🇱🇦🏛️",l02:"🇱🇦🕊️",l03:"🇱🇦🫶",l04:"🇱🇦✨",lsv:"🇱🇦🌾",xdj:"🇺🇸💎",xsp:"🇺🇸📈",xnq:"🇺🇸💻",xnk:"🇯🇵💎",xcn:"🇨🇳💎",xhs:"🇭🇰💎",xtw:"🇹🇼💎",xnp:"🇯🇵🌙",xcp:"🇨🇳🌙",xhp:"🇭🇰🌙",xtp:"🇹🇼🌙",xuk:"🇬🇧💎",xde:"🇩🇪💎",xru:"🇷🇺💎",lpv:"🇱🇦🏯",lsw:"🇱🇦💟",lcs:"🇱🇦🪷",lvv:"🇱🇦👑",l05:"🇱🇦🌅",l06:"🇱🇦🌻",l07:"🇱🇦🎀",l08:"🇱🇦💫",l09:"🇱🇦⭐",l11:"🇱🇦🌏",l12:"🇱🇦💖",l13:"🇱🇦👑",l14:"🇱🇦🌟",l15:"🇱🇦🩷",
 hn:"🇻🇳💎",hd:"🇻🇳🌱",hm:"🇻🇳🍜",h01:"🇻🇳🌄",h02:"🇻🇳🐢",h03:"🇻🇳🎬",h04:"🇻🇳🌠",h05:"🇻🇳📡",h06:"🇻🇳🧡",h07:"🇻🇳🎯",h08:"🇻🇳🤗",h09:"🇻🇳🎁",h10:"🇻🇳🛵",h11:"🇻🇳🦋",h12:"🇻🇳🍀",h13:"🇻🇳🐣",h14:"🇻🇳🌙",my:"🇲🇾🐯",eu:"🇪🇺💶",bk:"🇹🇭🌾",gsb:"🇹🇭🐷",gov:"🇹🇭👑"};
 // ช่อง Open: รับได้ทั้งค่าดัชนี (34224.66) และเลขเปิด (619-14 / 619 14 / 61914)
 function applyOpen(){const v=$("op").value.trim().replace(/,/g,""),info=$("opinfo");if(!v){info.textContent="";return}
@@ -1456,7 +1456,8 @@ const LOT={nk:{raw:RAW,d:[]},cn:{raw:RAW2,d:[]},cs:{raw:RAW3,d:[]},hs:{raw:RAW4,
 2026-11-13 884 67
 2026-11-12 403 71
 2026-11-11 994 62
-2026-11-10 118 63`,d:[]},l01:{raw:`2026-12-13 752 12
+2026-11-10 118 63`,d:[]},l01:{raw:`2026-12-14 518 17
+2026-12-13 752 12
 2026-12-12 094 53
 2026-12-11 275 30
 2026-12-10 193 42
@@ -1488,7 +1489,8 @@ const LOT={nk:{raw:RAW,d:[]},cn:{raw:RAW2,d:[]},cs:{raw:RAW3,d:[]},hs:{raw:RAW4,
 2026-11-14 447 39
 2026-11-13 942 64
 2026-11-12 993 10
-2026-11-11 424 05`,d:[]},l02:{raw:`2026-12-13 075 43
+2026-11-11 424 05`,d:[]},l02:{raw:`2026-12-14 306 72
+2026-12-13 075 43
 2026-12-12 745 95
 2026-12-11 442 06
 2026-12-10 013 87
@@ -2516,7 +2518,268 @@ const LOT={nk:{raw:RAW,d:[]},cn:{raw:RAW2,d:[]},cs:{raw:RAW3,d:[]},hs:{raw:RAW4,
 2026-11-13 405 33
 2026-11-12 930 26
 2026-11-11 718 57
-2026-11-10 794 28`,d:[]}};function sel(){const k=$("lot").value;D=LOT[k].d;const OP={},q=OP[k]||["","",""];$("op").value="";$("opinfo").textContent="";$("dir").value="dn";$("o3").value=q[0];$("o2").value=q[1];$("pc").value=q[2];if(!D.length){parse(LOT[k].raw);LOT[k].d=D}$("src").textContent="แหล่งข้อมูล: ผลจริงจากหน้า ExpHuay (ถอดจากภาพที่ผู้ใช้ส่ง) · "+$("lot").selectedOptions[0].text+" · "+D.length+" งวด · ยังไม่ได้เชื่อม scraper อัตโนมัติ"+(["ls","hn","hd","hm","lp","lk","l01","l02","l03","l04","l08","l09","l11","l12","l13","l14","l15","h01","h02","h03","h04","h05","h06","h07","h08","h09","h10","h11","h12","eu","my","uv","dv","rv","jv","bk","gsb","gov","l05","l06","l07"].includes(k)?" · ⚠ ความถี่ 3 ตัวบนไม่ตรงตารางสถิติของเว็บ ใช้ผล 3 ตัวด้วยความระวัง":"")}(function(){const s=$('lot');if(!s.options||!s.options.length)return;const G=LOT_GROUPS,m={};Array.from(s.options).forEach(o=>m[o.value]=o);const cur=s.value;while(s.firstChild)s.removeChild(s.firstChild);for(const g in G){const og=document.createElement('optgroup');og.label=g;G[g].forEach(k=>{if(m[k])og.appendChild(m[k])});s.appendChild(og)}s.value=cur})();sel();$("lot").onchange=()=>{sel();run()};{const _run=run;run=function(){_run.apply(this,arguments);try{addPred()}catch(e){console.error(e)};try{addClosed()}catch(e){console.error(e)}}}
+2026-11-10 794 28`,d:[]},lsw:{raw:`2026-12-13 795 03 3795
+2026-12-12 378 30 0378
+2026-12-11 738 14 4738
+2026-12-10 560 32 2560
+2026-12-09 027 55 5027
+2026-12-08 271 93 3271
+2026-12-07 051 81 1051
+2026-12-06 251 63 3251
+2026-12-05 830 72 2830
+2026-12-04 923 43 3923
+2026-12-03 200 41 1200
+2026-12-02 841 77 7841
+2026-12-01 757 44 4757
+2026-11-30 640 72 2640`,d:[]},lcs:{raw:`2026-12-13 995 06 0995
+2026-12-12 015 66 0015
+2026-12-11 403 55 8403
+2026-12-10 346 98 3346
+2026-12-09 905 84 3905
+2026-12-08 133 57 5133
+2026-12-07 808 81 0808
+2026-12-06 567 20 5567
+2026-12-05 381 49 7381
+2026-12-04 454 23 7454
+2026-12-03 802 04 9802
+2026-12-02 822 01 5822
+2026-12-01 870 11 5870
+2026-11-30 199 45 5199
+2026-11-29 862 39 7862
+2026-11-28 906 58 7906
+2026-11-27 576 12 5576
+2026-11-26 405 07 0405
+2026-11-25 594 25 6594`,d:[]},lvv:{raw:`2026-12-13 919 82 2919
+2026-12-12 423 98 8423
+2026-12-11 393 31 1393
+2026-12-10 348 22 2348
+2026-12-09 926 68 8926
+2026-12-08 477 33 3477
+2026-12-07 160 28 8160
+2026-12-06 020 83 3020
+2026-12-05 751 86 6751
+2026-12-04 010 97 7010
+2026-12-03 004 82 2004
+2026-12-02 636 88 8636
+2026-12-01 198 72 2198
+2026-11-30 823 51 1823`,d:[]},xdj:{raw:`2026-12-14 343 20
+2026-12-13 251 13
+2026-12-12 541 63
+2026-12-11 730 61
+2026-12-10 103 64
+2026-12-09 014 18
+2026-12-08 603 54
+2026-12-07 443 03
+2026-12-06 104 93
+2026-12-05 670 18
+2026-12-04 996 84
+2026-12-03 381 54
+2026-12-02 869 63
+2026-12-01 619 13
+2026-11-30 458 54`,d:[]},xsp:{raw:`2026-12-14 269 36
+2026-12-13 064 37
+2026-12-12 250 40
+2026-12-11 339 25
+2026-12-10 690 73
+2026-12-09 259 46
+2026-12-08 837 64
+2026-12-07 628 53
+2026-12-06 565 92
+2026-12-05 286 34
+2026-12-04 617 53
+2026-12-03 163 86
+2026-12-02 388 14
+2026-12-01 244 93
+2026-11-30 329 96`,d:[]},xnq:{raw:`2026-12-14 472 56
+2026-12-13 389 62
+2026-12-12 998 51
+2026-12-11 868 41
+2026-12-10 039 16
+2026-12-09 676 31
+2026-12-08 270 90
+2026-12-07 716 08
+2026-12-06 894 02
+2026-12-05 124 66
+2026-12-04 616 93
+2026-12-03 530 23
+2026-12-02 667 58
+2026-12-01 427 67
+2026-11-30 828 75`,d:[]},xnk:{raw:`2026-12-13 795 37
+2026-12-12 843 70
+2026-12-11 962 81
+2026-12-10 261 84
+2026-12-09 470 58
+2026-12-08 362 53
+2026-12-07 878 13
+2026-12-06 303 17
+2026-12-05 005 00
+2026-12-04 595 69
+2026-12-03 373 89
+2026-12-02 557 62
+2026-12-01 047 32
+2026-11-30 744 38`,d:[]},xcn:{raw:`2026-12-13 637 91
+2026-12-12 050 72
+2026-12-11 752 99
+2026-12-10 484 73
+2026-12-09 538 93
+2026-12-08 122 59
+2026-12-07 735 59
+2026-12-06 014 88
+2026-12-05 024 27
+2026-12-04 119 63
+2026-12-03 689 30
+2026-12-02 140 26
+2026-12-01 974 52
+2026-11-30 593 54`,d:[]},xhs:{raw:`2026-12-13 353 49
+2026-12-12 214 77
+2026-12-11 632 17
+2026-12-10 901 39
+2026-12-09 857 94
+2026-12-08 014 84
+2026-12-07 004 58
+2026-12-06 617 25
+2026-12-05 944 08
+2026-12-04 609 82
+2026-12-03 996 50
+2026-12-02 257 00
+2026-12-01 981 09
+2026-11-30 287 94`,d:[]},xtw:{raw:`2026-12-13 739 80
+2026-12-12 503 99
+2026-12-11 019 88
+2026-12-10 505 20
+2026-12-09 643 52
+2026-12-08 000 46
+2026-12-07 810 83
+2026-12-06 041 00
+2026-12-05 024 83
+2026-12-04 427 87
+2026-12-03 056 03
+2026-12-02 936 28
+2026-12-01 764 17
+2026-11-30 508 81`,d:[]},xnp:{raw:`2026-12-13 238 41
+2026-12-12 220 55
+2026-12-11 765 63
+2026-12-10 316 39
+2026-12-09 101 61
+2026-12-08 043 93
+2026-12-07 195 25
+2026-12-06 555 91
+2026-12-05 014 43
+2026-12-04 553 97
+2026-12-03 225 43
+2026-12-02 090 49
+2026-12-01 308 12
+2026-11-30 618 73`,d:[]},xcp:{raw:`2026-12-13 613 80
+2026-12-12 863 89
+2026-12-11 937 82
+2026-12-10 840 96
+2026-12-09 206 70
+2026-12-08 967 32
+2026-12-07 133 09
+2026-12-06 533 56
+2026-12-05 644 24
+2026-12-04 026 11
+2026-12-03 424 61
+2026-12-02 034 00
+2026-12-01 015 23
+2026-11-30 428 21`,d:[]},xhp:{raw:`2026-12-13 032 50
+2026-12-12 245 94
+2026-12-11 818 78
+2026-12-10 093 70
+2026-12-09 502 86
+2026-12-08 565 01
+2026-12-07 036 48
+2026-12-06 177 85
+2026-12-05 001 88
+2026-12-04 002 57
+2026-12-03 896 81
+2026-12-02 702 63
+2026-12-01 707 11
+2026-11-30 125 51`,d:[]},xtp:{raw:`2026-12-13 462 18
+2026-12-12 892 32
+2026-12-11 721 63
+2026-12-10 647 23
+2026-12-09 302 79
+2026-12-08 149 80
+2026-12-07 647 39
+2026-12-06 754 81
+2026-12-05 178 94
+2026-12-04 355 07
+2026-12-03 671 96
+2026-12-02 068 72
+2026-12-01 231 55
+2026-11-30 161 42`,d:[]},xuk:{raw:`2026-12-13 651 94
+2026-12-12 953 14
+2026-12-11 673 61
+2026-12-10 542 82
+2026-12-09 956 80
+2026-12-08 429 02
+2026-12-07 236 69
+2026-12-06 680 52
+2026-12-05 792 60
+2026-12-04 812 07
+2026-12-03 346 15
+2026-12-02 067 83
+2026-12-01 501 46
+2026-11-30 786 71
+2026-11-29 591 80`,d:[]},xde:{raw:`2026-12-13 657 41
+2026-12-12 650 82
+2026-12-11 358 60
+2026-12-10 167 84
+2026-12-09 812 54
+2026-12-08 524 67
+2026-12-07 382 34
+2026-12-06 214 73
+2026-12-05 495 23
+2026-12-04 039 56
+2026-12-03 178 17
+2026-12-02 192 06
+2026-12-01 000 47
+2026-11-30 169 82
+2026-11-29 741 62`,d:[]},xru:{raw:`2026-12-13 360 87
+2026-12-12 723 49
+2026-12-11 534 97
+2026-12-10 078 50
+2026-12-09 635 03
+2026-12-08 612 80
+2026-12-07 904 18
+2026-12-06 768 24
+2026-12-05 450 34
+2026-12-04 160 94
+2026-12-03 283 68
+2026-12-02 362 76
+2026-12-01 478 43
+2026-11-30 028 35
+2026-11-29 999 47`,d:[]},lpv:{raw:`2026-12-13 573 52 2573
+2026-12-12 967 19 9967
+2026-12-11 149 12 2149
+2026-12-10 499 11 1499
+2026-12-09 436 75 5436
+2026-12-08 717 34 4717
+2026-12-07 815 22 2815
+2026-12-06 011 19 9011
+2026-12-05 117 98 8117
+2026-12-04 112 44 4112
+2026-12-03 515 88 8515
+2026-12-02 011 99 9011
+2026-12-01 916 22 2916
+2026-11-30 359 62 2359`,d:[]},lsv:{raw:`2026-12-13 050 95 5050
+2026-12-12 027 89 9027
+2026-12-11 755 08 8755
+2026-12-10 315 52 2315
+2026-12-09 474 25 5474
+2026-12-08 688 35 5688
+2026-12-07 844 73 3844
+2026-12-06 851 74 4851
+2026-12-05 310 72 2310
+2026-12-04 450 63 3450
+2026-12-03 593 71 1593
+2026-12-02 255 70 0255
+2026-12-01 648 72 2648
+2026-11-30 772 96 6772`,d:[]}};// ลิงก์ดูผลของแต่ละหวย (เว็บทางการ/เว็บต้นทาง)
+const JK_LINKS={"nk":"https://indexes.nikkei.co.jp/en/nkave/","np":"https://indexes.nikkei.co.jp/en/nkave/","cs":"http://www.szse.cn/English/","cp":"http://www.szse.cn/English/","hs":"https://www.hsi.com.hk/eng","hp":"https://www.hsi.com.hk/eng","tw":"https://www.twse.com.tw/en/","kr":"https://global.krx.co.kr/main/main.jsp","sg":"https://www.sgx.com/","te":"https://marketdata.set.or.th/mkt/marketsummary.do","ind":"https://www.bseindia.com/","eg":"https://m.th.investing.com/indices/egx30","ru":"https://m.investing.com/indices/rts-standard","uk":"https://www.bloomberg.com/quote/UKX:IND","de":"https://www.bloomberg.com/quote/DAX:IND","nv":"https://nikkeivipstock.com/","nw":"https://nikkeivipstock.com/","cn":"https://shenzhenindex.com/","cv":"https://shenzhenindex.com/","hv":"https://hsi-vip.com/","hw":"https://hsi-vip.com/","tv":"https://tsecvipindex.com/","kv":"https://ktopvipindex.com/","sv":"https://sgxvip.com/","uv":"https://lottosuperrich.com/","dv":"https://lottosuperrich.com/","rv":"https://lottosuperrich.com/","jv":"https://dowjonespowerball.com/","xnk":"https://nikvvip2.com/","xnp":"https://nikvvip2.com/","xcn":"https://chivvip2.com/","xcp":"https://chivvip2.com/","xhs":"https://hang-eng3.com/","xhp":"https://hang-eng3.com/","xtw":"https://thiwanvvip2.com/","xtp":"https://thiwanvvip2.com/","xuk":"https://englan355.com/","xde":"https://germanvvip2.com/","xru":"https://ru3vvip5.com/","xsp":"http://sps00.com/","xdj":"https://downjvvip6.com/","xnq":"https://nas657d-qaqivvip.com/","l01":"https://laopatuxay.com/","l02":"https://laosantipap.com/","l03":"https://laocitizen.com/","l04":"https://laoextra.com/","ls":"https://lao-tv.com/","l07":"https://laosspecial.com/","l08":"https://laoshd.com/","l09":"https://www.laostars.com/","lk":"https://www.laounion.com/","l11":"https://lotterylaosasean.com/","l12":"https://laounionvip.com/","l13":"https://www.laosviplot.com/","l14":"https://www.laostarsvip.com/","l15":"https://lao-redcross.com/","lsv":"https://lao-suvannakhet.com/","lsw":"https://savannakhet-v.com/","lcs":"https://laochaisomboon.com/","lvv":"https://laos-vvip.com/","lpv":"https://luangprabang-v.com/","h01":"https://xsktvn.com/","h02":"https://hanoiasean.com/","h03":"https://xosohd.com/","h04":"https://minhngocstar.com/","h05":"https://minhngoctv.com/","h06":"https://xosoredcross.com/","h07":"https://xstachroi.com/","h09":"http://www.xsthm.com/","h08":"https://xosounion.com/","hm":"https://www.minhngoc.net.vn/xo-so-truc-tiep/mien-bac.html","h10":"https://xosokqx.com/","hn":"https://www.mlnhngoc.net/","h11":"https://xosokqx.com/","hd":"https://xosodevelop.com/","h12":"https://www.ketqua4d.org/","h13":"https://www.xosoextra.com/","h14":"https://xsdky.net/","eu":"https://www.euluckynumber.com/"};
+function jkLink(k){const a=document.getElementById("lotLink");if(!a)return;const u=JK_LINKS[k];a.hidden=!u;if(u){a.href=u;a.title="เปิดหน้าผลของ "+(($("lot").selectedOptions[0]||{}).text||k)+" ("+u.replace(/^https?:\/\//,"").replace(/\/$/,"")+")"}}
+function sel(){const k=$("lot").value;jkLink(k);D=LOT[k].d;const OP={},q=OP[k]||["","",""];$("op").value="";$("opinfo").textContent="";$("dir").value="dn";$("o3").value=q[0];$("o2").value=q[1];$("pc").value=q[2];if(!D.length){parse(LOT[k].raw);LOT[k].d=D}$("src").textContent="แหล่งข้อมูล: ผลจริงจากหน้า ExpHuay (ถอดจากภาพที่ผู้ใช้ส่ง) · "+$("lot").selectedOptions[0].text+" · "+D.length+" งวด · ยังไม่ได้เชื่อม scraper อัตโนมัติ"+(["ls","hn","hd","hm","lp","lk","l01","l02","l03","l04","l08","l09","l11","l12","l13","l14","l15","h01","h02","h03","h04","h05","h06","h07","h08","h09","h10","h11","h12","eu","my","uv","dv","rv","jv","bk","gsb","gov","l05","l06","l07"].includes(k)?" · ⚠ ความถี่ 3 ตัวบนไม่ตรงตารางสถิติของเว็บ ใช้ผล 3 ตัวด้วยความระวัง":"")}(function(){const s=$('lot');if(!s.options||!s.options.length)return;const G=LOT_GROUPS,m={};Array.from(s.options).forEach(o=>m[o.value]=o);const cur=s.value;while(s.firstChild)s.removeChild(s.firstChild);for(const g in G){const og=document.createElement('optgroup');og.label=g;G[g].forEach(k=>{if(m[k])og.appendChild(m[k])});s.appendChild(og)}s.value=cur})();sel();$("lot").onchange=()=>{sel();run()};{const _run=run;run=function(){_run.apply(this,arguments);try{addPred()}catch(e){console.error(e)};try{addClosed()}catch(e){console.error(e)}}}
 function rowsOf(k){if(!LOT[k].d.length){const keep=D;D=[];parse(LOT[k].raw);LOT[k].d=D;D=keep}const a=LOT[k].d;for(const y of a)if(y.k!==k)y.k=k;return a}
 function closedFor(data){const last=data.length?data[data.length-1].d:"";const d=Object.keys(CLOSED).sort().at(-1);return d&&d>last?{d,list:CLOSED[d]}:null}
 function topSets(data,w,win,closedTop){const o2=predict(data.map(x=>({d:x.d,t:x.t,l:x.t.slice(1),k:x.k})),w),wd=win.map(x=>""+x.d),inW=n=>wd.includes(n[0])&&wd.includes(n[1]),c=o2.all.map(p=>p.n),order=[...c.filter(inW),...c.filter(n=>!inW(n))],out=[];for(const n of closedTop)if(!out.includes(n))out.push(n);for(const n of order){if(out.length>=6)break;if(out.includes(n)||out.includes(n[1]+n[0]))continue;out.push(n)}return out.slice(0,Math.max(6,Math.min(out.length,6)))}
@@ -2572,8 +2835,8 @@ function dblShare(d){const W=PRE[$("pre").value],wd=dblWd(d),wkend=wd===0||wd===
 const L=dblPredict(d).filter(x=>dblDraws(d,x.k)).slice(0,10);
 const sc=Array(10).fill(0),wc=Array(10).fill(0);for(const x of L){sc[+x.pick[0][0]]+=2;sc[+x.pick[1][0]]+=1;const tr=rowsOf(x.k).filter(y=>y.d<d).slice(-30);predict(tr,W).win.forEach((v,i)=>wc[v.d]+=6-i)}
 const D=sc.map((v,i)=>[i,v]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4).map(x=>""+x[0]),used=new Set(),T=D.slice(0,3).map(b=>{const a=wc.map((v,i)=>[i,v]).filter(([i])=>""+i!==b&&!used.has(i)).sort((x,y)=>y[1]-x[1]||x[0]-y[0])[0][0];used.add(a);return a+b+b});
-const flag=k=>EMO[k]?[...EMO[k]].slice(0,2).join(""):({eu:"🇪🇺",my:"🇲🇾",gsb:"🇹🇭",gov:"🇹🇭",bk:"🇹🇭"})[k]||(/^h/.test(k)?"🇻🇳":/^l/.test(k)?"🇱🇦":"🎯"),grp=k=>LOT_GROUPS["หุ้นปกติ"].includes(k)?3:LOT_GROUPS["หุ้น VIP"].includes(k)?2:flag(k)==="🇻🇳"?0:flag(k)==="🇱🇦"?1:4,GN=["หวยฮานอย","หวยลาว","หุ้น VIP","หุ้นปกติ","อื่น ๆ"];
-const body=[0,1,2,3,4].map(g=>{const a=L.filter(x=>grp(x.k)===g);return a.length?"🌷 ["+GN[g]+"]\n"+a.map(x=>flag(x.k)+" "+lotName(x.k)).join("\n"):""}).filter(Boolean).join("\n");
+const flag=k=>EMO[k]?[...EMO[k]].slice(0,2).join(""):({eu:"🇪🇺",my:"🇲🇾",gsb:"🇹🇭",gov:"🇹🇭",bk:"🇹🇭"})[k]||(/^h/.test(k)?"🇻🇳":/^l/.test(k)?"🇱🇦":"🎯"),grp=k=>LOT_GROUPS["หุ้นปกติ"].includes(k)?3:LOT_GROUPS["หุ้น VIP"].includes(k)?2:LOT_GROUPS["หุ้น VVIP"].includes(k)?5:flag(k)==="🇻🇳"?0:flag(k)==="🇱🇦"?1:4,GN=["หวยฮานอย","หวยลาว","หุ้น VIP","หุ้นปกติ","อื่น ๆ","หุ้น VVIP"];
+const body=[0,1,2,5,3,4].map(g=>{const a=L.filter(x=>grp(x.k)===g);return a.length?"🌷 ["+GN[g]+"]\n"+a.map(x=>flag(x.k)+" "+lotName(x.k)).join("\n"):""}).filter(Boolean).join("\n");
 const txt=EM[wd]+" วัน"+DN[wd]+" น้องเจลฝากเบิ้ล "+EM[wd]+"\n"+D.map(x=>x+x).join(" ")+"\n"+T.join(" ")+"\n\n"+body;
 return {txt,L,D,T}}
 function dblShareHTML(d){const S=dblShare(d);window._dblTxt=S.txt;if(!S.L.length)return "";
@@ -2763,11 +3026,11 @@ $("go").onclick=run;$("add").onclick=()=>{parse($("imp").value);LOT[$("lot").val
 </script></main><div id="jkPanel" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:999;align-items:center;justify-content:center"><div style="background:var(--card,#fff);border-radius:14px;padding:16px 18px;max-width:560px;width:92%;max-height:82vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🔄 ผลจาก exphuay.com</h2><button type="button" id="jkClose">ปิด</button></div><div id="jkBody" class="mu" style="margin-top:8px"></div></div></div>
 <script>
 // ===== ดึงผลวันนี้จาก exphuay.com (ผ่าน serve.js ในเครื่อง) — ยืนยันก่อนบันทึกทุกครั้ง =====
-const JK_SLUG={dji:"dj","nikkei-morning":"nk","szse-morning":"cs","hsi-morning":"hs",twse:"tw","nikkei-afternoon":"np",ktop30:"kr","szse-afternoon":"cp","hsi-afternoon":"hp",moexbc:"ru",
+const JK_SLUG={luangprabangv:"lpv",vv_xdj:"xdj",vv_xsp:"xsp",vv_xnq:"xnq",vv_xnk:"xnk",vv_xcn:"xcn",vv_xhs:"xhs",vv_xtw:"xtw",vv_xnp:"xnp",vv_xcp:"xcp",vv_xhp:"xhp",vv_xtp:"xtp",vv_xuk:"xuk",vv_xde:"xde",vv_xru:"xru",savannakhet:"lsv",savannakhetv:"lsw",vvip:"lvv",chaisomboon:"lcs",dji:"dj","nikkei-morning":"nk","szse-morning":"cs","hsi-morning":"hs",twse:"tw","nikkei-afternoon":"np",ktop30:"kr","szse-afternoon":"cp","hsi-afternoon":"hp",moexbc:"ru",
 xsktvn:"h01",hanoiasean:"h02",xosohd:"h03",minhngocstar:"h04",minhngoctv:"h05",xosoredcross:"h06",xstachroi:"h07",xsthm:"h09",xosounion:"h08",xosokqx:"h10",minhngoc:"hm",xosokqxvip:"h11",mlnhngo:"hn",xosodevelop:"hd",ketqua4d:"h12",xsdky:"h14",xosoextra:"h13",
 laopatuxay:"l01",laosantipap:"l02",laocitizen:"l03",laoextra:"l04",laochowlottery:"l05","laopattana-morning":"l06",laotv:"ls",laosspecial:"l07",laoshd:"l08",laostars:"l09",laounion:"lk",laosasean:"l11",laounionvip:"l12",laosvip:"l13",laostarsvip:"l14",laoredcross:"l15",
 "dowjones-vip":"jv","nikkei-vip-morning":"nv","szse-vip-morning":"cn","hsi-vip-morning":"hv","twse-vip":"tv","ktop30-vip":"kv","nikkei-vip-afternoon":"nw","szse-vip-afternoon":"cv","hsi-vip-afternoon":"hw","sgx-vip":"sv","england-vip":"uv","germany-vip":"dv","russia-vip":"rv",euluckynumber:"eu"};
-const JK_F4=new Set(["hm","h09","hn"]);// หวยที่เก็บเลขชุด 4 ตัว (4 ตัวท้ายของผล 5 หลัก)
+const JK_F4=new Set(["hm","h09","hn","lsv","lsw","lcs","lvv","lpv"]);// หวยที่เก็บเลขชุด 4 ตัว (4 ตัวท้ายของผล 5 หลัก)
 (function(){if(!/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))return;const btn=document.createElement('button');btn.type='button';btn.id='jkRefresh';btn.textContent='🔄 ดึงผลวันนี้';const anchor=document.getElementById('dbClosed');if(anchor)anchor.after(btn);
 const P=document.getElementById('jkPanel'),B=document.getElementById('jkBody'),nm=k=>{const o=[...document.getElementById('lot').options].find(o=>o.value===k);return o?o.text:k},esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 document.getElementById('jkClose').onclick=()=>P.style.display='none';
@@ -2791,7 +3054,7 @@ const JK_NORM=s=>String(s).toLowerCase().replace(/[​-‏⁠️]/g,'').replace(
 const JK_ALIAS=(()=>{const A={};[...document.getElementById('lot').options].forEach(o=>A[JK_NORM(o.text)]=o.value);
 Object.entries({dj:'ดาวโจนส์',nk:'นิเคอิเช้า|นิคเคอิเช้า',cs:'จีนเช้า',hs:'ฮั่งเส็งเช้า',tw:'ไต้หวัน',np:'นิเคอิบ่าย|นิคเคอิบ่าย',kr:'เกาหลี',cp:'จีนบ่าย',hp:'ฮั่งเส็งบ่าย',sg:'สิงคโปร์',te:'ไทยปิดเย็น|ไทยเย็น',ind:'อินเดีย',my:'มาเลย์|มาเลเซีย',eg:'อียิปต์',uk:'อังกฤษ',de:'เยอรมัน',ru:'รัสเซีย',
 jv:'ดาวโจนส์vip',nv:'นิคเคอิvipเช้า|นิเคอิvipเช้า|นิเคอิเช้าvip',cn:'จีนvipเช้า|จีนเช้าvip',hv:'ฮั่งเส็งvipเช้า|ฮั่งเส็งเช้าvip',tv:'ไต้หวันvip',kv:'เกาหลีvip',nw:'นิบ่ายvip|นิเคอิบ่ายvip|นิคเคอิvipบ่าย',cv:'จีนบ่ายvip|จีนvipบ่าย',hw:'ฮั่งบ่ายvip|ฮั่งเส็งบ่ายvip|ฮั่งเส็งvipบ่าย',sv:'สิงคโปร์vip|สิงค์โปร์vip',uv:'อังกฤษvip',dv:'เยอรมันvip',rv:'รัสเซียvip',
-l01:'ลาวประตูชัย|ประตูชัย',l02:'ลาวสันติภาพ|สันติภาพ',l03:'ประชาชนลาว',l05:'ลาวเช้า',l04:'ลาวextra',h01:'ฮานอยเช้า',l06:'ลาวพัฒนาเช้า',h02:'ฮานอยอาเซียน|นอยอาเซียน',ls:'ลาวtv|ลาวทีวี',h03:'ฮานอยhd',l07:'ลาวพิเศษ',h04:'ฮานอยสตาร์',l08:'ลาวhd',h05:'ฮานอยtv|ฮานอยทีวี',l09:'ลาวสตาร์',h07:'ฮานอยเฉพาะกิจ',h06:'ฮานอยกาชาด',h09:'ฮานอยพิเศษ',h08:'ฮานอยสามัคคี',hm:'ฮานอยปกติ',h10:'เวียดนามปกติ',hn:'ฮานอยvip',hd:'ฮานอยพัฒนา',h11:'เวียดนามvip',lp:'ลาวพัฒนา',lk:'ลาวสามัคคี',l11:'ลาวอาเซียน',h12:'ฮานอย4d',l12:'ลาวสามัคคีvip',l13:'ลาวvip',l14:'ลาวสตาร์vip',h13:'ฮานอยextra',h14:'ฮานอยดึก',l15:'ลาวกาชาด',eu:'หวยยูโร|ยูโร',gsb:'ออมสิน',gov:'รัฐบาล|รัฐบาลไทย|หวยรัฐบาล',bk:'ธกส|ธ.ก.ส.'}).forEach(([k,v])=>v.split('|').forEach(n=>A[JK_NORM(n)]=k));return A})();
+l01:'ลาวประตูชัย|ประตูชัย',l02:'ลาวสันติภาพ|สันติภาพ',l03:'ประชาชนลาว',xdj:'ดาวโจนส์ VVIP|ดาวโจนส์VVIP',xsp:'S&P500 VVIP|S&P 500 VVIP|SP500 VVIP|เอสแอนด์พี VVIP',xnq:'แนสแด็ก100 VVIP|แนสแด็ก 100 VVIP|Nasdaq100 VVIP|Nasdaq 100 VVIP',xnk:'นิเคอิ VVIP เช้า|นิเคอิเช้า VVIP|นิเคอิVVIPเช้า|นิคเคอิ VVIP เช้า',xcn:'จีน VVIP เช้า|จีนเช้า VVIP|จีนVVIPเช้า',xhs:'ฮั่งเส็ง VVIP เช้า|ฮั่งเส็งเช้า VVIP|ฮั่งเส็งVVIPเช้า',xtw:'ไต้หวัน VVIP เช้า|ใต้หวัน VVIP เช้า|ไต้หวันเช้า VVIP|ใต้หวันเช้า VVIP',xnp:'นิเคอิ VVIP บ่าย|นิเคอิบ่าย VVIP|นิเคอิVVIPบ่าย|นิคเคอิ VVIP บ่าย',xcp:'จีน VVIP บ่าย|จีนบ่าย VVIP|จีนVVIPบ่าย',xhp:'ฮั่งเส็ง VVIP บ่าย|ฮั่งเส็งบ่าย VVIP|ฮั่งเส็งVVIPบ่าย',xtp:'ไต้หวัน VVIP บ่าย|ใต้หวัน VVIP บ่าย|ไต้หวันบ่าย VVIP|ใต้หวันบ่าย VVIP',xuk:'อังกฤษ VVIP|อังกฤษVVIP',xde:'เยอรมัน VVIP|เยอรมันVVIP',xru:'รัสเซีย VVIP|รัสเซียVVIP',lpv:'ลาวหลวงพระบาง V|หลวงพระบาง V|หลวงพระบางV|ลาวหลวงพระบางV',lsw:'ลาวสะหวันนะเขต V|ลาวสะหวันนะเขตV|สะหวันนะเขต V|สะหวันนะเขตV|ลาวสะหวัน V|ลาวสุวรรณเขต V|ลาวสุวรณเขต V',lcs:'ลาวไชยสมบูรณ์|หวยลาวไชยสมบูรณ์|ไชยสมบูรณ์|ลาวไชสมบูน|ไชสมบูน|ลาวไชยสมบูรณ',lvv:'ลาว VVIP|ลาวVVIP|ลาววีวีไอพี|LAOVIP|ลาว วีวีไอพี',lsv:'ลาวสะหวันนะเขต|ลาวสะหวัน|สะหวันนะเขต|ลาวสุวรรณเขต|ลาวสุวรณเขต|สุวรรณเขต|ลาวสะหวันนะเขด',l05:'ลาวเช้า',l04:'ลาวextra',h01:'ฮานอยเช้า',l06:'ลาวพัฒนาเช้า',h02:'ฮานอยอาเซียน|นอยอาเซียน',ls:'ลาวtv|ลาวทีวี',h03:'ฮานอยhd',l07:'ลาวพิเศษ',h04:'ฮานอยสตาร์',l08:'ลาวhd',h05:'ฮานอยtv|ฮานอยทีวี',l09:'ลาวสตาร์',h07:'ฮานอยเฉพาะกิจ',h06:'ฮานอยกาชาด',h09:'ฮานอยพิเศษ',h08:'ฮานอยสามัคคี',hm:'ฮานอยปกติ',h10:'เวียดนามปกติ',hn:'ฮานอยvip',hd:'ฮานอยพัฒนา',h11:'เวียดนามvip',lp:'ลาวพัฒนา',lk:'ลาวสามัคคี',l11:'ลาวอาเซียน',h12:'ฮานอย4d',l12:'ลาวสามัคคีvip',l13:'ลาวvip',l14:'ลาวสตาร์vip',h13:'ฮานอยextra',h14:'ฮานอยดึก',l15:'ลาวกาชาด',eu:'หวยยูโร|ยูโร',gsb:'ออมสิน',gov:'รัฐบาล|รัฐบาลไทย|หวยรัฐบาล',bk:'ธกส|ธ.ก.ส.'}).forEach(([k,v])=>v.split('|').forEach(n=>A[JK_NORM(n)]=k));return A})();
 const JK_PREV1=new Set(['dj','jv']);// สรุปผลวันที่ D: ดาวโจนส์/ดาวโจนส์ VIP คือผลของวันที่ D−1
 const JK_MON={'มค':1,'กพ':2,'มีค':3,'เมย':4,'พค':5,'มิย':6,'กค':7,'สค':8,'กย':9,'ตค':10,'พย':11,'ธค':12,'มกราคม':1,'กุมภาพันธ์':2,'มีนาคม':3,'เมษายน':4,'พฤษภาคม':5,'มิถุนายน':6,'กรกฎาคม':7,'สิงหาคม':8,'กันยายน':9,'ตุลาคม':10,'พฤศจิกายน':11,'ธันวาคม':12};
 function jkDate(line){const m=line.match(/(\d{1,2})\s*(ม\.?ค|ก\.?พ|มี\.?ค|เม\.?ย|พ\.?ค|มิ\.?ย|ก\.?ค|ส\.?ค|ก\.?ย|ต\.?ค|พ\.?ย|ธ\.?ค|มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\.?\s*(\d{2,4})/);if(!m)return null;const mo=JK_MON[m[2].replace(/\./g,'')];let y=+m[3];if(y<100)y+=2500;if(y>2400)y-=543;return y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0')}
