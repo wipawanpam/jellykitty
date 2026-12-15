@@ -169,7 +169,8 @@ async function backfillAll(s,SL,today,force){if(!force&&Date.now()-lastBackfill<
   const out=[],from=dayAdd(today,-7),done=new Set();
   for(const [slug,k] of Object.entries(SL)){if(done.has(k)||noBackward.has(slug))continue;const b=blockOf(s,k);if(b==null)continue;
     const have=new Map(b.split('\n').map(x=>x.trim().split(/\s+/)).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x[0])).map(x=>[x[0],x[1]+'-'+x[2]]));
-    try{const r=await fetch('https://exphuay.com/backward/'+slug,{headers:{'user-agent':'Mozilla/5.0'}});if(!r.ok){if(r.status===404)noBackward.add(slug);continue}
+    try{const r=await fetch('https://exphuay.com/backward/'+slug,{headers:{'user-agent':'Mozilla/5.0'}});if(r.status===403||r.status===429||r.status===503){console.log('['+stamp()+'] ย้อนเก็บ: exphuay ไม่ให้เข้า ('+r.status+') หยุดรอบนี้');break}
+      if(!r.ok){if(r.status===404)noBackward.add(slug);continue}
       const t=(await r.text()).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');let n=0;
       for(const m of t.matchAll(/\| (\d{1,2}) (\S+) (\d{2}) (\d{3}) (\d{2})(?!\d)/g)){const mo=TH_MON[m[2]];if(!mo)continue;n++;
         const d=(2000+ +m[3]-43)+'-'+String(mo).padStart(2,'0')+'-'+m[1].padStart(2,'0'),v=m[4]+'-'+m[5];
@@ -191,7 +192,7 @@ async function autoFetch(){if(busy){console.log('['+stamp()+'] ดึงอั�
       const have=new Map(b.split('\n').map(l=>l.trim().split(/\s+/)).map(l=>[l[0],l[1]+'-'+l[2]])),v=x.top+'-'+x.low;
       if(have.has(x.date)||[-1,1].some(i=>have.get(dayAdd(x.date,i))===v))continue;
       rows.push({code:k,date:x.date,t:x.top,l:x.low});console.log('['+stamp()+'] ย้อนเก็บ VVIP ที่หลุด: '+k+' '+x.date+' '+v)}
-    if(!exDown)rows.push(...await backfillAll(S0,SL,date));
+    rows.push(...await backfillAll(S0,SL,date));
     if(!rows.length){let dirty='';try{dirty=hasRemote()?git('status','--porcelain','site/index.html').trim():''}catch(e){}if(dirty){console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่ · ส่งการแก้ไขที่ค้างอยู่ (ตัวเปิด ฯลฯ) · '+push('อัปเดตตัวเปิด/หน้าเว็บ'))}else console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่');return}
     const j=saveRows(rows);console.log('['+stamp()+'] ดึงอัตโนมัติ: บันทึก '+j.saved.length+' หวย ('+j.saved.join(' ')+') · '+(j.sync||'')+' · '+Math.round((Date.now()-t0)/1000)+' วิ')}
   catch(e){console.log('['+stamp()+'] ดึงอัตโนมัติไม่สำเร็จ: '+String(e.message||e).slice(0,200))}
