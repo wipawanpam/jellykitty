@@ -64,11 +64,15 @@ const VVIP_SITES=[
   {url:'http://sps00.com/',one:'vv_xsp'},{url:'https://downjvvip6.com/',one:'vv_xdj'},{url:'https://nas657d-qaqivvip.com/',one:'vv_xnq'},
 ];
 const VVIP_NAME={vv_xnk:'นิเคอิ VVIP เช้า',vv_xnp:'นิเคอิ VVIP บ่าย',vv_xcn:'จีน VVIP เช้า',vv_xcp:'จีน VVIP บ่าย',vv_xhs:'ฮั่งเส็ง VVIP เช้า',vv_xhp:'ฮั่งเส็ง VVIP บ่าย',vv_xtw:'ไต้หวัน VVIP เช้า',vv_xtp:'ไต้หวัน VVIP บ่าย',vv_xuk:'อังกฤษ VVIP',vv_xde:'เยอรมัน VVIP',vv_xru:'รัสเซีย VVIP',vv_xsp:'S&P500 VVIP',vv_xdj:'ดาวโจนส์ VVIP',vv_xnq:'แนสแด็ก100 VVIP'};
-async function fetchVVIP(pg,date,known){
+// hist=true: ส่งผล 3 วันก่อนหน้าในตารางมาด้วย (status 'hist') กันผลที่ออกดึกแล้วหลุด
+async function fetchVVIP(pg,date,known,hist){
   const out=[],mk=(slug,top,low)=>{const it={slug,name:VVIP_NAME[slug]};if(!top)return {...it,status:'wait'};return {...it,top,low,status:known[slug]===top+'-'+low?'old':'new'}};
   for(const S of VVIP_SITES){const want=[S.am,S.pm,S.one].filter(x=>x&&(x in known));if(!want.length)continue;
     let txt='';try{await pg.goto(S.url,{waitUntil:'networkidle2'});await new Promise(z=>setTimeout(z,3000));txt=await pg.evaluate(()=>document.body.innerText)}catch(e){}
     const D=date.replace(/-/g,'/');
+    if(hist)for(let i=1;i<=3;i++){const d=dayAdd(date,-i),add=(slug,t,l)=>{if(t&&l)out.push({slug,name:VVIP_NAME[slug],top:t,low:l,date:d,status:'hist'})};
+      if(S.one){const m=txt.match(new RegExp(d+'\\s+(\\d{3})\\s+(\\d{2})(?!\\d)'));if(m)add(S.one,m[1],m[2])}
+      else{const m=txt.match(new RegExp(d.replace(/-/g,'/')+'\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})(?!\\d)(?:\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})(?!\\d))?'));if(m){add(S.am,m[1],m[2]);add(S.pm,m[3],m[4])}}}
     if(S.one){const m=txt.match(new RegExp(date+'\\s+(\\d{3})\\s+(\\d{2})(?!\\d)'));if(S.one in known)out.push(mk(S.one,m&&m[1],m&&m[2]))}
     else{const m=txt.match(new RegExp(D+'\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})(?!\\d)(?:\\s+\\S+\\s+(\\d{3})\\s+\\S+\\s+(\\d{2})(?!\\d))?'));
       if(S.am in known)out.push(mk(S.am,m&&m[1],m&&m[2]));if(S.pm in known)out.push(mk(S.pm,m&&m[3],m&&m[4]))}}
@@ -87,20 +91,16 @@ async function fetchChaisomboon(pg,date,known){
     return {...it,status:'wait'};
   }catch(e){return {...it,status:'wait'}}
 }
-async function fetchResults(date,known){
-  const extra=(await fetchFeeds(date,known)).concat(await fetchHanoiV(date,known),await fetchFbLao(date,known));
-  if(!EDGE)throw new Error('ไม่พบ Microsoft Edge ในเครื่อง');
-  const puppeteer=require('puppeteer-core');
-  // Edge 158 ปิดตัวเองทันทีเมื่อ puppeteer.launch เปิดให้ จึงเปิด Edge เองแล้วค่อยเชื่อมต่อ
-  const cp=require('child_process'),os=require('os'),net=require('net');
-  const port=await new Promise(ok=>{const v=net.createServer();v.listen(0,'127.0.0.1',()=>{const n=v.address().port;v.close(()=>ok(n))})});
-  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'jk-edge-'));
-  const ch=cp.spawn(EDGE,['--headless=new','--no-first-run','--no-default-browser-check','--user-data-dir='+dir,'--remote-debugging-port='+port,'about:blank'],{stdio:'ignore',windowsHide:true});
-  let br;for(let i=0;i<60&&!br;i++){await new Promise(z=>setTimeout(z,250));try{br=await puppeteer.connect({browserURL:'http://127.0.0.1:'+port})}catch(e){}}
-  const stop=()=>{try{ch.kill()}catch(e){}setTimeout(()=>{try{fs.rmSync(dir,{recursive:true,force:true})}catch(e){}},2000)};
-  if(!br){stop();throw new Error('เปิด Edge แบบซ่อนไม่สำเร็จ')}
-  try{
-    const pg=await br.newPage();pg.setDefaultTimeout(30000);
+// exphuay เข้าไม่ได้ (เช่น ขึ้นหน้าตรวจบอต) ไม่ทำให้แหล่งอื่นหยุด และพัก 30 นาทีก่อนลองใหม่ (กดปุ่มเอง = ลองทันที)
+const EX_REST=30*60000;let exRetry=0,exDown='';
+async function fetchExphuay(pg,date,known,force){
+  if(!force&&Date.now()<exRetry)return [];
+  try{const r=await readExphuay(pg,date,known);if(exDown)console.log('['+stamp()+'] exphuay กลับมาใช้ได้แล้ว');exDown='';exRetry=0;return r}
+  catch(e){let ti='';try{ti=await pg.title()}catch(_){}
+    exDown=/just a moment|security|รอสักครู่/i.test(ti)?'ขึ้นหน้าตรวจบอต':String(e.message||e).slice(0,120);exRetry=Date.now()+EX_REST;
+    console.log('['+stamp()+'] exphuay เข้าไม่ได้ ('+exDown+') · ดึงแหล่งอื่นต่อ · ลองใหม่ใน 30 นาที');return []}
+}
+async function readExphuay(pg,date,known){
     await pg.goto(SITE+'/result',{waitUntil:'networkidle2'});
     await pg.waitForSelector('main li a[href^="/result/"]');
     const list=await pg.$$eval('main li',L=>L.map(l=>{const a=l.querySelector('a[href^="/result/"]');if(!a)return null;const t=l.innerText.split('\n').map(s=>s.replace(/[\u200b-\u200f\u2060]/g,'').trim()).filter(Boolean);return{slug:a.getAttribute('href').slice(8),name:t[0],time:t[1]||'',top:t[2]||'',low:t[3]||''}}).filter(Boolean));
@@ -116,9 +116,27 @@ async function fetchResults(date,known){
       if(!m){out.push({...it,status:'nodate'});continue}
       out.push({...it,top:m[2],low:m[3],full:m[1],status:(m[2]+'-'+m[3])===known[it.slug]?'old':'new'});
     }
+    return out;
+}
+async function fetchResults(date,known,opt={}){
+  const extra=(await fetchFeeds(date,known)).concat(await fetchHanoiV(date,known),await fetchFbLao(date,known));
+  if(!EDGE)throw new Error('ไม่พบ Microsoft Edge ในเครื่อง');
+  const puppeteer=require('puppeteer-core');
+  // Edge 158 ปิดตัวเองทันทีเมื่อ puppeteer.launch เปิดให้ จึงเปิด Edge เองแล้วค่อยเชื่อมต่อ
+  const cp=require('child_process'),os=require('os'),net=require('net');
+  const port=await new Promise(ok=>{const v=net.createServer();v.listen(0,'127.0.0.1',()=>{const n=v.address().port;v.close(()=>ok(n))})});
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'jk-edge-'));
+  const ch=cp.spawn(EDGE,['--headless=new','--no-first-run','--no-default-browser-check','--user-data-dir='+dir,'--remote-debugging-port='+port,'about:blank'],{stdio:'ignore',windowsHide:true});
+  let br;for(let i=0;i<60&&!br;i++){await new Promise(z=>setTimeout(z,250));try{br=await puppeteer.connect({browserURL:'http://127.0.0.1:'+port})}catch(e){}}
+  const stop=()=>{try{ch.kill()}catch(e){}setTimeout(()=>{try{fs.rmSync(dir,{recursive:true,force:true})}catch(e){}},2000)};
+  if(!br){stop();throw new Error('เปิด Edge แบบซ่อนไม่สำเร็จ')}
+  try{
+    const pg=await br.newPage();pg.setDefaultTimeout(30000);
     if('chaisomboon' in known)extra.push(await fetchChaisomboon(pg,date,known));
-    extra.push(...await fetchVVIP(pg,date,known));
-    return out.concat(extra);
+    extra.push(...await fetchVVIP(pg,date,known,opt.hist));
+    // เปิดหน้าใหม่ให้ exphuay และทำท้ายสุด ถ้าล้มผลจากแหล่งอื่นยังอยู่ครบ
+    const px=await br.newPage();px.setDefaultTimeout(30000);
+    return (await fetchExphuay(px,date,known,opt.force)).concat(extra);
   }finally{try{await br.close()}catch(e){}stop()}
 }
 
@@ -151,7 +169,7 @@ async function backfillAll(s,SL,today,force){if(!force&&Date.now()-lastBackfill<
   const out=[],from=dayAdd(today,-7),done=new Set();
   for(const [slug,k] of Object.entries(SL)){if(done.has(k)||noBackward.has(slug))continue;const b=blockOf(s,k);if(b==null)continue;
     const have=new Map(b.split('\n').map(x=>x.trim().split(/\s+/)).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x[0])).map(x=>[x[0],x[1]+'-'+x[2]]));
-    try{const r=await fetch('https://exphuay.com/backward/'+slug,{headers:{'user-agent':'Mozilla/5.0'}});if(!r.ok){noBackward.add(slug);continue}
+    try{const r=await fetch('https://exphuay.com/backward/'+slug,{headers:{'user-agent':'Mozilla/5.0'}});if(!r.ok){if(r.status===404)noBackward.add(slug);continue}
       const t=(await r.text()).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');let n=0;
       for(const m of t.matchAll(/\| (\d{1,2}) (\S+) (\d{2}) (\d{3}) (\d{2})(?!\d)/g)){const mo=TH_MON[m[2]];if(!mo)continue;n++;
         const d=(2000+ +m[3]-43)+'-'+String(mo).padStart(2,'0')+'-'+m[1].padStart(2,'0'),v=m[4]+'-'+m[5];
@@ -166,9 +184,14 @@ async function backfillAll(s,SL,today,force){if(!force&&Date.now()-lastBackfill<
 async function autoFetch(){if(busy){console.log('['+stamp()+'] ดึงอัตโนมัติ: มีการดึงอยู่แล้ว ข้ามรอบนี้');return}busy=true;
   try{const date=bkkDate();pull();const {SL,F4,known,has}=autoPlan(fs.readFileSync(INDEX,'utf8'),date);
     const want=Object.fromEntries(Object.entries(known).filter(([sl])=>!has[SL[sl]]));const t0=Date.now();
-    const items=Object.keys(want).length?await fetchResults(date,want):[],seen=new Set();
+    const items=Object.keys(want).length?await fetchResults(date,want,{hist:true}):[],seen=new Set();
     const rows=items.filter(x=>x.status==='new'&&SL[x.slug]&&!has[SL[x.slug]]&&/^\d{3}$/.test(x.top)&&/^\d{2}$/.test(x.low)).map(x=>{const k=SL[x.slug];return {code:k,date,t:x.top,l:x.low,f:F4.has(k)&&x.full&&String(x.full).length>=4?String(x.full).slice(-4):undefined}}).filter(r=>!seen.has(r.code)&&seen.add(r.code));
-    rows.push(...await backfillAll(fs.readFileSync(INDEX,'utf8'),SL,date));
+    const S0=fs.readFileSync(INDEX,'utf8');
+    for(const x of items.filter(x=>x.status==='hist'&&SL[x.slug])){const k=SL[x.slug],b=blockOf(S0,k);if(b==null)continue;
+      const have=new Map(b.split('\n').map(l=>l.trim().split(/\s+/)).map(l=>[l[0],l[1]+'-'+l[2]])),v=x.top+'-'+x.low;
+      if(have.has(x.date)||[-1,1].some(i=>have.get(dayAdd(x.date,i))===v))continue;
+      rows.push({code:k,date:x.date,t:x.top,l:x.low});console.log('['+stamp()+'] ย้อนเก็บ VVIP ที่หลุด: '+k+' '+x.date+' '+v)}
+    if(!exDown)rows.push(...await backfillAll(S0,SL,date));
     if(!rows.length){let dirty='';try{dirty=hasRemote()?git('status','--porcelain','site/index.html').trim():''}catch(e){}if(dirty){console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่ · ส่งการแก้ไขที่ค้างอยู่ (ตัวเปิด ฯลฯ) · '+push('อัปเดตตัวเปิด/หน้าเว็บ'))}else console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่');return}
     const j=saveRows(rows);console.log('['+stamp()+'] ดึงอัตโนมัติ: บันทึก '+j.saved.length+' หวย ('+j.saved.join(' ')+') · '+(j.sync||'')+' · '+Math.round((Date.now()-t0)/1000)+' วิ')}
   catch(e){console.log('['+stamp()+'] ดึงอัตโนมัติไม่สำเร็จ: '+String(e.message||e).slice(0,200))}
@@ -183,7 +206,7 @@ if(p.startsWith('/api/')){
   if(q.method!=='POST'||!sameOrigin(q))return json(r,403,{error:'forbidden'});
   try{const b=await readBody(q);
     if(p==='/api/fetch'){if(busy)return json(r,429,{error:'กำลังดึงอยู่ รอสักครู่'});busy=true;
-      try{return json(r,200,{items:await fetchResults(String(b.date),b.known||{})})}finally{busy=false}}
+      try{const items=await fetchResults(String(b.date),b.known||{},{force:true});return json(r,200,{items,exDown})}finally{busy=false}}
     if(p==='/api/save')return json(r,200,saveRows(b.rows||[]));
     if(p==='/api/saveClosed')return json(r,200,saveClosed(String(b.date),b.items));
     return json(r,404,{error:'not found'});
