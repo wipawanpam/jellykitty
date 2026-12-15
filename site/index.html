@@ -4175,7 +4175,8 @@ const LOT={nk:{raw:RAW,d:[]},cn:{raw:RAW2,d:[]},cs:{raw:RAW3,d:[]},hs:{raw:RAW4,
 2026-12-02 362 76
 2026-12-01 478 43
 2026-11-30 028 35
-2026-11-29 999 47`,d:[]},lpv:{raw:`2026-12-14 212 36 6212
+2026-11-29 999 47`,d:[]},lpv:{raw:`2026-12-15 901 43 3901
+2026-12-14 212 36 6212
 2026-12-13 573 52 2573
 2026-12-12 967 19 9967
 2026-12-11 149 12 2149
@@ -12042,7 +12043,7 @@ function dashClosedRank(d){const C=CLOSED[d];if(!C)return "";const rows=[];
 const PT_BASE={dj:"dj",nk:"np",np:"np",cs:"cp",cp:"cp",hs:"hp",hp:"hp",tw:"tw",kr:"kr",sg:"sg",te:"te",ind:"ind",eg:"eg",uk:"uk",de:"de",ru:"ru"};
 function ptBase(k,data){const b=PT_BASE[k];if(!b||!data.length)return null;const last=data.at(-1).d,pv=rowsOf(b).filter(z=>z.d<=last).slice(-1)[0];return pv?{b,pv,C:+pv.t.slice(1)}:null}
 // 5 คู่คะแนนรวมสูงสุดในตาราง (sg=1 คู่บวก, -1 คู่ลบ) + 3 ตัวที่คะแนนสูงสุดที่ลงท้ายด้วย 2 ตัวบนของคู่นั้น
-function ptTop(k,data,o,sg,n=5){const B=ptBase(k,data);if(!B||!o.all||!o.allTri)return null;const A={},p2=x=>String((x%100+100)%100).padStart(2,"0");o.all.forEach(x=>A[x.n]=x.s);const L=[];for(let t=0;t<100;t++){const a=p2(t),l=p2(sg>0?t-B.C:B.C-t);L.push({p:a+"-"+l,a,s:(A[a]||0)+(A[l]||0)})}L.sort((x,y)=>y.s-x.s);const P=L.slice(0,n);return {p:P.map(x=>x.p),t:P.map(x=>{const c=o.allTri.filter(z=>z.n.slice(1)===x.a).sort((u,v)=>v.s-u.s)[0];return c?c.n:"?"+x.a})}}
+function ptTop(k,data,o,sg,n=5){const B=ptBase(k,data);if(!B||!o.all||!o.allTri)return null;const A={},p2=x=>String((x%100+100)%100).padStart(2,"0");o.all.forEach(x=>A[x.n]=x.s);const L=[];for(let t=0;t<100;t++){const a=p2(t),l=p2(sg>0?t-B.C:B.C-t);L.push({p:a+"-"+l,a,s:(A[a]||0)+(A[l]||0)})}L.sort((x,y)=>y.s-x.s||(x.p.replace("-","")<y.p.replace("-","")?-1:1));const o3=($("o3")||{}).value||"",o2=($("o2")||{}).value||"",used=new Set(),P=[];if(/^\d{3}$/.test(o3)&&/^\d{2}$/.test(o2))used.add([o3.slice(1),o2].sort().join("-"));for(const e of L){if(P.length>=n)break;const q=[e.a,e.p.slice(3)].sort().join("-");if(used.has(q))continue;used.add(q);P.push(e)}return {p:P.map(x=>x.p),t:P.map(x=>{const c=o.allTri.filter(z=>z.n.slice(1)===x.a).sort((u,v)=>v.s-u.s)[0];return c?c.n:"?"+x.a})}}
 function pairTbl(k,data,o){const b=PT_BASE[k];if(!b||!data.length)return "";const last=data.at(-1).d,pv=rowsOf(b).filter(z=>z.d<=last).slice(-1)[0];if(!pv)return "";
   const C=+pv.t.slice(1),S=new Set(o.win.map(x=>String(x.d))),p2=n=>String((n%100+100)%100).padStart(2,"0"),hit=s=>s[0]!==s[1]&&S.has(s[0])&&S.has(s[1]),cs=p2(C),S6=o.pairs.map(p=>String(p.n));
   const LS={},grid=(f,col,name)=>{let r="",nb=0,L=LS[name]=[];for(let i=0;i<10;i++){r+="<tr>";for(let j=0;j<10;j++){const t=p2(j*10+i),l=p2(f(+t)),a=hit(t),z=hit(l);const g6=S6.includes(t);if(g6)nb++;
