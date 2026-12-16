@@ -118,8 +118,18 @@ async function readExphuay(pg,date,known){
     }
     return out;
 }
+// เว็บต้นทางของแต่ละหวย (sources.js): ไม่ต้องพึ่ง exphuay · ได้ผลวันนี้เป็น new/old และย้อนหลัง 7 วันเป็น hist
+const {fetchDirect}=require('./sources.js');let dirErr='';
+async function fetchOrigin(date,known,hist){
+  const S=fs.readFileSync(INDEX,'utf8'),SL=Function('return '+S.match(/const JK_SLUG=(\{[^}]*\})/)[1])(),nm=c=>(S.match(new RegExp('<option value="'+c+'"[^>]*>([^<]*)'))||[])[1]||c,by={};for(const s of Object.keys(known))if(SL[s]&&!by[SL[s]])by[SL[s]]=s;
+  const now=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Bangkok'}).slice(0,16),r=await fetchDirect(new Set(Object.keys(by)),now),from=dayAdd(date,-7),out=[];
+  const e=[...r.err,...r.conflict.map(x=>'ผลขัดกัน '+x)].join(' · ');if(e&&e!==dirErr)console.log('['+stamp()+'] เว็บต้นทางที่อ่านไม่ได้: '+e);dirErr=e;
+  for(const x of r.rows){const slug=by[x.code],it={slug,name:nm(x.code),top:x.t,low:x.l,full:x.full};if(x.date===date)out.push({...it,status:!hist&&known[slug]===x.t+'-'+x.l?'old':'new'});else if(hist&&x.date<date&&x.date>=from)out.push({...it,date:x.date,status:'hist'})}
+  return out;
+}
 async function fetchResults(date,known,opt={}){
   const extra=(await fetchFeeds(date,known)).concat(await fetchHanoiV(date,known),await fetchFbLao(date,known));
+  try{extra.push(...await fetchOrigin(date,known,opt.hist))}catch(e){console.log('['+stamp()+'] เว็บต้นทาง: '+String(e.message||e).slice(0,120))}
   if(!EDGE)throw new Error('ไม่พบ Microsoft Edge ในเครื่อง');
   const puppeteer=require('puppeteer-core');
   // Edge 158 ปิดตัวเองทันทีเมื่อ puppeteer.launch เปิดให้ จึงเปิด Edge เองแล้วค่อยเชื่อมต่อ
@@ -136,7 +146,8 @@ async function fetchResults(date,known,opt={}){
     extra.push(...await fetchVVIP(pg,date,known,opt.hist));
     // เปิดหน้าใหม่ให้ exphuay และทำท้ายสุด ถ้าล้มผลจากแหล่งอื่นยังอยู่ครบ
     const px=await br.newPage();px.setDefaultTimeout(30000);
-    return (await fetchExphuay(px,date,known,opt.force)).concat(extra);
+    const ex=await fetchExphuay(px,date,known,opt.force),got=new Set(extra.filter(x=>x.status==='new'||x.status==='old').map(x=>x.slug));
+    return ex.filter(x=>!got.has(x.slug)).concat(extra);
   }finally{try{await br.close()}catch(e){}stop()}
 }
 
@@ -191,7 +202,7 @@ async function autoFetch(){if(busy){console.log('['+stamp()+'] ดึงอั�
     for(const x of items.filter(x=>x.status==='hist'&&SL[x.slug])){const k=SL[x.slug],b=blockOf(S0,k);if(b==null)continue;
       const have=new Map(b.split('\n').map(l=>l.trim().split(/\s+/)).map(l=>[l[0],l[1]+'-'+l[2]])),v=x.top+'-'+x.low;
       if(have.has(x.date)||[-1,1].some(i=>have.get(dayAdd(x.date,i))===v))continue;
-      rows.push({code:k,date:x.date,t:x.top,l:x.low});console.log('['+stamp()+'] ย้อนเก็บ VVIP ที่หลุด: '+k+' '+x.date+' '+v)}
+      rows.push({code:k,date:x.date,t:x.top,l:x.low});console.log('['+stamp()+'] ย้อนเก็บจากเว็บต้นทาง: '+k+' '+x.date+' '+v)}
     rows.push(...await backfillAll(S0,SL,date));
     if(!rows.length){let dirty='';try{dirty=hasRemote()?git('status','--porcelain','site/index.html').trim():''}catch(e){}if(dirty){console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่ · ส่งการแก้ไขที่ค้างอยู่ (ตัวเปิด ฯลฯ) · '+push('อัปเดตตัวเปิด/หน้าเว็บ'))}else console.log('['+stamp()+'] ดึงอัตโนมัติ: ยังไม่มีผลใหม่');return}
     const j=saveRows(rows);console.log('['+stamp()+'] ดึงอัตโนมัติ: บันทึก '+j.saved.length+' หวย ('+j.saved.join(' ')+') · '+(j.sync||'')+' · '+Math.round((Date.now()-t0)/1000)+' วิ')}
