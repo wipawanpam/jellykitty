@@ -122,7 +122,7 @@ async function readExphuay(pg,date,known){
 const {fetchDirect,fetchPages}=require('./sources.js');let dirErr='';
 async function fetchOrigin(date,known,hist,pg){
   const S=fs.readFileSync(INDEX,'utf8'),SL=Function('return '+S.match(/const JK_SLUG=(\{[^}]*\})/)[1])(),nm=c=>(S.match(new RegExp('<option value="'+c+'"[^>]*>([^<]*)'))||[])[1]||c,by={};for(const s of Object.keys(known))if(SL[s]&&!by[SL[s]])by[SL[s]]=s;
-  const now=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Bangkok'}).slice(0,16),r=pg?{rows:await fetchPages(pg,new Set(Object.keys(by)),+now.slice(11,13)),err:[],conflict:[]}:await fetchDirect(new Set(Object.keys(by)),now),from=dayAdd(date,-7),out=[];
+  const now=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Bangkok'}).slice(0,16),r=pg?{rows:await fetchPages(pg,new Set(Object.keys(by)),+now.slice(11,13)),err:[],conflict:[]}:await fetchDirect(new Set(Object.keys(by)),now,(c,d)=>{const b=S.match(new RegExp('[{,]'+c+':\\{raw:(?:`([^`]*)`|(\\w+))')),raw=b&&(b[1]||(S.match(new RegExp('const '+b[2]+'\\s*=\\s*`([^`]*)`'))||[])[1])||'';return([...raw.matchAll(/(\d{4}-\d\d-\d\d) (\d{3}) \d\d/g)].map(m=>[m[1],m[2]]).filter(m=>m[0]<d).sort().pop()||[])[1]}),from=dayAdd(date,-7),out=[];
   const e=[...r.err,...r.conflict.map(x=>'ผลขัดกัน '+x)].join(' · ');if(!pg){if(e&&e!==dirErr)console.log('['+stamp()+'] เว็บต้นทางที่อ่านไม่ได้: '+e);dirErr=e}
   for(const x of r.rows){const slug=by[x.code],it={slug,name:nm(x.code),top:x.t,low:x.l,full:x.full};if(x.date===date)out.push({...it,status:!hist&&known[slug]===x.t+'-'+x.l?'old':'new'});else if(hist&&x.date<date&&x.date>=from)out.push({...it,date:x.date,status:'hist'})}
   return out;
