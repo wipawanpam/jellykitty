@@ -15,7 +15,7 @@ const VIP={jp:['nv','nw'],cn:['cn','cv'],hk:['hv','hw'],tw:['','tv'],kr:['','kv'
 const TVS={1:'whk',2:'wlo',3:'whn',4:'wvt',5:'wlb',6:'wsl',14:'l07',15:'l05'},TVX={7:['wnk','wnp'],8:['whs','whp'],9:['wcn','wcp'],10:['wdj'],11:['wuk'],12:['wde'],13:['wru']};
 const VNP={h01:['https://xsktvn.com/data.xsktvn.com','hanoi'],h10:['https://xosokqx.com/18/api.xosokqx.com','vietnam'],h11:['https://xosokqx.com/19/api.xosokqx.com','vietnam']};
 // เวลาผลออก (ไทย) · รอบแรกของวันถามทุกเว็บเพื่อเก็บของที่หลุด จากนั้นถามเฉพาะหวยที่ถึงเวลาแล้ว
-const DUE={l01:'05:45',l02:'06:45',l03:'07:45',l04:'08:30',l05:'08:30',l06:'09:00',ls:'10:30',l07:'12:00',l08:'13:45',l09:'15:45',lk:'20:30',l11:'21:00',l12:'21:30',l13:'21:30',l14:'22:00',l15:'23:30',h02:'09:30',h03:'11:30',h04:'12:30',h05:'14:30',h06:'16:30',h08:'17:30',hd:'19:30',h13:'22:30',uv:'21:50',dv:'22:50',rv:'23:50',wsl:'05:15',wlb:'06:15',wvt:'07:15',wlo:'08:15',whk:'12:15',whn:'16:15',wuk:'21:15',wde:'22:15',wru:'23:15'};
+const DUE={tw:'12:36',l01:'05:45',l02:'06:45',l03:'07:45',l04:'08:30',l05:'08:30',l06:'09:00',ls:'10:30',l07:'12:00',l08:'13:45',l09:'15:45',lk:'20:30',l11:'21:00',l12:'21:30',l13:'21:30',l14:'22:00',l15:'23:30',h02:'09:30',h03:'11:30',h04:'12:30',h05:'14:30',h06:'16:30',h08:'17:30',hd:'19:30',h13:'22:30',uv:'21:50',dv:'22:50',rv:'23:50',wsl:'05:15',wlb:'06:15',wvt:'07:15',wlo:'08:15',whk:'12:15',whn:'16:15',wuk:'21:15',wde:'22:15',wru:'23:15'};
 let firstDay='';
 // now = "YYYY-MM-DD HH:MM" เวลาไทย · ไม่รับผลก่อนถึงเวลาประกาศ
 async function fetchDirect(want,now){
@@ -38,8 +38,13 @@ async function fetchDirect(want,now){
   run(['h09'],async()=>{const j=await get('https://www.xsthm.com/result'),I=j.items||[];return I.length===27&&I.every(x=>/^\d+$/.test(x))?two('h09',dmy(j.label),I[26],I[0]):[]});
   run(['hn'],async()=>{const j=await get('https://www.mlnhngoc.net/mlnhngoc'),i=j.item||{};return two('hn',dmy(j.label),i.no1,i.no2)});
   run(['hm'],async()=>{const j=await get('https://www.mlnhngoc.net/xo-so-truc-tiep/minhngocs'),L=j.lotData||{};return two('hm',j.resultDate,(L.DB||[])[0],(L['1']||[])[0])});
+  // ไต้หวัน: ดัชนี TAIEX จากตลาดหลักทรัพย์ไต้หวันโดยตรง รับหลังตลาดปิด 13:35 เวลาไต้หวัน
+  run(['tw'],async()=>{const x=(await get('https://www.twse.com.tw/res/data/zh/home/marquee.json')).mi.taiex,m=String(x.datetime).match(/^(\d{4})\/(\d\d)\/(\d\d) (\d\d:\d\d)/);return m&&m[4]>='13:30'&&now.slice(11)>='12:36'?idx('tw',m[1]+'-'+m[2]+'-'+m[3],x.index,x.diff):[]});
   await Promise.all(J);
   const seen=new Map(),bad=new Set();for(const x of out){const k=x.code+x.date,v=x.t+'-'+x.l;if(!seen.has(k))seen.set(k,x);else if(seen.get(k).t+'-'+seen.get(k).l!==v)bad.add(k)}
   return{rows:[...seen].filter(([k])=>!bad.has(k)).map(([,x])=>x),err,conflict:[...bad]};
 }
-module.exports={fetchDirect};
+// ฮานอย 4D และฮานอยดึก: อ่านจากข้อความบนหน้าเว็บ (ต้องเปิดด้วยเบราว์เซอร์)
+const PAGES={h12:{url:'https://www.ketqua4d.org/',re:/(?:thêm|4d)[^\d]{0,20}(\d{1,2}\/\d{1,2}\/\d{4})[\s\S]{0,30}?Đặc biệt\s+(\d{5})\s+Giải nhất\s+(\d{5})(?!\d)/},h14:{url:'https://xsdky.net/',re:/đêm khuya\s+(\d{1,2}-\d{1,2}-\d{4})[\s\S]{0,30}?G\.ĐB\s+(\d{5})\s+G\.1\s+(\d{5})(?!\d)/}};
+async function fetchPages(pg,want,hour){const out=[];for(const[c,P]of Object.entries(PAGES)){if(!want.has(c)||hour>=9&&hour<19)continue;try{await pg.goto(P.url,{waitUntil:'networkidle2'});const m=(await pg.evaluate(()=>document.body.innerText)).normalize("NFC").match(P.re);if(m)out.push(...two(c,dmy(m[1]),m[2],m[3]))}catch(e){}}return out}
+module.exports={fetchDirect,fetchPages};

@@ -119,11 +119,11 @@ async function readExphuay(pg,date,known){
     return out;
 }
 // เว็บต้นทางของแต่ละหวย (sources.js): ไม่ต้องพึ่ง exphuay · ได้ผลวันนี้เป็น new/old และย้อนหลัง 7 วันเป็น hist
-const {fetchDirect}=require('./sources.js');let dirErr='';
-async function fetchOrigin(date,known,hist){
+const {fetchDirect,fetchPages}=require('./sources.js');let dirErr='';
+async function fetchOrigin(date,known,hist,pg){
   const S=fs.readFileSync(INDEX,'utf8'),SL=Function('return '+S.match(/const JK_SLUG=(\{[^}]*\})/)[1])(),nm=c=>(S.match(new RegExp('<option value="'+c+'"[^>]*>([^<]*)'))||[])[1]||c,by={};for(const s of Object.keys(known))if(SL[s]&&!by[SL[s]])by[SL[s]]=s;
-  const now=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Bangkok'}).slice(0,16),r=await fetchDirect(new Set(Object.keys(by)),now),from=dayAdd(date,-7),out=[];
-  const e=[...r.err,...r.conflict.map(x=>'ผลขัดกัน '+x)].join(' · ');if(e&&e!==dirErr)console.log('['+stamp()+'] เว็บต้นทางที่อ่านไม่ได้: '+e);dirErr=e;
+  const now=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Bangkok'}).slice(0,16),r=pg?{rows:await fetchPages(pg,new Set(Object.keys(by)),+now.slice(11,13)),err:[],conflict:[]}:await fetchDirect(new Set(Object.keys(by)),now),from=dayAdd(date,-7),out=[];
+  const e=[...r.err,...r.conflict.map(x=>'ผลขัดกัน '+x)].join(' · ');if(!pg){if(e&&e!==dirErr)console.log('['+stamp()+'] เว็บต้นทางที่อ่านไม่ได้: '+e);dirErr=e}
   for(const x of r.rows){const slug=by[x.code],it={slug,name:nm(x.code),top:x.t,low:x.l,full:x.full};if(x.date===date)out.push({...it,status:!hist&&known[slug]===x.t+'-'+x.l?'old':'new'});else if(hist&&x.date<date&&x.date>=from)out.push({...it,date:x.date,status:'hist'})}
   return out;
 }
@@ -144,6 +144,7 @@ async function fetchResults(date,known,opt={}){
     const pg=await br.newPage();pg.setDefaultTimeout(30000);
     if('chaisomboon' in known)extra.push(await fetchChaisomboon(pg,date,known));
     extra.push(...await fetchVVIP(pg,date,known,opt.hist));
+    extra.push(...await fetchOrigin(date,known,opt.hist,pg));
     // เปิดหน้าใหม่ให้ exphuay และทำท้ายสุด ถ้าล้มผลจากแหล่งอื่นยังอยู่ครบ
     const px=await br.newPage();px.setDefaultTimeout(30000);
     const ex=await fetchExphuay(px,date,known,opt.force),got=new Set(extra.filter(x=>x.status==='new'||x.status==='old').map(x=>x.slug));
