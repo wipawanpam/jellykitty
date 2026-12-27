@@ -78,7 +78,7 @@ async function fetchVVIP(pg,date,known,hist){
       if(S.am in known)out.push(mk(S.am,m&&m[1],m&&m[2]));if(S.pm in known)out.push(mk(S.pm,m&&m[3],m&&m[4]))}}
   return out;
 }
-// ลาวไชยสมบูรณ์: อ่านตารางผลจากหน้าเว็บ laochaisomboon.com (3 ตัวบน = 3 ตัวท้าย, 2 ตัวล่าง = "เลข 2 พิเศษ")
+// ลาวไชยสมบูรณ์: อ่านตารางผลจากหน้าเว็บ laochaisomboon.com (3 ตัวบน = 3 ตัวท้าย, 2 ตัวล่าง = 2 ตัวหน้าของเลข 5 ตัว · 27 ธ.ค. 69 เจ้าของยืนยัน 50684 = 684-50 ไม่ใช่ช่อง "เลข 2 พิเศษ")
 const LAO_MON=['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
 async function fetchChaisomboon(pg,date,known){
   const it={slug:'chaisomboon',name:'ลาวไชยสมบูรณ์'};
@@ -86,7 +86,7 @@ async function fetchChaisomboon(pg,date,known){
     const rows=await pg.$$eval('table tr',T=>T.map(r=>[...r.cells].map(c=>c.innerText.trim())));
     for(const c of rows){const m=(c[0]||'').match(/^(\d{1,2})\s+(\S+)\s+(\d{4})$/);if(!m)continue;const mi=LAO_MON.indexOf(m[2]);if(mi<0)continue;
       const d=m[3]+'-'+String(mi+1).padStart(2,'0')+'-'+m[1].padStart(2,'0');if(d!==date)continue;
-      const p=c[1],l=c[6];if(!/^\d{5}$/.test(p)||!/^\d{2}$/.test(l))break;const top=p.slice(2);
+      const p=c[1];if(!/^\d{5}$/.test(p))break;const top=p.slice(2),l=p.slice(0,2);
       return {...it,top,low:l,full:p,status:known.chaisomboon===top+'-'+l?'old':'new'}}
     return {...it,status:'wait'};
   }catch(e){return {...it,status:'wait'}}
